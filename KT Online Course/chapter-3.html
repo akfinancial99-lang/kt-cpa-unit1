@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KT THE CPA – Unit 3 Business Entity Selection Course Module</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C4956A',
+        'rose-gold-light': '#E8D0B8',
+        'navy': '#1A2E4A',
+        'navy-dark': '#0F1C30',
+        'cream': '#FAF7F2',
+        'neutral-light': '#F0E8DF',
+        'charcoal': '#2D2D2D',
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+:root {
+  --rose-gold: #C4956A;
+  --rose-gold-light: #E8D0B8;
+  --navy: #1A2E4A;
+  --navy-dark: #0F1C30;
+  --cream: #FAF7F2;
+  --neutral-light: #F0E8DF;
+  --charcoal: #2D2D2D;
+  --white: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); margin: 0; }
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 260px; height: 100vh;
+  background: var(--navy-dark); color: #fff; z-index: 50;
+  overflow-y: auto; transition: transform 0.3s ease;
+  scrollbar-width: thin; scrollbar-color: rgba(196,149,106,0.3) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(196,149,106,0.3); border-radius: 10px; }
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 18px; font-size: 12.5px; font-weight: 500;
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  border-left: 3px solid transparent; transition: all 0.2s;
+  line-height: 1.35;
+}
+.sidebar-link:hover, .sidebar-link.active {
+  color: var(--rose-gold-light); background: rgba(196,149,106,0.08);
+  border-left-color: var(--rose-gold);
+}
+.main-content { margin-left: 260px; }
+
+/* Top bar */
+.top-bar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--navy); color: #fff;
+  padding: 12px 32px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--rose-gold);
+}
+.top-bar-title { display: flex; align-items: center; gap: 10px; }
+
+/* Section styling */
+.section-block { max-width: 900px; margin: 0 auto; padding: 48px 32px; }
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700;
+  color: var(--navy); margin-bottom: 6px;
+}
+.section-subtitle { color: var(--rose-gold); font-weight: 600; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.gold-rule { width: 60px; height: 3px; background: var(--rose-gold); border-radius: 2px; margin: 12px 0 24px 0; }
+
+/* Vocabulary cards */
+.vocab-card {
+  background: #fff; border-radius: 12px; padding: 22px 24px;
+  border-top: 3.5px solid var(--rose-gold); transition: box-shadow 0.2s;
+}
+.vocab-card:hover { box-shadow: 0 6px 24px rgba(26,46,74,0.07); }
+.vocab-term { font-weight: 700; color: var(--navy); font-size: 0.92rem; margin-bottom: 6px; }
+.vocab-def { color: #444; font-size: 0.84rem; line-height: 1.6; }
+
+/* Entity badge */
+.entity-badge {
+  display: inline-block; padding: 4px 14px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+/* Callout */
+.kt-callout {
+  background: linear-gradient(135deg, #FAF7F2 0%, #F0E8DF 100%);
+  border-left: 4px solid var(--rose-gold); border-radius: 0 12px 12px 0;
+  padding: 24px 28px; margin: 24px 0;
+}
+.kt-callout .kt-label {
+  font-family: 'Playfair Display', serif; color: var(--rose-gold);
+  font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; letter-spacing: 1px;
+}
+.kt-callout p { color: #444; font-size: 0.88rem; line-height: 1.7; margin: 8px 0; }
+
+/* Warning panel */
+.warning-panel {
+  background: #FFF5F5; border-left: 4px solid #C53030; border-radius: 0 12px 12px 0;
+  padding: 22px 26px; margin: 24px 0;
+}
+
+/* Steps */
+.step-circle {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--rose-gold); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+
+/* Decision tree */
+.decision-node {
+  background: #fff; border-radius: 14px; padding: 18px 22px;
+  border: 1.5px solid var(--rose-gold-light); transition: all 0.2s;
+}
+.decision-node:hover { border-color: var(--rose-gold); box-shadow: 0 4px 16px rgba(196,149,106,0.12); }
+
+/* Comparison table */
+.comp-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 12px; overflow: hidden; }
+.comp-table thead th {
+  background: var(--navy); color: #fff; padding: 14px 16px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px; text-align: left;
+}
+.comp-table tbody td {
+  padding: 13px 16px; font-size: 0.82rem; border-bottom: 1px solid #EDE7E0;
+}
+.comp-table tbody tr:nth-child(even) td { background: #FAF7F2; }
+.comp-table tbody tr:nth-child(odd) td { background: #fff; }
+.comp-table tbody tr:hover td { background: rgba(196,149,106,0.07); }
+
+/* Progress bar */
+.progress-fill {
+  height: 6px; border-radius: 3px; background: var(--rose-gold);
+  transition: width 0.4s ease;
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; bottom: 28px; right: 28px; z-index: 60;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--navy); color: #fff; border: 2px solid var(--rose-gold);
+  display: none; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.back-to-top:hover { background: var(--rose-gold); }
+
+/* Mobile */
+@media (max-width: 767px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .top-bar { padding: 12px 16px; }
+  .section-block { padding: 32px 18px; }
+  .comp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+
+/* Print */
+@media print {
+  .sidebar, .top-bar, .back-to-top, .no-print, #mobile-menu-btn { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+  .section-block { padding: 20px 0; page-break-inside: avoid; }
+  body { background: #fff; }
+  @page { margin: 0.75in; }
+  .page-break { page-break-before: always; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  header::after { content: "KT THE CPA | Unit 3: Business Entity Selection"; display: block; text-align: center; font-size: 10px; color: #888; margin-bottom: 12px; }
+}
+</style>
+</head>
+<body data-id="0">
+<app-icon data-id="1" hidden data-icon="book-open" data-palette="Earth"></app-icon>
+<app-disclaimer data-id="2" intent="tax"></app-disclaimer>
+
+<!-- SIDEBAR -->
+<aside data-id="3" class="sidebar" id="sidebar">
+  <div data-id="4" class="p-5 border-b border-white/10">
+    <div data-id="5" class="font-display text-rose-gold text-lg font-bold tracking-wide">KT THE CPA</div>
+    <div data-id="6" class="text-[10px] text-white/40 font-semibold tracking-[2px] uppercase mt-1">Unit 3 — Course Module</div>
+  </div>
+  <div data-id="7" class="py-3 px-2 flex flex-col gap-0.5" id="sidebar-nav">
+    <a data-id="8" href="#cover" class="sidebar-link active" data-section="cover"><i data-id="9" data-lucide="home" class="w-4 h-4 flex-shrink-0"></i>Cover</a>
+    <a data-id="10" href="#objectives" class="sidebar-link" data-section="objectives"><i data-id="11" data-lucide="target" class="w-4 h-4 flex-shrink-0"></i>Learning Objectives</a>
+    <a data-id="12" href="#vocabulary" class="sidebar-link" data-section="vocabulary"><i data-id="13" data-lucide="book-open" class="w-4 h-4 flex-shrink-0"></i>Vocabulary</a>
+    <a data-id="14" href="#authority" class="sidebar-link" data-section="authority"><i data-id="15" data-lucide="scale" class="w-4 h-4 flex-shrink-0"></i>IRS Authority</a>
+    <a data-id="16" href="#plain-language" class="sidebar-link" data-section="plain-language"><i data-id="17" data-lucide="message-circle" class="w-4 h-4 flex-shrink-0"></i>Plain Language</a>
+    <a data-id="18" href="#entity-analysis" class="sidebar-link" data-section="entity-analysis"><i data-id="19" data-lucide="building-2" class="w-4 h-4 flex-shrink-0"></i>Entity Analysis</a>
+    <a data-id="20" href="#scorp-election" class="sidebar-link" data-section="scorp-election"><i data-id="21" data-lucide="file-check" class="w-4 h-4 flex-shrink-0"></i>S Corp Election</a>
+    <a data-id="22" href="#check-the-box" class="sidebar-link" data-section="check-the-box"><i data-id="23" data-lucide="check-square" class="w-4 h-4 flex-shrink-0"></i>Check-the-Box</a>
+    <a data-id="24" href="#comparison" class="sidebar-link" data-section="comparison"><i data-id="25" data-lucide="table" class="w-4 h-4 flex-shrink-0"></i>Comparison Table</a>
+    <a data-id="26" href="#framework" class="sidebar-link" data-section="framework"><i data-id="27" data-lucide="git-branch" class="w-4 h-4 flex-shrink-0"></i>Selection Framework</a>
+    <a data-id="28" href="#conversion" class="sidebar-link" data-section="conversion"><i data-id="29" data-lucide="repeat" class="w-4 h-4 flex-shrink-0"></i>Conversion Issues</a>
+    <a data-id="30" href="#passive" class="sidebar-link" data-section="passive"><i data-id="31" data-lucide="shield" class="w-4 h-4 flex-shrink-0"></i>Passive & At-Risk</a>
+    <a data-id="32" href="#qbi" class="sidebar-link" data-section="qbi"><i data-id="33" data-lucide="percent" class="w-4 h-4 flex-shrink-0"></i>QBI Deduction</a>
+  </div>
+  <div data-id="34" class="p-4 border-t border-white/10 mt-auto">
+    <div data-id="35" class="bg-white/5 rounded-xl p-3">
+      <div data-id="36" class="text-[10px] text-white/40 font-semibold tracking-[1.5px] uppercase mb-2">Progress</div>
+      <div data-id="37" class="w-full bg-white/10 rounded-full h-1.5 mb-1.5">
+        <div data-id="38" class="progress-fill" id="progress-bar" style="width:0%"></div>
+      </div>
+      <div data-id="39" class="text-[10px] text-white/50" id="progress-text">0% complete</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div data-id="40" class="main-content" id="main-content">
+  <!-- Top Bar -->
+  <div data-id="41" class="top-bar">
+    <div data-id="42" class="top-bar-title">
+      <button data-id="43" id="mobile-menu-btn" class="md:hidden p-1 mr-2"><i data-id="44" data-lucide="menu" class="w-5 h-5"></i></button>
+      <span data-id="45">KT THE CPA</span>
+      <span data-id="46" class="text-rose-gold-light mx-1">|</span>
+      <span data-id="47" class="text-white/70">Unit 3: Business Entity Selection</span>
+    </div>
+    <div data-id="48" class="flex items-center gap-3 no-print">
+      <button data-id="49" id="print-btn" class="flex items-center gap-1.5 text-xs bg-rose-gold/20 hover:bg-rose-gold/30 text-rose-gold-light px-3.5 py-2 rounded-lg transition-colors">
+        <i data-id="50" data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- COVER PAGE -->
+  <section data-id="51" id="cover" class="data-section" style="background:linear-gradient(170deg, #0F1C30 0%, #1A2E4A 60%, #243B5C 100%); min-height:70vh; display:flex; align-items:center; justify-content:center;">
+    <div data-id="52" class="text-center px-6 py-20">
+      <div data-id="53" class="font-display text-rose-gold text-4xl md:text-5xl font-bold tracking-wide mb-5">KT THE CPA</div>
+      <div data-id="54" class="text-rose-gold text-xs font-bold tracking-[5px] uppercase mb-8">UNIT 3</div>
+      <div data-id="55" class="w-16 h-0.5 bg-rose-gold mx-auto mb-8 rounded"></div>
+      <h1 data-id="56" class="font-display text-white text-2xl md:text-3xl font-bold mb-4 leading-snug">Business Entity Selection</h1>
+      <p data-id="57" class="text-cream/80 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-2">CHAPTER 3: Choosing the Right Entity: Tax Implications from Day One</p>
+      <div data-id="58" class="w-12 h-0.5 bg-rose-gold/40 mx-auto mt-10 mb-6 rounded"></div>
+      <p data-id="59" class="text-rose-gold-light/50 text-xs tracking-[2px]">© KT THE CPA | All Rights Reserved</p>
+    </div>
+  </section>
+
+  <!-- SECTION 1: LEARNING OBJECTIVES -->
+  <section data-id="60" id="objectives" class="data-section page-break" style="background:#FAF7F2;">
+    <div data-id="61" class="section-block">
+      <div data-id="62" class="section-subtitle">Section 1</div>
+      <div data-id="63" class="section-title">Learning Objectives</div>
+      <div data-id="64" class="gold-rule"></div>
+      <div data-id="65" class="bg-cream rounded-2xl p-6 md:p-8 border-l-4 border-navy">
+        <div data-id="66" class="space-y-4">
+          <div data-id="67" class="flex items-start gap-3"><i data-id="68" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="69" class="text-sm text-charcoal leading-relaxed">Compare and contrast the tax treatment of each major business entity type</span></div>
+          <div data-id="70" class="flex items-start gap-3"><i data-id="71" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="72" class="text-sm text-charcoal leading-relaxed">Explain the self-employment tax impact on sole proprietors and partners</span></div>
+          <div data-id="73" class="flex items-start gap-3"><i data-id="74" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="75" class="text-sm text-charcoal leading-relaxed">Describe the S corporation election process and requirements</span></div>
+          <div data-id="76" class="flex items-start gap-3"><i data-id="77" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="78" class="text-sm text-charcoal leading-relaxed">Explain when a C corporation makes tax sense</span></div>
+          <div data-id="79" class="flex items-start gap-3"><i data-id="80" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="81" class="text-sm text-charcoal leading-relaxed">Describe the basic tax treatment of nonprofits, trusts, and estates</span></div>
+          <div data-id="82" class="flex items-start gap-3"><i data-id="83" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="84" class="text-sm text-charcoal leading-relaxed">Advise clients on entity selection using a tax-based framework</span></div>
+          <div data-id="85" class="flex items-start gap-3"><i data-id="86" data-lucide="check-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i><span data-id="87" class="text-sm text-charcoal leading-relaxed">Identify entity conversion issues and tax consequences</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: VOCABULARY -->
+  <section data-id="88" id="vocabulary" class="data-section page-break" style="background:#fff;">
+    <div data-id="89" class="section-block">
+      <div data-id="90" class="section-subtitle">Section 2</div>
+      <div data-id="91" class="section-title">Key Vocabulary</div>
+      <div data-id="92" class="gold-rule"></div>
+      <div data-id="93" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div data-id="94" class="vocab-card"><div data-id="95" class="vocab-term">Self-Employment Tax (SE Tax)</div><div data-id="96" class="vocab-def">The 15.3% tax paid by self-employed individuals on net earnings from self-employment. Covers Social Security (12.4%) and Medicare (2.9%). Applies to the first $168,600 (2024) for SS; Medicare applies to all earnings.</div></div>
+        <div data-id="97" class="vocab-card"><div data-id="98" class="vocab-term">S Corporation Election</div><div data-id="99" class="vocab-def">The process by which an eligible corporation or LLC elects to be taxed as an S corporation by filing Form 2553.</div></div>
+        <div data-id="100" class="vocab-card"><div data-id="101" class="vocab-term">Form 2553</div><div data-id="102" class="vocab-def">Election by a Small Business Corporation. Filed to elect S corporation status.</div></div>
+        <div data-id="103" class="vocab-card"><div data-id="104" class="vocab-term">Form 8832</div><div data-id="105" class="vocab-def">Entity Classification Election. Used to elect how an LLC will be taxed (as a corporation, partnership, or disregarded entity).</div></div>
+        <div data-id="106" class="vocab-card"><div data-id="107" class="vocab-term">Check-the-Box Regulations</div><div data-id="108" class="vocab-def">Treasury Regulations allowing eligible entities to elect their tax classification.</div></div>
+        <div data-id="109" class="vocab-card"><div data-id="110" class="vocab-term">Reasonable Compensation</div><div data-id="111" class="vocab-def">The salary an S corporation must pay to shareholder-employees who perform services for the business. A critical S corp compliance requirement.</div></div>
+        <div data-id="112" class="vocab-card"><div data-id="113" class="vocab-term">Accumulated Earnings Tax (AET)</div><div data-id="114" class="vocab-def">A penalty tax imposed on C corporations that accumulate earnings beyond reasonable business needs to avoid shareholder dividend taxation.</div></div>
+        <div data-id="115" class="vocab-card"><div data-id="116" class="vocab-term">Qualified Business Income (QBI) Deduction</div><div data-id="117" class="vocab-def">Under IRC § 199A (enacted by TCJA), eligible self-employed and pass-through business owners may deduct up to 20% of qualified business income. Subject to income limits and other restrictions.</div></div>
+        <div data-id="118" class="vocab-card"><div data-id="119" class="vocab-term">Passive Activity</div><div data-id="120" class="vocab-def">A trade or business in which the taxpayer does not materially participate. Losses from passive activities are generally deductible only against passive income.</div></div>
+        <div data-id="121" class="vocab-card"><div data-id="122" class="vocab-term">At-Risk Rules</div><div data-id="123" class="vocab-def">Limit loss deductions to the amount the taxpayer has at risk in the activity (generally their cash investment plus debt for which they are personally liable).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: IRS AUTHORITY -->
+  <section data-id="124" id="authority" class="data-section page-break" style="background:linear-gradient(170deg, #0F1C30 0%, #1A2E4A 100%);">
+    <div data-id="125" class="section-block">
+      <div data-id="126" class="text-rose-gold text-xs font-semibold tracking-[2px] uppercase mb-2">Section 3</div>
+      <div data-id="127" class="font-display text-2xl font-bold text-white mb-2">IRS Authority & References</div>
+      <div data-id="128" class="w-14 h-0.5 bg-rose-gold rounded mb-8"></div>
+      <div data-id="129" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div data-id="130" class="bg-white/5 rounded-xl p-5 border-l-3 border-rose-gold" style="border-left:3px solid #C4956A;">
+          <div data-id="131" class="text-rose-gold text-[10px] font-bold tracking-[1.5px] uppercase mb-3">Corporate & Partnerships</div>
+          <ul data-id="132" class="space-y-2 text-white/75 text-sm">
+            <li data-id="133">IRC §§ 301–385 — Corporate Distributions & Adjustments</li>
+            <li data-id="134">IRC §§ 701–777 — Partners and Partnerships</li>
+          </ul>
+        </div>
+        <div data-id="135" class="bg-white/5 rounded-xl p-5 border-l-3 border-rose-gold" style="border-left:3px solid #C4956A;">
+          <div data-id="136" class="text-rose-gold text-[10px] font-bold tracking-[1.5px] uppercase mb-3">S Corporations & QBI</div>
+          <ul data-id="137" class="space-y-2 text-white/75 text-sm">
+            <li data-id="138">IRC §§ 1361–1379 — S Corporations</li>
+            <li data-id="139">IRC § 199A — Qualified Business Income Deduction</li>
+          </ul>
+        </div>
+        <div data-id="140" class="bg-white/5 rounded-xl p-5 border-l-3 border-rose-gold" style="border-left:3px solid #C4956A;">
+          <div data-id="141" class="text-rose-gold text-[10px] font-bold tracking-[1.5px] uppercase mb-3">SE Tax & AET</div>
+          <ul data-id="142" class="space-y-2 text-white/75 text-sm">
+            <li data-id="143">IRC § 1402 — Self-Employment Tax</li>
+            <li data-id="144">IRC §§ 531–537 — Accumulated Earnings Tax</li>
+          </ul>
+        </div>
+        <div data-id="145" class="bg-white/5 rounded-xl p-5 border-l-3 border-rose-gold" style="border-left:3px solid #C4956A;">
+          <div data-id="146" class="text-rose-gold text-[10px] font-bold tracking-[1.5px] uppercase mb-3">Regulations & Forms</div>
+          <ul data-id="147" class="space-y-2 text-white/75 text-sm">
+            <li data-id="148">Treas. Reg. §§ 301.7701-1 through 301.7701-3</li>
+            <li data-id="149">Form 2553 / Form 8832 Instructions</li>
+            <li data-id="150">IRS Publication 334</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLAIN LANGUAGE -->
+  <section data-id="151" id="plain-language" class="data-section page-break" style="background:#FAF7F2;">
+    <div data-id="152" class="section-block">
+      <div data-id="153" class="section-subtitle">Section 4</div>
+      <div data-id="154" class="section-title">The Most Important Decision</div>
+      <div data-id="155" class="gold-rule"></div>
+      <div data-id="156" class="kt-callout">
+        <div data-id="157" class="kt-label">KT SAYS</div>
+        <p data-id="158">"I tell every new business owner the same thing: the entity you choose is the single most important tax decision you will make. It affects how much tax you pay, when you pay it, how you pay yourself, what happens when you sell the business, and how you protect your personal assets."</p>
+        <p data-id="159">"And the frustrating thing? Most business owners make this decision without any professional advice. They Google 'how to start a business,' see that an LLC is easy and cheap to form, and click 'submit' on the state's website. They have no idea that their LLC has no default tax structure — it is whatever the IRS says it is based on how many owners it has."</p>
+        <p data-id="160">"As a tax professional, one of your most valuable services is helping clients understand the tax implications of their entity choice — <strong data-id="161">before</strong> they make mistakes that are expensive to fix."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ENTITY-BY-ENTITY TAX ANALYSIS -->
+  <section data-id="162" id="entity-analysis" class="data-section page-break" style="background:#fff;">
+    <div data-id="163" class="section-block">
+      <div data-id="164" class="section-subtitle">Section 5</div>
+      <div data-id="165" class="section-title">Entity-by-Entity Tax Analysis</div>
+      <div data-id="166" class="gold-rule"></div>
+
+      <!-- ENTITY 1: Sole Proprietorship -->
+      <div data-id="167" class="bg-cream rounded-2xl p-6 md:p-8 mb-6">
+        <div data-id="168" class="flex flex-wrap items-center gap-3 mb-4">
+          <span data-id="169" class="entity-badge" style="background:#C4956A;color:#fff;">Sole Proprietorship</span>
+          <span data-id="170" class="text-xs text-charcoal/60 font-medium">/ Single-Member LLC</span>
+        </div>
+        <h4 data-id="171" class="font-semibold text-navy text-sm mb-2">How It Works</h4>
+        <p data-id="172" class="text-sm text-charcoal/80 leading-relaxed mb-4">Simplest structure. All income and expenses reported on Schedule C. No separate business return. Business is not a separate taxpayer.</p>
+        <h4 data-id="173" class="font-semibold text-navy text-sm mb-2">Tax Impact</h4>
+        <ul data-id="174" class="text-sm text-charcoal/80 space-y-1.5 mb-4 list-disc pl-5 leading-relaxed">
+          <li data-id="175">All net profit subject to SE tax at 15.3% (first $168,600 in 2024), then 2.9% above that</li>
+          <li data-id="176">50% of SE tax deductible as above-the-line deduction on personal return</li>
+          <li data-id="177">Net income also subject to ordinary income tax rates</li>
+          <li data-id="178">No payroll required for owner (they take draws, not salary)</li>
+          <li data-id="179">QBI deduction may apply under § 199A</li>
+        </ul>
+        <div data-id="180" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div data-id="181" class="bg-white rounded-xl p-4">
+            <h5 data-id="182" class="text-xs font-bold text-green-700 tracking-wide uppercase mb-2 flex items-center gap-1.5"><i data-id="183" data-lucide="check" class="w-3.5 h-3.5"></i> When It Makes Sense</h5>
+            <ul data-id="184" class="text-xs text-charcoal/70 space-y-1.5 leading-relaxed">
+              <li data-id="185">Low-income businesses (under ~$40,000 net profit)</li>
+              <li data-id="186">Side businesses or part-time self-employment</li>
+              <li data-id="187">Businesses with significant losses (pass through immediately)</li>
+              <li data-id="188">Businesses not yet proven — avoid S corp complexity</li>
+            </ul>
+          </div>
+          <div data-id="189" class="bg-white rounded-xl p-4">
+            <h5 data-id="190" class="text-xs font-bold text-red-700 tracking-wide uppercase mb-2 flex items-center gap-1.5"><i data-id="191" data-lucide="x" class="w-3.5 h-3.5"></i> When It Does NOT</h5>
+            <ul data-id="192" class="text-xs text-charcoal/70 space-y-1.5 leading-relaxed">
+              <li data-id="193">High-profit businesses paying excessive SE tax</li>
+              <li data-id="194">Businesses needing multiple equity classes</li>
+              <li data-id="195">Businesses where liability protection is critical</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTITY 2: Partnership -->
+      <div data-id="196" class="bg-cream rounded-2xl p-6 md:p-8 mb-6">
+        <div data-id="197" class="flex flex-wrap items-center gap-3 mb-4">
+          <span data-id="198" class="entity-badge" style="background:#1A2E4A;color:#fff;">Partnership</span>
+          <span data-id="199" class="text-xs text-charcoal/60 font-medium">/ Multi-Member LLC</span>
+        </div>
+        <h4 data-id="200" class="font-semibold text-navy text-sm mb-2">How It Works</h4>
+        <p data-id="201" class="text-sm text-charcoal/80 leading-relaxed mb-4">Two or more owners. Files Form 1065 (information return). No entity-level federal income tax. Income passes to partners via Schedule K-1.</p>
+        <h4 data-id="202" class="font-semibold text-navy text-sm mb-2">Tax Impact</h4>
+        <ul data-id="203" class="text-sm text-charcoal/80 space-y-1.5 mb-4 list-disc pl-5 leading-relaxed">
+          <li data-id="204">Partners pay SE tax on their distributive share of ordinary business income (general partners)</li>
+          <li data-id="205">Limited partners generally not subject to SE tax on their share</li>
+          <li data-id="206">Each partner's basis tracks contributions, income, deductions, and distributions</li>
+          <li data-id="207">At-risk rules and passive activity rules apply</li>
+          <li data-id="208">QBI deduction may apply under § 199A</li>
+        </ul>
+        <h4 data-id="209" class="font-semibold text-navy text-sm mb-2">When It Makes Sense</h4>
+        <p data-id="210" class="text-sm text-charcoal/80 leading-relaxed mb-3">Multiple owners sharing profits/losses; real estate investments with multiple partners; businesses where flexibility in profit allocation is important.</p>
+        <div data-id="211" class="bg-white/80 rounded-xl p-4 border-l-3" style="border-left:3px solid #1A2E4A;">
+          <p data-id="212" class="text-xs text-navy font-semibold mb-1">Special Note</p>
+          <p data-id="213" class="text-xs text-charcoal/70 leading-relaxed">Multi-member LLCs are automatically partnerships for tax purposes unless they make a Form 8832 election to be treated as a corporation.</p>
+        </div>
+      </div>
+
+      <!-- ENTITY 3: S Corporation -->
+      <div data-id="214" class="bg-cream rounded-2xl p-6 md:p-8 mb-6">
+        <div data-id="215" class="flex flex-wrap items-center gap-3 mb-4">
+          <span data-id="216" class="entity-badge" style="background:#2D2D2D;color:#fff;">S Corporation</span>
+        </div>
+        <h4 data-id="217" class="font-semibold text-navy text-sm mb-2">How It Works</h4>
+        <p data-id="218" class="text-sm text-charcoal/80 leading-relaxed mb-4">Files Form 1120-S (information return). Income passes to shareholders via K-1. No corporate-level tax (generally). Must pay officer-shareholders reasonable compensation.</p>
+        <h4 data-id="219" class="font-semibold text-navy text-sm mb-2">Tax Impact</h4>
+        <ul data-id="220" class="text-sm text-charcoal/80 space-y-1.5 mb-4 list-disc pl-5 leading-relaxed">
+          <li data-id="221">Business income on K-1 <strong data-id="222">NOT</strong> subject to SE tax (major advantage)</li>
+          <li data-id="223">Officer-shareholders must receive W-2 wages — those wages subject to payroll taxes</li>
+          <li data-id="224">Net SE tax savings = difference between SE tax on all income vs. payroll taxes only on reasonable salary</li>
+          <li data-id="225">QBI deduction may apply to the pass-through income portion</li>
+          <li data-id="226">Loss deductions limited to shareholder's stock basis plus debt basis</li>
+        </ul>
+        <h4 data-id="227" class="font-semibold text-navy text-sm mb-2">When It Makes Sense</h4>
+        <p data-id="228" class="text-sm text-charcoal/80 leading-relaxed mb-4">Profitable businesses (generally $40,000+ net profit) where SE tax savings exceed S corp compliance costs; established businesses with steady profits; businesses where owner is active in operations.</p>
+        <div data-id="229" class="bg-white rounded-xl p-5">
+          <h5 data-id="230" class="text-xs font-bold text-navy tracking-wide uppercase mb-3">S Corp Requirements — ALL Must Be Met</h5>
+          <div data-id="231" class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div data-id="232" class="flex items-start gap-2 text-xs text-charcoal/75"><i data-id="233" data-lucide="check" class="w-3.5 h-3.5 text-rose-gold flex-shrink-0 mt-0.5"></i>Domestic corporation or eligible LLC</div>
+            <div data-id="234" class="flex items-start gap-2 text-xs text-charcoal/75"><i data-id="235" data-lucide="check" class="w-3.5 h-3.5 text-rose-gold flex-shrink-0 mt-0.5"></i>Maximum 100 shareholders</div>
+            <div data-id="236" class="flex items-start gap-2 text-xs text-charcoal/75"><i data-id="237" data-lucide="check" class="w-3.5 h-3.5 text-rose-gold flex-shrink-0 mt-0.5"></i>US citizens/residents, certain trusts, estates only</div>
+            <div data-id="238" class="flex items-start gap-2 text-xs text-charcoal/75"><i data-id="239" data-lucide="check" class="w-3.5 h-3.5 text-rose-gold flex-shrink-0 mt-0.5"></i>Only one class of stock</div>
+            <div data-id="240" class="flex items-start gap-2 text-xs text-charcoal/75"><i data-id="241" data-lucide="check" class="w-3.5 h-3.5 text-rose-gold flex-shrink-0 mt-0.5"></i>NOT a financial institution, insurance co., or DISC</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTITY 4: C Corporation -->
+      <div data-id="242" class="bg-cream rounded-2xl p-6 md:p-8 mb-6">
+        <div data-id="243" class="flex flex-wrap items-center gap-3 mb-4">
+          <span data-id="244" class="entity-badge" style="background:#0F1C30;color:#E8D0B8;">C Corporation</span>
+        </div>
+        <h4 data-id="245" class="font-semibold text-navy text-sm mb-2">How It Works</h4>
+        <p data-id="246" class="text-sm text-charcoal/80 leading-relaxed mb-4">Separate taxpayer. Files Form 1120. Pays its own tax at 21% flat rate (TCJA). Income does NOT pass through — dividends create double taxation.</p>
+        <h4 data-id="247" class="font-semibold text-navy text-sm mb-2">Tax Impact</h4>
+        <ul data-id="248" class="text-sm text-charcoal/80 space-y-1.5 mb-4 list-disc pl-5 leading-relaxed">
+          <li data-id="249">21% flat federal corporate tax rate on all taxable income</li>
+          <li data-id="250">Shareholders pay tax on dividends (qualified dividends at 0%, 15%, or 20%)</li>
+          <li data-id="251">Combined tax burden on distributed income can approach 37%+</li>
+          <li data-id="252">Accumulated Earnings Tax (AET) if earnings retained beyond reasonable needs</li>
+          <li data-id="253">Section 1202 QSBS exclusion available only to C corps</li>
+        </ul>
+        <h4 data-id="254" class="font-semibold text-navy text-sm mb-2">When It Makes Sense</h4>
+        <ul data-id="255" class="text-sm text-charcoal/80 space-y-1.5 list-disc pl-5 leading-relaxed">
+          <li data-id="256">Business retaining most profits (21% rate lower than many individual rates)</li>
+          <li data-id="257">Startups needing outside investors (VCs typically require C corp)</li>
+          <li data-id="258">Businesses seeking Section 1202 QSBS exclusion</li>
+          <li data-id="259">Businesses providing broad employee benefits</li>
+          <li data-id="260">Businesses planning IPO or major acquisition</li>
+        </ul>
+      </div>
+
+      <!-- ENTITY 5: Nonprofit -->
+      <div data-id="261" class="bg-cream rounded-2xl p-6 md:p-8">
+        <div data-id="262" class="flex flex-wrap items-center gap-3 mb-4">
+          <span data-id="263" class="entity-badge" style="background:#F0E8DF;color:#2D2D2D;">Nonprofit / Exempt Org</span>
+        </div>
+        <h4 data-id="264" class="font-semibold text-navy text-sm mb-2">How It Works</h4>
+        <p data-id="265" class="text-sm text-charcoal/80 leading-relaxed mb-4">Files Form 990. Exempt from federal income tax on income related to exempt purpose. Must apply using Form 1023 (§ 501(c)(3)) or Form 1024.</p>
+        <h4 data-id="266" class="font-semibold text-navy text-sm mb-2">Tax Impact</h4>
+        <ul data-id="267" class="text-sm text-charcoal/80 space-y-1.5 mb-4 list-disc pl-5 leading-relaxed">
+          <li data-id="268">Exempt from income tax on exempt-purpose income</li>
+          <li data-id="269">Unrelated Business Taxable Income (UBTI) taxed at corporate rates on Form 990-T</li>
+          <li data-id="270">Contributions to § 501(c)(3) organizations deductible by donors</li>
+          <li data-id="271">Subject to intermediate sanctions for excess benefit transactions</li>
+        </ul>
+        <div data-id="272" class="bg-white/80 rounded-xl p-4 border-l-3" style="border-left:3px solid #C4956A;">
+          <p data-id="273" class="text-xs font-semibold text-rose-gold mb-1">When to Flag UBTI</p>
+          <p data-id="274" class="text-xs text-charcoal/70 leading-relaxed">Regular trade or business activity not substantially related to exempt purpose; income from advertising; parking lot income; investment income in some cases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: S CORP ELECTION STEP BY STEP -->
+  <section data-id="275" id="scorp-election" class="data-section page-break" style="background:#FAF7F2;">
+    <div data-id="276" class="section-block">
+      <div data-id="277" class="section-subtitle">Section 6</div>
+      <div data-id="278" class="section-title">S Corp Election — Step by Step</div>
+      <div data-id="279" class="gold-rule"></div>
+      <div data-id="280" class="space-y-5">
+        <div data-id="281" class="flex gap-4 items-start">
+          <div data-id="282" class="step-circle">1</div>
+          <div data-id="283"><h4 data-id="284" class="font-semibold text-navy text-sm mb-1">Confirm Eligibility</h4><p data-id="285" class="text-sm text-charcoal/75 leading-relaxed">Verify all S corp requirements are met — domestic entity, ≤100 shareholders, one class of stock, eligible shareholders only.</p></div>
+        </div>
+        <div data-id="286" class="flex gap-4 items-start">
+          <div data-id="287" class="step-circle">2</div>
+          <div data-id="288"><h4 data-id="289" class="font-semibold text-navy text-sm mb-1">All Shareholders Sign Form 2553</h4><p data-id="290" class="text-sm text-charcoal/75 leading-relaxed">Every single shareholder must sign — including spouses who have a community property interest.</p></div>
+        </div>
+        <div data-id="291" class="flex gap-4 items-start">
+          <div data-id="292" class="step-circle">3</div>
+          <div data-id="293"><h4 data-id="294" class="font-semibold text-navy text-sm mb-1">Identify the Tax Year</h4><p data-id="295" class="text-sm text-charcoal/75 leading-relaxed">S corporations generally must use a calendar year (unless a valid business purpose exists for a fiscal year).</p></div>
+        </div>
+        <div data-id="296" class="flex gap-4 items-start">
+          <div data-id="297" class="step-circle">4</div>
+          <div data-id="298"><h4 data-id="299" class="font-semibold text-navy text-sm mb-1">File Form 2553 Timely</h4><p data-id="300" class="text-sm text-charcoal/75 leading-relaxed">New entity: within 2 months and 15 days of formation. Existing entity: by March 15 for current calendar year.</p></div>
+        </div>
+        <div data-id="301" class="flex gap-4 items-start">
+          <div data-id="302" class="step-circle">5</div>
+          <div data-id="303"><h4 data-id="304" class="font-semibold text-navy text-sm mb-1">Receive IRS Acceptance Letter</h4><p data-id="305" class="text-sm text-charcoal/75 leading-relaxed">Keep the acceptance letter in the client's permanent file. This is proof of election.</p></div>
+        </div>
+        <div data-id="306" class="flex gap-4 items-start">
+          <div data-id="307" class="step-circle">6</div>
+          <div data-id="308"><h4 data-id="309" class="font-semibold text-navy text-sm mb-1">Set Up Payroll</h4><p data-id="310" class="text-sm text-charcoal/75 leading-relaxed">Officer must be on payroll before year-end if election is effective for the current year.</p></div>
+        </div>
+      </div>
+      <div data-id="311" class="warning-panel mt-8">
+        <h4 data-id="312" class="text-sm font-bold text-red-800 mb-2 flex items-center gap-2"><i data-id="313" data-lucide="alert-triangle" class="w-4 h-4"></i> Common Mistakes</h4>
+        <ul data-id="314" class="text-sm text-red-900/70 space-y-1.5 list-disc pl-5 leading-relaxed">
+          <li data-id="315">Missing the filing deadline</li>
+          <li data-id="316">Not getting all shareholders to sign</li>
+          <li data-id="317">Setting up payroll too late in the year</li>
+          <li data-id="318">Not understanding that S election requires reasonable compensation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: CHECK THE BOX -->
+  <section data-id="319" id="check-the-box" class="data-section page-break" style="background:#fff;">
+    <div data-id="320" class="section-block">
+      <div data-id="321" class="section-subtitle">Section 7</div>
+      <div data-id="322" class="section-title">Check-the-Box Elections (Form 8832)</div>
+      <div data-id="323" class="gold-rule"></div>
+      <h4 data-id="324" class="font-semibold text-navy text-sm mb-3">How LLCs Are Taxed by Default</h4>
+      <div data-id="325" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div data-id="326" class="bg-cream rounded-xl p-5 text-center">
+          <div data-id="327" class="text-xs font-bold text-rose-gold tracking-wide uppercase mb-2">Single-Member LLC</div>
+          <div data-id="328" class="text-2xl mb-1">→</div>
+          <div data-id="329" class="text-sm font-semibold text-navy">Disregarded Entity</div>
+          <div data-id="330" class="text-xs text-charcoal/60 mt-1">(Schedule C)</div>
+        </div>
+        <div data-id="331" class="bg-cream rounded-xl p-5 text-center">
+          <div data-id="332" class="text-xs font-bold text-rose-gold tracking-wide uppercase mb-2">Multi-Member LLC</div>
+          <div data-id="333" class="text-2xl mb-1">→</div>
+          <div data-id="334" class="text-sm font-semibold text-navy">Partnership</div>
+          <div data-id="335" class="text-xs text-charcoal/60 mt-1">(Form 1065)</div>
+        </div>
+      </div>
+      <div data-id="336" class="bg-cream rounded-xl p-5 border-l-4 border-rose-gold">
+        <p data-id="337" class="text-sm text-charcoal/80 leading-relaxed mb-3"><strong data-id="338">Form 8832</strong> lets an LLC elect to be treated as a <strong data-id="339">corporation</strong> for tax purposes. Once classified as a corporation, it can then make the S corp election (Form 2553).</p>
+        <p data-id="340" class="text-sm text-charcoal/80 leading-relaxed"><strong data-id="341">Timeline:</strong> Form 8832 effective up to 75 days before filing or up to 12 months after filing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: COMPARISON TABLE -->
+  <section data-id="342" id="comparison" class="data-section page-break" style="background:#FAF7F2;">
+    <div data-id="343" class="section-block">
+      <div data-id="344" class="section-subtitle">Section 8</div>
+      <div data-id="345" class="section-title">Entity Comparison Table</div>
+      <div data-id="346" class="gold-rule"></div>
+      <div data-id="347" class="comp-table-wrap rounded-xl overflow-hidden" style="box-shadow:0 4px 20px rgba(26,46,74,0.06);">
+        <table data-id="348" class="comp-table">
+          <thead data-id="349">
+            <tr data-id="350">
+              <th data-id="351">Entity</th><th data-id="352">SE Tax?</th><th data-id="353">Corporate Tax?</th><th data-id="354">Payroll Req?</th><th data-id="355">Pass-Through?</th><th data-id="356">Forms</th>
+            </tr>
+          </thead>
+          <tbody data-id="357">
+            <tr data-id="358"><td data-id="359" class="font-semibold text-navy">Sole Prop / SMLLC</td><td data-id="360">Yes — all profit</td><td data-id="361">No</td><td data-id="362">No</td><td data-id="363">Yes (Sch C)</td><td data-id="364">1040 + Sch C</td></tr>
+            <tr data-id="365"><td data-id="366" class="font-semibold text-navy">Partnership</td><td data-id="367">Yes — active partners</td><td data-id="368">No</td><td data-id="369">No</td><td data-id="370">Yes (K-1)</td><td data-id="371">1065 + K-1</td></tr>
+            <tr data-id="372"><td data-id="373" class="font-semibold text-navy">S Corporation</td><td data-id="374">No — on K-1 income</td><td data-id="375">No</td><td data-id="376">Yes — officers</td><td data-id="377">Yes (K-1)</td><td data-id="378">1120-S + K-1</td></tr>
+            <tr data-id="379"><td data-id="380" class="font-semibold text-navy">C Corporation</td><td data-id="381">No</td><td data-id="382">Yes — 21%</td><td data-id="383">Yes — officers</td><td data-id="384">No</td><td data-id="385">1120</td></tr>
+            <tr data-id="386"><td data-id="387" class="font-semibold text-navy">Nonprofit</td><td data-id="388">No</td><td data-id="389">No (mostly)</td><td data-id="390">Yes — employees</td><td data-id="391">No</td><td data-id="392">990</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 9: ENTITY SELECTION FRAMEWORK -->
+  <section data-id="393" id="framework" class="data-section page-break" style="background:#fff;">
+    <div data-id="394" class="section-block">
+      <div data-id="395" class="section-subtitle">Section 9</div>
+      <div data-id="396" class="section-title">Entity Selection Framework</div>
+      <div data-id="397" class="gold-rule"></div>
+      <p data-id="398" class="text-sm text-charcoal/70 mb-6">KT's decision framework — walk through these questions with your client.</p>
+      <div data-id="399" class="space-y-4">
+        <div data-id="400" class="decision-node">
+          <div data-id="401" class="flex items-center gap-3 mb-2"><span data-id="402" class="step-circle text-sm" style="width:32px;height:32px;font-size:0.75rem;">Q1</span><h4 data-id="403" class="font-semibold text-navy text-sm">Is the business profitable?</h4></div>
+          <div data-id="404" class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-11">
+            <div data-id="405" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Under $40K → <strong data-id="406">Sole Prop may be fine</strong></div>
+            <div data-id="407" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Over $40K → <strong data-id="408">Consider S Corp</strong></div>
+          </div>
+        </div>
+        <div data-id="409" class="flex justify-center"><i data-id="410" data-lucide="arrow-down" class="w-5 h-5 text-rose-gold"></i></div>
+        <div data-id="411" class="decision-node">
+          <div data-id="412" class="flex items-center gap-3 mb-2"><span data-id="413" class="step-circle text-sm" style="width:32px;height:32px;font-size:0.75rem;">Q2</span><h4 data-id="414" class="font-semibold text-navy text-sm">Are there multiple owners?</h4></div>
+          <div data-id="415" class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-11">
+            <div data-id="416" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Yes → <strong data-id="417">Partnership or S Corp</strong></div>
+            <div data-id="418" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">No → <strong data-id="419">Sole Prop or S Corp</strong></div>
+          </div>
+        </div>
+        <div data-id="420" class="flex justify-center"><i data-id="421" data-lucide="arrow-down" class="w-5 h-5 text-rose-gold"></i></div>
+        <div data-id="422" class="decision-node">
+          <div data-id="423" class="flex items-center gap-3 mb-2"><span data-id="424" class="step-circle text-sm" style="width:32px;height:32px;font-size:0.75rem;">Q3</span><h4 data-id="425" class="font-semibold text-navy text-sm">Do you need outside investors?</h4></div>
+          <div data-id="426" class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-11">
+            <div data-id="427" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Yes, institutional → <strong data-id="428">C Corp</strong></div>
+            <div data-id="429" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">No → <strong data-id="430">Pass-through entity</strong></div>
+          </div>
+        </div>
+        <div data-id="431" class="flex justify-center"><i data-id="432" data-lucide="arrow-down" class="w-5 h-5 text-rose-gold"></i></div>
+        <div data-id="433" class="decision-node">
+          <div data-id="434" class="flex items-center gap-3 mb-2"><span data-id="435" class="step-circle text-sm" style="width:32px;height:32px;font-size:0.75rem;">Q4</span><h4 data-id="436" class="font-semibold text-navy text-sm">Is liability protection critical?</h4></div>
+          <div data-id="437" class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-11">
+            <div data-id="438" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Yes → <strong data-id="439">LLC or Corp structure</strong></div>
+            <div data-id="440" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">No → <strong data-id="441">Sole Prop possible</strong></div>
+          </div>
+        </div>
+        <div data-id="442" class="flex justify-center"><i data-id="443" data-lucide="arrow-down" class="w-5 h-5 text-rose-gold"></i></div>
+        <div data-id="444" class="decision-node">
+          <div data-id="445" class="flex items-center gap-3 mb-2"><span data-id="446" class="step-circle text-sm" style="width:32px;height:32px;font-size:0.75rem;">Q5</span><h4 data-id="447" class="font-semibold text-navy text-sm">What are the benefit needs?</h4></div>
+          <div data-id="448" class="grid grid-cols-1 md:grid-cols-2 gap-2 pl-11">
+            <div data-id="449" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Broad fringe benefits → <strong data-id="450">C Corp may be beneficial</strong></div>
+            <div data-id="451" class="bg-cream rounded-lg p-3 text-xs text-charcoal/75">Basic / none → <strong data-id="452">Pass-through OK</strong></div>
+          </div>
+        </div>
+      </div>
+      <div data-id="453" class="kt-callout mt-8">
+        <div data-id="454" class="kt-label">KT SAYS</div>
+        <p data-id="455">"The S corporation is not right for every business. I see preparers push clients into S corp elections when the client is making $25,000 a year. The cost of running payroll, filing a separate corporate return, and maintaining the corporate formalities can easily exceed the SE tax savings at that income level. Do the math first. Always."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 10: ENTITY CONVERSION ISSUES -->
+  <section data-id="456" id="conversion" class="data-section page-break" style="background:#FAF7F2;">
+    <div data-id="457" class="section-block">
+      <div data-id="458" class="section-subtitle">Section 10</div>
+      <div data-id="459" class="section-title">Entity Conversion Issues</div>
+      <div data-id="460" class="gold-rule"></div>
+      <div data-id="461" class="warning-panel mb-6">
+        <h4 data-id="462" class="text-sm font-bold text-red-800 flex items-center gap-2"><i data-id="463" data-lucide="alert-triangle" class="w-4 h-4"></i> Converting between entity types has tax consequences that can be severe.</h4>
+      </div>
+      <div data-id="464" class="space-y-4">
+        <div data-id="465" class="bg-white rounded-xl p-5">
+          <h4 data-id="466" class="font-semibold text-navy text-sm mb-2">Sole Prop → S Corp</h4>
+          <p data-id="467" class="text-sm text-charcoal/75 leading-relaxed">Generally not taxable if assets transferred to newly formed corp in § 351 exchange. But watch for: built-in gains, depreciation recapture.</p>
+        </div>
+        <div data-id="468" class="bg-white rounded-xl p-5">
+          <h4 data-id="469" class="font-semibold text-navy text-sm mb-2">Partnership → S Corp</h4>
+          <p data-id="470" class="text-sm text-charcoal/75 leading-relaxed">More complex — "check-the-box" or merger method. Tax consequences depend on which method is used.</p>
+        </div>
+        <div data-id="471" class="bg-white rounded-xl p-5">
+          <h4 data-id="472" class="font-semibold text-navy text-sm mb-2">C Corp → S Corp</h4>
+          <p data-id="473" class="text-sm text-charcoal/75 leading-relaxed">Must meet all S corp requirements. <strong data-id="474">Built-In Gains (BIG) Tax</strong> applies for 5 years on assets that had unrealized gains at time of election.</p>
+        </div>
+        <div data-id="475" class="bg-white rounded-xl p-5">
+          <h4 data-id="476" class="font-semibold text-navy text-sm mb-2">S Corp → C Corp</h4>
+          <p data-id="477" class="text-sm text-charcoal/75 leading-relaxed">Revocation of S election. Once revoked, <strong data-id="478">cannot re-elect for 5 years</strong> without IRS consent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 11: PASSIVE & AT-RISK -->
+  <section data-id="479" id="passive" class="data-section page-break" style="background:#fff;">
+    <div data-id="480" class="section-block">
+      <div data-id="481" class="section-subtitle">Section 11</div>
+      <div data-id="482" class="section-title">Passive Activity & At-Risk Rules</div>
+      <div data-id="483" class="gold-rule"></div>
+      <div data-id="484" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-id="485" class="bg-cream rounded-2xl p-6">
+          <h4 data-id="486" class="font-semibold text-navy text-sm mb-3 flex items-center gap-2"><i data-id="487" data-lucide="lock" class="w-4 h-4 text-rose-gold"></i> Passive Activity Rules</h4>
+          <ul data-id="488" class="text-sm text-charcoal/75 space-y-2 leading-relaxed">
+            <li data-id="489">Losses from passive activities deductible <strong data-id="490">only against passive income</strong> — not wages or active business income</li>
+            <li data-id="491">Seven material participation tests</li>
+            <li data-id="492">Rental activities are per se passive (exception for real estate professionals)</li>
+            <li data-id="493">Suspended passive losses carry forward until passive income exists or activity is disposed</li>
+          </ul>
+        </div>
+        <div data-id="494" class="bg-cream rounded-2xl p-6">
+          <h4 data-id="495" class="font-semibold text-navy text-sm mb-3 flex items-center gap-2"><i data-id="496" data-lucide="shield-alert" class="w-4 h-4 text-rose-gold"></i> At-Risk Rules</h4>
+          <ul data-id="497" class="text-sm text-charcoal/75 space-y-2 leading-relaxed">
+            <li data-id="498">Loss deductions limited to <strong data-id="499">amount at risk</strong> in the activity</li>
+            <li data-id="500">At-risk = cash invested + loans for which personally liable</li>
+            <li data-id="501">Does NOT include nonrecourse debt (exception for real estate)</li>
+            <li data-id="502">Losses in excess of at-risk amount suspended and carried forward</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 12: QBI DEDUCTION -->
+  <section data-id="503" id="qbi" class="data-section page-break" style="background:#FAF7F2;">
+    <div data-id="504" class="section-block">
+      <div data-id="505" class="section-subtitle">Section 12</div>
+      <div data-id="506" class="section-title">QBI Deduction — § 199A Overview</div>
+      <div data-id="507" class="gold-rule"></div>
+      <div data-id="508" class="bg-white rounded-2xl p-6 md:p-8 border-l-4 border-rose-gold">
+        <div data-id="509" class="space-y-4">
+          <div data-id="510" class="flex items-start gap-3">
+            <i data-id="511" data-lucide="user-check" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i>
+            <div data-id="512"><span data-id="513" class="font-semibold text-navy text-sm">Eligible:</span><span data-id="514" class="text-sm text-charcoal/75 ml-1">Self-employed, S corp shareholders, partnership partners in qualified trades or businesses</span></div>
+          </div>
+          <div data-id="515" class="flex items-start gap-3">
+            <i data-id="516" data-lucide="percent" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i>
+            <div data-id="517"><span data-id="518" class="font-semibold text-navy text-sm">Deduction:</span><span data-id="519" class="text-sm text-charcoal/75 ml-1">Up to <strong data-id="520">20%</strong> of qualified business income</span></div>
+          </div>
+          <div data-id="521" class="flex items-start gap-3">
+            <i data-id="522" data-lucide="alert-circle" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i>
+            <div data-id="523"><span data-id="524" class="font-semibold text-navy text-sm">Limitations:</span><span data-id="525" class="text-sm text-charcoal/75 ml-1">Apply at higher income levels (2024: $383,900 MFJ / $191,950 single)</span></div>
+          </div>
+          <div data-id="526" class="flex items-start gap-3">
+            <i data-id="527" data-lucide="briefcase" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i>
+            <div data-id="528"><span data-id="529" class="font-semibold text-navy text-sm">SSTBs:</span><span data-id="530" class="text-sm text-charcoal/75 ml-1">Phase out at higher income — health, law, consulting, financial services, performing arts (excludes engineering & architecture)</span></div>
+          </div>
+          <div data-id="531" class="flex items-start gap-3">
+            <i data-id="532" data-lucide="calculator" class="w-5 h-5 text-rose-gold flex-shrink-0 mt-0.5"></i>
+            <div data-id="533"><span data-id="534" class="font-semibold text-navy text-sm">W-2 & Capital Limitations:</span><span data-id="535" class="text-sm text-charcoal/75 ml-1">Apply above threshold</span></div>
+          </div>
+          <div data-id="536" class="flex items-start gap-3">
+            <i data-id="537" data-lucide="x-circle" class="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5"></i>
+            <div data-id="538"><span data-id="539" class="font-semibold text-navy text-sm">Note:</span><span data-id="540" class="text-sm text-charcoal/75 ml-1">C corporations are <strong data-id="541">NOT</strong> eligible for QBI deduction</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-id="542" class="py-8 text-center" style="background:var(--navy-dark);">
+    <p data-id="543" class="font-display text-rose-gold text-sm font-bold mb-1">KT THE CPA</p>
+    <p data-id="544" class="text-white/30 text-xs">Unit 3: Business Entity Selection</p>
+    <p data-id="545" class="text-white/20 text-[10px] mt-3">© KT THE CPA | All Rights Reserved</p>
+    <p data-id="546" class="text-white/15 text-[10px] mt-4">Made by Copilot</p>
+  </footer>
+</div>
+
+<!-- Back to Top -->
+<button data-id="547" class="back-to-top no-print" id="back-to-top"><i data-id="548" data-lucide="arrow-up" class="w-5 h-5"></i></button>
+
+<!-- Mobile overlay -->
+<div data-id="549" id="mobile-overlay" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+
+<script>
+if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+  lucide.createIcons();
+}
+
+// ========== SIDEBAR & NAV ==========
+const sections = document.querySelectorAll('.data-section');
+const sidebarLinks = document.querySelectorAll('.sidebar-link');
+const progressBar = document.getElementById('progress-bar');
+const progressText = document.getElementById('progress-text');
+
+function updateActiveSection() {
+  let current = '';
+  const scrollTop = window.scrollY + 120;
+  sections.forEach(function(sec) {
+    if (sec.offsetTop <= scrollTop) current = sec.id;
+  });
+  sidebarLinks.forEach(function(link) {
+    link.classList.toggle('active', link.dataset.section === current);
+  });
+  // Progress
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.round((window.scrollY / docHeight) * 100)) : 0;
+  progressBar.style.width = pct + '%';
+  progressText.textContent = pct + '% complete';
+}
+window.addEventListener('scroll', updateActiveSection);
+updateActiveSection();
+
+// ========== PRINT ==========
+document.getElementById('print-btn').addEventListener('click', function() {
+  window.print();
+});
+
+// ========== BACK TO TOP ==========
+const backBtn = document.getElementById('back-to-top');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 600) { backBtn.style.display = 'flex'; }
+  else { backBtn.style.display = 'none'; }
+});
+backBtn.addEventListener('click', function() {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// ========== MOBILE MENU ==========
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('mobile-overlay');
+const mobileBtn = document.getElementById('mobile-menu-btn');
+
+mobileBtn.addEventListener('click', function() {
+  sidebar.classList.add('open');
+  overlay.classList.remove('hidden');
+});
+overlay.addEventListener('click', function() {
+  sidebar.classList.remove('open');
+  overlay.classList.add('hidden');
+});
+sidebarLinks.forEach(function(link) {
+  link.addEventListener('click', function() {
+    if (window.innerWidth < 768) {
+      sidebar.classList.remove('open');
+      overlay.classList.add('hidden');
+    }
+  });
+});
+</script>
+</body>
+</html>

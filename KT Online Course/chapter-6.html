@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KT THE CPA – Unit 6 S Corporation Returns Form 1120-S Course Module</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { DEFAULT: '#1A2E4A', dark: '#0F1C30', light: '#243A5C' },
+        rose: { gold: '#C4956A', light: '#E8D0B8', soft: '#D4AD8C' },
+        cream: { DEFAULT: '#FAF7F2', dark: '#F0E8DF' },
+        charcoal: '#2D2D2D',
+        brand: { white: '#FFFFFF' }
+      },
+      fontFamily: {
+        display: ['Playfair Display', 'serif'],
+        sans: ['Inter', 'sans-serif']
+      }
+    }
+  }
+};
+</script>
+<style>
+:root {
+  --navy: #1A2E4A;
+  --navy-dark: #0F1C30;
+  --rose-gold: #C4956A;
+  --rose-light: #E8D0B8;
+  --cream: #FAF7F2;
+  --cream-dark: #F0E8DF;
+  --white: #FFFFFF;
+  --charcoal: #2D2D2D;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--charcoal); }
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream-dark); }
+::-webkit-scrollbar-thumb { background: var(--rose-gold); border-radius: 3px; }
+/* Sidebar */
+#sidebar {
+  position: fixed; top: 48px; left: 0; width: 260px; height: calc(100vh - 48px);
+  background: var(--navy-dark); overflow-y: auto; z-index: 40;
+  transition: transform 0.3s ease;
+}
+#sidebar::-webkit-scrollbar-thumb { background: var(--rose-gold); }
+#sidebar::-webkit-scrollbar-track { background: var(--navy); }
+.sidebar-link {
+  display: flex; align-items: flex-start; gap: 8px; padding: 7px 16px;
+  color: #b0bec5; font-size: 12px; cursor: pointer; transition: all 0.2s;
+  text-decoration: none; line-height: 1.35; border-left: 3px solid transparent;
+}
+.sidebar-link:hover { color: var(--rose-light); background: rgba(196,149,106,0.08); }
+.sidebar-link.active { color: var(--rose-gold); border-left-color: var(--rose-gold); background: rgba(196,149,106,0.12); font-weight: 600; }
+.sidebar-link .link-num { min-width: 18px; color: var(--rose-gold); font-weight: 600; font-size: 10px; margin-top: 1px; }
+/* Main content */
+#main-content {
+  margin-left: 260px; margin-top: 48px; padding: 0; max-width: calc(900px + 260px + 80px);
+}
+.content-area { max-width: 900px; margin: 0 auto; padding: 32px 40px 60px 40px; }
+/* Top bar */
+#top-bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 48px;
+  background: var(--navy); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 20px; z-index: 50;
+  border-bottom: 2px solid var(--rose-gold);
+}
+/* Section styles */
+.section-block { margin-bottom: 48px; scroll-margin-top: 64px; }
+.section-title {
+  font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700;
+  color: var(--navy); margin-bottom: 16px; padding-bottom: 10px;
+  border-bottom: 2px solid var(--rose-light);
+}
+.section-title .sec-num { color: var(--rose-gold); margin-right: 6px; }
+/* Cover */
+#cover-page {
+  background: var(--navy-dark); min-height: 100vh; display: flex;
+  align-items: center; justify-content: center; text-align: center;
+  margin-left: 260px; margin-top: 48px; padding: 60px 40px;
+}
+/* Cards */
+.vocab-card {
+  background: var(--white); border-radius: 10px; padding: 18px 20px;
+  border-left: 4px solid var(--rose-gold); transition: box-shadow 0.2s;
+}
+.vocab-card:hover { box-shadow: 0 4px 16px rgba(26,46,74,0.08); }
+.vocab-card .term { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 4px; }
+.vocab-card .def { color: #444; font-size: 13px; line-height: 1.55; }
+/* KT Says */
+.kt-callout {
+  background: var(--cream); border-left: 4px solid var(--rose-gold); border-radius: 0 10px 10px 0;
+  padding: 20px 24px; margin: 20px 0; position: relative;
+}
+.kt-callout::before {
+  content: 'KT SAYS'; position: absolute; top: -10px; left: 16px;
+  background: var(--rose-gold); color: white; font-size: 10px; font-weight: 700;
+  padding: 2px 10px; border-radius: 4px; letter-spacing: 1px;
+}
+/* Warning box */
+.warning-box {
+  background: #fef2f2; border-left: 4px solid #dc2626; border-radius: 0 10px 10px 0;
+  padding: 18px 22px; margin: 16px 0;
+}
+/* Info box */
+.info-box {
+  background: var(--cream-dark); border-left: 4px solid var(--navy); border-radius: 0 10px 10px 0;
+  padding: 18px 22px; margin: 16px 0;
+}
+/* Code box */
+.code-box {
+  background: var(--navy-dark); color: #e0e0e0; border-radius: 10px;
+  padding: 20px 24px; font-family: 'Courier New', monospace; font-size: 13px;
+  line-height: 1.7; overflow-x: auto; margin: 16px 0;
+}
+.code-box .hl { color: var(--rose-gold); }
+.code-box .wh { color: #fff; }
+.code-box .gr { color: #81c784; }
+.code-box .rd { color: #ef9a9a; }
+/* Table */
+.styled-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; margin: 16px 0; font-size: 13px; }
+.styled-table thead th { background: var(--navy); color: var(--white); padding: 12px 14px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.styled-table tbody td { padding: 11px 14px; border-bottom: 1px solid var(--cream-dark); background: var(--white); }
+.styled-table tbody tr:last-child td { border-bottom: none; }
+.styled-table tbody tr:hover td { background: var(--cream); }
+/* Checklist */
+.check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; }
+.check-item input[type="checkbox"] { accent-color: var(--rose-gold); margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+/* Expandable */
+.expand-card { background: var(--white); border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--cream-dark); overflow: hidden; }
+.expand-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-weight: 600; color: var(--navy); font-size: 14px; }
+.expand-header:hover { background: var(--cream); }
+.expand-body { display: none; padding: 0 20px 18px 20px; font-size: 13px; line-height: 1.65; color: #444; }
+.expand-body.open { display: block; }
+/* Completion */
+.section-check { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 14px; background: var(--cream-dark); border-radius: 8px; }
+.section-check label { font-size: 12px; color: #666; cursor: pointer; }
+.section-check input { accent-color: var(--rose-gold); }
+/* Progress */
+#progress-bar { height: 3px; background: var(--rose-gold); width: 0%; transition: width 0.5s; position: fixed; top: 48px; left: 0; z-index: 49; }
+/* Back to top */
+#back-to-top {
+  position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px;
+  background: var(--navy); color: var(--rose-gold); border-radius: 50%;
+  display: none; align-items: center; justify-content: center; cursor: pointer;
+  z-index: 50; border: 2px solid var(--rose-gold); transition: all 0.2s;
+}
+#back-to-top:hover { background: var(--rose-gold); color: white; }
+/* Rose gold banner */
+.rg-banner {
+  background: linear-gradient(135deg, var(--rose-gold), var(--rose-light));
+  color: var(--navy-dark); border-radius: 10px; padding: 22px 28px;
+  font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700;
+  text-align: center; margin: 16px 0; line-height: 1.4;
+}
+/* Side by side panels */
+.dual-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.panel { background: var(--white); border-radius: 10px; padding: 20px; border-top: 3px solid var(--rose-gold); }
+/* Flow diagram */
+.flow-step { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 13px; }
+.flow-arrow { color: var(--rose-gold); font-weight: 700; min-width: 20px; }
+/* IRS panel */
+.irs-panel { background: var(--navy-dark); border-radius: 10px; padding: 24px 28px; color: #ccc; border-top: 3px solid var(--rose-gold); }
+.irs-panel .irs-item { padding: 5px 0; font-size: 13px; }
+.irs-panel .irs-item span { color: var(--rose-gold); font-weight: 600; }
+/* Mobile */
+@media (max-width: 768px) {
+  #sidebar { transform: translateX(-100%); width: 280px; }
+  #sidebar.open { transform: translateX(0); }
+  #main-content { margin-left: 0; }
+  #cover-page { margin-left: 0; min-height: auto; padding: 40px 20px; }
+  .content-area { padding: 20px 16px 40px 16px; }
+  .section-title { font-size: 18px; }
+  .dual-panel { grid-template-columns: 1fr; }
+  .vocab-grid { grid-template-columns: 1fr !important; }
+}
+/* Print */
+@media print {
+  #sidebar, #top-bar, #progress-bar, #back-to-top, #mobile-menu-btn, .no-print, .section-check { display: none !important; }
+  #main-content { margin-left: 0 !important; margin-top: 0 !important; }
+  #cover-page { margin-left: 0 !important; margin-top: 0 !important; page-break-after: always; }
+  .content-area { padding: 20px !important; max-width: 100% !important; }
+  .section-block { page-break-inside: avoid; }
+  body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  @page { margin: 0.75in; @top-center { content: "KT THE CPA | Unit 6: S Corporation Returns — Form 1120-S"; font-size: 9px; color: #999; } }
+  .expand-body { display: block !important; }
+}
+</style>
+</head>
+<body data-id="0">
+<app-icon data-id="1" hidden data-icon="book-open" data-palette="Earth"></app-icon>
+<app-disclaimer data-id="2" intent="tax"></app-disclaimer>
+
+<!-- Progress Bar -->
+<div data-id="3" id="progress-bar"></div>
+
+<!-- Top Bar -->
+<header data-id="4" id="top-bar">
+  <div data-id="5" class="flex items-center gap-3">
+    <button data-id="6" id="mobile-menu-btn" class="md:hidden p-1" aria-label="Open menu">
+      <i data-id="7" data-lucide="menu" class="w-5 h-5 text-rose-gold"></i>
+    </button>
+    <span data-id="8" class="font-display text-sm md:text-base text-white tracking-wide">KT THE CPA</span>
+    <span data-id="9" class="text-rose-light text-xs md:text-sm hidden sm:inline">| Unit 6: S Corporation Returns — Form 1120-S</span>
+  </div>
+  <button data-id="10" id="print-btn" class="no-print flex items-center gap-1.5 bg-rose-gold/20 hover:bg-rose-gold/30 text-rose-light px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+    <i data-id="11" data-lucide="printer" class="w-3.5 h-3.5"></i>
+    <span data-id="12" class="hidden sm:inline">Print / Save PDF</span>
+  </button>
+</header>
+
+<!-- Sidebar -->
+<nav data-id="13" id="sidebar">
+  <div data-id="14" class="px-4 pt-4 pb-3">
+    <div data-id="15" class="text-rose-gold font-display text-sm font-semibold tracking-wider">UNIT 6</div>
+    <div data-id="16" class="text-gray-400 text-xs mt-0.5">S Corporation Returns</div>
+    <div data-id="17" class="flex items-center gap-2 mt-3 mb-1">
+      <div data-id="18" class="flex-1 h-1.5 bg-navy rounded-full overflow-hidden">
+        <div data-id="19" id="sidebar-progress" class="h-full bg-rose-gold rounded-full transition-all" style="width:0%"></div>
+      </div>
+      <span data-id="20" id="sidebar-pct" class="text-[10px] text-rose-gold font-semibold">0%</span>
+    </div>
+  </div>
+  <div data-id="21" class="border-t border-white/10 py-2">
+    <a data-id="22" class="sidebar-link" data-target="cover"><span data-id="23" class="link-num">▪</span> Cover Page</a>
+    <a data-id="24" class="sidebar-link" data-target="sec1"><span data-id="25" class="link-num">1</span> Learning Objectives</a>
+    <a data-id="26" class="sidebar-link" data-target="sec2"><span data-id="27" class="link-num">2</span> Vocabulary</a>
+    <a data-id="28" class="sidebar-link" data-target="sec3"><span data-id="29" class="link-num">3</span> IRS Authority</a>
+    <a data-id="30" class="sidebar-link" data-target="sec4"><span data-id="31" class="link-num">4</span> The S Corporation</a>
+    <a data-id="32" class="sidebar-link" data-target="sec5"><span data-id="33" class="link-num">5</span> Reasonable Compensation</a>
+    <a data-id="34" class="sidebar-link" data-target="sec6"><span data-id="35" class="link-num">6</span> Form 1120-S Structure</a>
+    <a data-id="36" class="sidebar-link" data-target="sec7"><span data-id="37" class="link-num">7</span> Page 1 — Income & Deductions</a>
+    <a data-id="38" class="sidebar-link" data-target="sec8"><span data-id="39" class="link-num">8</span> Schedule K</a>
+    <a data-id="40" class="sidebar-link" data-target="sec9"><span data-id="41" class="link-num">9</span> Schedule K-1</a>
+    <a data-id="42" class="sidebar-link" data-target="sec10"><span data-id="43" class="link-num">10</span> Shareholder Basis</a>
+    <a data-id="44" class="sidebar-link" data-target="sec11"><span data-id="45" class="link-num">11</span> AAA</a>
+    <a data-id="46" class="sidebar-link" data-target="sec12"><span data-id="47" class="link-num">12</span> Fringe Benefits (&gt;2%)</a>
+    <a data-id="48" class="sidebar-link" data-target="sec13"><span data-id="49" class="link-num">13</span> Built-In Gains Tax</a>
+    <a data-id="50" class="sidebar-link" data-target="sec14"><span data-id="51" class="link-num">14</span> Shareholder Loans</a>
+    <a data-id="52" class="sidebar-link" data-target="sec15"><span data-id="53" class="link-num">15</span> CPA Review Procedures</a>
+    <a data-id="54" class="sidebar-link" data-target="sec16"><span data-id="55" class="link-num">16</span> Client Interview</a>
+    <a data-id="56" class="sidebar-link" data-target="sec17"><span data-id="57" class="link-num">17</span> Documents Needed</a>
+    <a data-id="58" class="sidebar-link" data-target="sec18"><span data-id="59" class="link-num">18</span> Book-to-Tax Differences</a>
+    <a data-id="60" class="sidebar-link" data-target="sec19"><span data-id="61" class="link-num">19</span> Common Errors & Audit Risks</a>
+    <a data-id="62" class="sidebar-link" data-target="sec20"><span data-id="63" class="link-num">20</span> Case Study</a>
+  </div>
+  <div data-id="64" class="px-4 py-3 border-t border-white/10">
+    <button data-id="65" id="sidebar-close" class="md:hidden w-full py-2 text-xs text-rose-light bg-white/5 rounded-lg hover:bg-white/10 transition">Close Menu</button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div data-id="66" id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden"></div>
+
+<!-- COVER PAGE -->
+<section data-id="67" id="cover" class="section-block" style="margin:0;padding:0;">
+<div data-id="68" id="cover-page">
+  <div data-id="69">
+    <div data-id="70" class="font-display text-4xl md:text-6xl font-bold tracking-wide" style="color:var(--rose-gold);">KT THE CPA</div>
+    <div data-id="71" class="mt-6 text-rose-gold text-xs md:text-sm font-semibold tracking-[0.3em] uppercase">Unit 6</div>
+    <div data-id="72" class="mt-4 text-white font-display text-xl md:text-3xl font-semibold leading-snug">S Corporation Returns — Form 1120-S</div>
+    <div data-id="73" class="mt-6" style="width:80px;height:2px;background:var(--rose-gold);margin:0 auto;"></div>
+    <div data-id="74" class="mt-6 text-cream text-base md:text-lg font-display">CHAPTER 6: Form 1120-S: The S Corporation Return</div>
+    <div data-id="75" class="mt-8" style="width:120px;height:1px;background:var(--rose-gold);margin:0 auto;opacity:0.5;"></div>
+    <div data-id="76" class="mt-6 text-xs tracking-wider" style="color:var(--rose-light);opacity:0.7;">© KT THE CPA | All Rights Reserved</div>
+  </div>
+</div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div data-id="77" id="main-content">
+<div data-id="78" class="content-area">
+
+<!-- SECTION 1: LEARNING OBJECTIVES -->
+<section data-id="79" id="sec1" class="section-block">
+<div data-id="80" class="section-title"><span data-id="81" class="sec-num">§1</span> Learning Objectives</div>
+<div data-id="82" style="background:var(--cream);border-left:4px solid var(--navy);border-radius:0 10px 10px 0;padding:22px 26px;">
+  <div data-id="83" class="space-y-3">
+    <div data-id="84" class="flex items-start gap-3"><span data-id="85" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="86" class="text-sm leading-relaxed">Identify S corporation eligibility requirements and the election process</span></div>
+    <div data-id="87" class="flex items-start gap-3"><span data-id="88" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="89" class="text-sm leading-relaxed">Prepare Form 1120-S income and deduction sections</span></div>
+    <div data-id="90" class="flex items-start gap-3"><span data-id="91" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="92" class="text-sm leading-relaxed">Prepare Schedule K and allocate items to shareholders</span></div>
+    <div data-id="93" class="flex items-start gap-3"><span data-id="94" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="95" class="text-sm leading-relaxed">Prepare Schedule K-1 for each shareholder</span></div>
+    <div data-id="96" class="flex items-start gap-3"><span data-id="97" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="98" class="text-sm leading-relaxed">Explain and calculate reasonable compensation for officer-shareholders</span></div>
+    <div data-id="99" class="flex items-start gap-3"><span data-id="100" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="101" class="text-sm leading-relaxed">Calculate and track shareholder stock basis and debt basis</span></div>
+    <div data-id="102" class="flex items-start gap-3"><span data-id="103" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="104" class="text-sm leading-relaxed">Explain and maintain the Accumulated Adjustments Account (AAA)</span></div>
+    <div data-id="105" class="flex items-start gap-3"><span data-id="106" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="107" class="text-sm leading-relaxed">Handle distributions correctly and determine taxability</span></div>
+    <div data-id="108" class="flex items-start gap-3"><span data-id="109" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="110" class="text-sm leading-relaxed">Prepare Schedule M-1, M-2, and the balance sheet</span></div>
+    <div data-id="111" class="flex items-start gap-3"><span data-id="112" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="113" class="text-sm leading-relaxed">Identify built-in gains tax and passive income tax issues</span></div>
+    <div data-id="114" class="flex items-start gap-3"><span data-id="115" style="color:var(--rose-gold);font-size:16px;">✓</span><span data-id="116" class="text-sm leading-relaxed">Handle loans between shareholders and the S corporation</span></div>
+  </div>
+</div>
+<div data-id="117" class="section-check no-print"><input data-id="118" type="checkbox" class="sec-complete" data-sec="1" id="sc1"><label data-id="119" for="sc1">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 2: VOCABULARY -->
+<section data-id="120" id="sec2" class="section-block">
+<div data-id="121" class="section-title"><span data-id="122" class="sec-num">§2</span> Vocabulary</div>
+<div data-id="123" class="vocab-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+  <div data-id="124" class="vocab-card"><div data-id="125" class="term">Form 1120-S</div><div data-id="126" class="def">U.S. Income Tax Return for an S Corporation. An informational return — the S corporation generally pays no federal income tax.</div></div>
+  <div data-id="127" class="vocab-card"><div data-id="128" class="term">Reasonable Compensation</div><div data-id="129" class="def">The salary that must be paid to shareholder-employees who perform services for the S corporation. Required by IRC § 3121.</div></div>
+  <div data-id="130" class="vocab-card"><div data-id="131" class="term">Stock Basis</div><div data-id="132" class="def">A shareholder's tax basis in their S corporation stock. Determines the deductibility of losses and the taxability of distributions.</div></div>
+  <div data-id="133" class="vocab-card"><div data-id="134" class="term">Debt Basis</div><div data-id="135" class="def">Basis created when a shareholder makes a direct loan to the S corporation. Can be used to absorb losses after stock basis is reduced to zero.</div></div>
+  <div data-id="136" class="vocab-card"><div data-id="137" class="term">Accumulated Adjustments Account (AAA)</div><div data-id="138" class="def">A corporate-level account that tracks cumulative undistributed S corporation net income already taxed to shareholders. Distributions from AAA are generally tax-free.</div></div>
+  <div data-id="139" class="vocab-card"><div data-id="140" class="term">Other Adjustments Account (OAA)</div><div data-id="141" class="def">Tracks tax-exempt income and nondeductible expenses at the corporate level.</div></div>
+  <div data-id="142" class="vocab-card"><div data-id="143" class="term">Accumulated Earnings and Profits (AE&P)</div><div data-id="144" class="def">C corporation earnings never distributed before the S election was made. Distributions from AE&P are taxable dividends.</div></div>
+  <div data-id="145" class="vocab-card"><div data-id="146" class="term">Built-In Gains Tax (BIG Tax)</div><div data-id="147" class="def">A corporate-level tax under IRC § 1374 on an S corporation formerly a C corporation if it disposes of assets with unrealized gains within the recognition period (generally 5 years after the S election).</div></div>
+  <div data-id="148" class="vocab-card"><div data-id="149" class="term">Excess Net Passive Income Tax</div><div data-id="150" class="def">A corporate-level tax when an S corporation with accumulated C corporation E&P has excessive passive income.</div></div>
+  <div data-id="151" class="vocab-card"><div data-id="152" class="term">Passive Income</div><div data-id="153" class="def">Income from rentals, interest, dividends, royalties, and other non-active-business sources.</div></div>
+  <div data-id="154" class="vocab-card"><div data-id="155" class="term">Officer Compensation</div><div data-id="156" class="def">Wages paid to shareholders who are officers. Subject to payroll taxes; must be reasonable.</div></div>
+  <div data-id="157" class="vocab-card"><div data-id="158" class="term">Fringe Benefits</div><div data-id="159" class="def">Non-cash compensation. For S corporation shareholders owning more than 2%, most fringe benefits are includable in gross income.</div></div>
+  <div data-id="160" class="vocab-card"><div data-id="161" class="term">Form W-2</div><div data-id="162" class="def">Wage and Tax Statement. Required for every officer-shareholder receiving compensation.</div></div>
+</div>
+<div data-id="163" class="section-check no-print"><input data-id="164" type="checkbox" class="sec-complete" data-sec="2" id="sc2"><label data-id="165" for="sc2">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 3: IRS AUTHORITY -->
+<section data-id="166" id="sec3" class="section-block">
+<div data-id="167" class="section-title"><span data-id="168" class="sec-num">§3</span> IRS Authority</div>
+<div data-id="169" class="irs-panel">
+  <div data-id="170" class="irs-item"><span data-id="171">IRC §§ 1361–1379</span> — Subchapter S</div>
+  <div data-id="172" class="irs-item"><span data-id="173">IRC § 1366</span> — Pass-Through of Items to Shareholders</div>
+  <div data-id="174" class="irs-item"><span data-id="175">IRC § 1367</span> — Adjustments to Basis of Stock</div>
+  <div data-id="176" class="irs-item"><span data-id="177">IRC § 1368</span> — Distributions</div>
+  <div data-id="178" class="irs-item"><span data-id="179">IRC § 1374</span> — Built-In Gains Tax</div>
+  <div data-id="180" class="irs-item"><span data-id="181">IRC § 1375</span> — Excess Net Passive Income</div>
+  <div data-id="182" class="irs-item"><span data-id="183">IRC § 3121</span> — FICA — Reasonable Compensation</div>
+  <div data-id="184" class="irs-item"><span data-id="185">IRS Publication 589</span> — Tax Information on S Corporations</div>
+  <div data-id="186" class="irs-item"><span data-id="187">Form 1120-S Instructions</span> | <span data-id="188">Schedule K-1 (1120-S) Instructions</span></div>
+  <div data-id="189" class="irs-item"><span data-id="190">Revenue Ruling 59-221</span> | <span data-id="191">Revenue Procedure 2013-30</span> (Late S Elections)</div>
+</div>
+<div data-id="192" class="section-check no-print"><input data-id="193" type="checkbox" class="sec-complete" data-sec="3" id="sc3"><label data-id="194" for="sc3">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 4: PLAIN LANGUAGE -->
+<section data-id="195" id="sec4" class="section-block">
+<div data-id="196" class="section-title"><span data-id="197" class="sec-num">§4</span> Plain Language — The S Corporation</div>
+<div data-id="198" class="kt-callout" style="margin-top:24px;">
+  <p data-id="199" class="text-sm leading-relaxed italic" style="color:var(--charcoal);">"I have prepared thousands of business returns in my career. No entity generates more confusion — and more compliance problems — than the S corporation."</p>
+</div>
+<div data-id="200" class="kt-callout" style="margin-top:24px;">
+  <p data-id="201" class="text-sm leading-relaxed italic" style="color:var(--charcoal);">"Here is why: the S corporation looks simple. Income passes through to shareholders. Shareholders pay tax. Company pays no tax. Easy, right? Except there is the reasonable compensation requirement that many owners ignore. And the basis tracking that most preparers do not do. And the AAA account that has to be maintained. And the health insurance rules for greater-than-2% shareholders. And the built-in gains tax for former C corporations. And the fringe benefit limitations. And the distribution ordering rules."</p>
+</div>
+<div data-id="202" class="kt-callout" style="margin-top:24px;">
+  <p data-id="203" class="text-sm leading-relaxed italic" style="color:var(--charcoal);">"The S corporation is a high-compliance entity. Done correctly, it saves clients significant money in self-employment taxes. Done incorrectly, it creates IRS audit risk, personal liability for back payroll taxes, and a tax bill that could have been avoided. Your job is to do it correctly."</p>
+</div>
+<div data-id="204" class="section-check no-print"><input data-id="205" type="checkbox" class="sec-complete" data-sec="4" id="sc4"><label data-id="206" for="sc4">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 5: REASONABLE COMPENSATION -->
+<section data-id="207" id="sec5" class="section-block">
+<div data-id="208" class="section-title"><span data-id="209" class="sec-num">§5</span> Reasonable Compensation</div>
+<div data-id="210" class="rg-banner">
+  ⚠ This is the most important topic in S corporation taxation. ⚠<br data-id="211">
+  <span data-id="212" class="text-base font-sans font-semibold mt-1 block">This is the most important topic in S corporation taxation.</span>
+</div>
+
+<h3 data-id="213" class="text-base font-semibold mt-6 mb-3" style="color:var(--navy);">Why It Exists</h3>
+<p data-id="214" class="text-sm leading-relaxed mb-4">When S corp income passes through, distributions are NOT subject to FICA. This creates the incentive to take zero salary and receive everything as a distribution — avoiding 15.3% FICA entirely. IRC § 3121 requires shareholder-employees who perform services to receive reasonable compensation.</p>
+
+<div data-id="215" class="warning-box">
+  <div data-id="216" class="font-semibold text-sm mb-2" style="color:#991b1b;">⚠ Consequences of Getting This Wrong</div>
+  <p data-id="217" class="text-sm leading-relaxed mb-2">If IRS determines compensation is unreasonably low, it can reclassify distributions as wages. Corporation then owes:</p>
+  <ul data-id="218" class="text-sm space-y-1 ml-4 list-disc" style="color:#7f1d1d;">
+    <li data-id="219">Employer FICA taxes on reclassified amount</li>
+    <li data-id="220">Failure to deposit penalties (up to 15%)</li>
+    <li data-id="221">Failure to file penalties (W-2s, 941s not filed)</li>
+    <li data-id="222">Interest on all unpaid amounts</li>
+  </ul>
+  <p data-id="223" class="text-sm italic mt-3" style="color:#991b1b;">"I have seen IRS examiners reclassify years of distributions, resulting in six-figure tax bills that could have been completely avoided with proper planning."</p>
+</div>
+
+<h3 data-id="224" class="text-base font-semibold mt-6 mb-3" style="color:var(--navy);">What Is Reasonable Compensation?</h3>
+<div data-id="225" class="dual-panel">
+  <div data-id="226" class="panel">
+    <div data-id="227" class="font-semibold text-sm mb-2" style="color:var(--navy);">Factors</div>
+    <ul data-id="228" class="text-sm space-y-1.5 list-disc ml-4">
+      <li data-id="229">Training and experience</li>
+      <li data-id="230">Duties and responsibilities</li>
+      <li data-id="231">Time devoted to business</li>
+      <li data-id="232">Compensation paid to comparable non-shareholder employees</li>
+      <li data-id="233">What the business would pay a replacement</li>
+    </ul>
+  </div>
+  <div data-id="234" class="panel">
+    <div data-id="235" class="font-semibold text-sm mb-2" style="color:var(--navy);">Practical Guidance</div>
+    <p data-id="236" class="text-sm leading-relaxed">Many practitioners use the rule of thumb that officer compensation should be at least 30–40% of total S corporation income (wages + distributions) when shareholder is actively working. Not a safe harbor — a starting point.</p>
+    <p data-id="237" class="text-sm leading-relaxed mt-2"><strong data-id="238">Documentation:</strong> BLS wage data, industry salary surveys, compensation studies from professional organizations.</p>
+  </div>
+</div>
+
+<div data-id="239" class="kt-callout">
+  <p data-id="240" class="text-sm leading-relaxed italic">"Every year I get new S corporation clients who were told by a non-specialist that they can pay themselves a low salary and take the rest as distributions. Then they find out the IRS reclassified their distributions and now they owe $40,000 in back payroll taxes and penalties. When I take on a new S corp client, the first conversation is always about reasonable compensation. Always. Before we even look at the financials."</p>
+</div>
+<div data-id="241" class="section-check no-print"><input data-id="242" type="checkbox" class="sec-complete" data-sec="5" id="sc5"><label data-id="243" for="sc5">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 6: FORM 1120-S STRUCTURE -->
+<section data-id="244" id="sec6" class="section-block">
+<div data-id="245" class="section-title"><span data-id="246" class="sec-num">§6</span> Form 1120-S Structure</div>
+<div data-id="247" class="code-box">
+<span data-id="248" class="wh">Form 1120-S — Main Body</span>
+├── <span data-id="249" class="hl">Page 1:</span> Income and Deductions
+├── <span data-id="250" class="hl">Page 2:</span> Schedule B (Other Information)
+├── <span data-id="251" class="hl">Page 3:</span> Schedule K (Shareholders' Shares Summary)
+├── <span data-id="252" class="hl">Page 4:</span> Schedule K (Continued)
+├── <span data-id="253" class="hl">Page 5:</span> Schedule L (Balance Sheet)
+│          Schedule M-1 (Book-to-Tax Reconciliation)
+│          Schedule M-2 (AAA, OAA, AE&P Analysis)
+└── <span data-id="254" class="hl">Supporting Schedules</span>
+
+<span data-id="255" class="gr">Attachments:</span>
+  Schedule K-1 for each shareholder
+  Form 4562 (Depreciation)
+  Form 4797 (Asset Sales)
+  Form 8825 (Rental Real Estate)
+  Officer compensation statement
+</div>
+<div data-id="256" class="section-check no-print"><input data-id="257" type="checkbox" class="sec-complete" data-sec="6" id="sc6"><label data-id="258" for="sc6">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 7: PAGE 1 — INCOME AND DEDUCTIONS -->
+<section data-id="259" id="sec7" class="section-block">
+<div data-id="260" class="section-title"><span data-id="261" class="sec-num">§7</span> Page 1 — Income and Deductions</div>
+<div data-id="262" style="overflow-x:auto;">
+<table data-id="263" class="styled-table">
+<thead data-id="264"><tr data-id="265"><th data-id="266" style="width:60px;">Line</th><th data-id="267">Name</th><th data-id="268">Key Notes</th></tr></thead>
+<tbody data-id="269">
+<tr data-id="270"><td data-id="271" class="font-semibold" style="color:var(--rose-gold);">1a</td><td data-id="272">Gross Receipts or Sales</td><td data-id="273">All income from primary trade or business. Reconcile to bank deposits, 1099s, prior year.</td></tr>
+<tr data-id="274"><td data-id="275" class="font-semibold" style="color:var(--rose-gold);">2</td><td data-id="276">Cost of Goods Sold</td><td data-id="277">From Schedule A. Same COGS rules as Schedule C and Form 1065.</td></tr>
+<tr data-id="278"><td data-id="279" class="font-semibold" style="color:var(--rose-gold);">4</td><td data-id="280">Net Gain (Loss) from Form 4797</td><td data-id="281">Every asset sale goes through Form 4797.</td></tr>
+<tr data-id="282"><td data-id="283" class="font-semibold" style="color:var(--rose-gold);">7</td><td data-id="284">Compensation of Officers</td><td data-id="285"><strong data-id="286">Most scrutinized line.</strong> Every officer-shareholder performing services must have a W-2. Amount must be reasonable.</td></tr>
+<tr data-id="287"><td data-id="288" class="font-semibold" style="color:var(--rose-gold);">8</td><td data-id="289">Salaries and Wages (Other)</td><td data-id="290">Non-officer employee wages. Sum of Lines 7+8 should match total wages on W-3.</td></tr>
+<tr data-id="291"><td data-id="292" class="font-semibold" style="color:var(--rose-gold);">10</td><td data-id="293">Bad Debts</td><td data-id="294">Receivables that became worthless — accrual basis only.</td></tr>
+<tr data-id="295"><td data-id="296" class="font-semibold" style="color:var(--rose-gold);">11</td><td data-id="297">Rents</td><td data-id="298">Review rent paid to shareholders for reasonableness.</td></tr>
+<tr data-id="299"><td data-id="300" class="font-semibold" style="color:var(--rose-gold);">12</td><td data-id="301">Taxes and Licenses</td><td data-id="302">State/local taxes, employer payroll taxes, business licenses.</td></tr>
+<tr data-id="303"><td data-id="304" class="font-semibold" style="color:var(--rose-gold);">13</td><td data-id="305">Interest</td><td data-id="306">Business interest on corporate loans.</td></tr>
+<tr data-id="307"><td data-id="308" class="font-semibold" style="color:var(--rose-gold);">14</td><td data-id="309">Depreciation</td><td data-id="310">From Form 4562. Tax depreciation, not book.</td></tr>
+<tr data-id="311"><td data-id="312" class="font-semibold" style="color:var(--rose-gold);">18</td><td data-id="313">Employee Benefit Programs</td><td data-id="314">Benefits for non-shareholder employees. Note: health insurance for &gt;2% shareholders NOT here — added to W-2.</td></tr>
+<tr data-id="315"><td data-id="316" class="font-semibold" style="color:var(--rose-gold);">21</td><td data-id="317">Ordinary Business Income (Loss)</td><td data-id="318">Flows to Schedule K Line 1, then to each K-1.</td></tr>
+</tbody>
+</table>
+</div>
+<div data-id="319" class="info-box">
+  <div data-id="320" class="font-semibold text-sm mb-1" style="color:var(--navy);">What Goes on Line 7 vs. What Does NOT</div>
+  <p data-id="321" class="text-sm leading-relaxed"><strong data-id="322">Included:</strong> Gross wages for all officers including shareholder-officers plus taxable fringe benefits included in W-2 Box 1.</p>
+  <p data-id="323" class="text-sm leading-relaxed mt-1"><strong data-id="324">NOT included:</strong> Distributions taken by shareholders, NOT loans to shareholders.</p>
+</div>
+<div data-id="325" class="section-check no-print"><input data-id="326" type="checkbox" class="sec-complete" data-sec="7" id="sc7"><label data-id="327" for="sc7">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 8: SCHEDULE K -->
+<section data-id="328" id="sec8" class="section-block">
+<div data-id="329" class="section-title"><span data-id="330" class="sec-num">§8</span> Schedule K — Shareholders' Shares</div>
+<div data-id="331" class="space-y-3">
+  <div data-id="332" class="vocab-card"><div data-id="333" class="term">Line 1: Ordinary Business Income (Loss)</div><div data-id="334" class="def">From Page 1 Line 21</div></div>
+  <div data-id="335" class="vocab-card"><div data-id="336" class="term">Lines 2–3: Rental Income</div><div data-id="337" class="def">Always separate from ordinary business income</div></div>
+  <div data-id="338" class="vocab-card"><div data-id="339" class="term">Lines 4–8: Portfolio Income</div><div data-id="340" class="def">Interest, dividends, royalties, capital gains (separately stated, retain character)</div></div>
+  <div data-id="341" class="vocab-card"><div data-id="342" class="term">Line 9: Net Section 1231 Gain (Loss)</div><div data-id="343" class="def">From Form 4797 after recapture</div></div>
+  <div data-id="344" class="vocab-card"><div data-id="345" class="term">Line 11: Section 179 Deduction</div><div data-id="346" class="def">Passed through; each shareholder applies their own § 179 limitations</div></div>
+  <div data-id="347" class="vocab-card"><div data-id="348" class="term">Line 12: Other Deductions</div><div data-id="349" class="def">Charitable contributions, investment interest</div></div>
+  <div data-id="350" class="vocab-card"><div data-id="351" class="term">Line 13: Credits</div><div data-id="352" class="def">Business credits passed through</div></div>
+  <div data-id="353" class="vocab-card"><div data-id="354" class="term">Line 16: Items Affecting Shareholder Basis</div><div data-id="355" class="def">16a — tax-exempt income | 16c — nondeductible expenses | 16d — distributions | 16e — repayment of shareholder loans</div></div>
+</div>
+<div data-id="356" class="section-check no-print"><input data-id="357" type="checkbox" class="sec-complete" data-sec="8" id="sc8"><label data-id="358" for="sc8">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 9: SCHEDULE K-1 -->
+<section data-id="359" id="sec9" class="section-block">
+<div data-id="360" class="section-title"><span data-id="361" class="sec-num">§9</span> Schedule K-1 (Form 1120-S)</div>
+<div data-id="362" class="rg-banner" style="font-size:15px;padding:16px 24px;">
+  Unlike partnerships, S corporations MUST allocate items strictly according to ownership percentage and days held.<br data-id="363">There are NO special allocations in S corporation taxation — a critical difference from partnerships.
+</div>
+
+<h3 data-id="364" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">K-1 Header Fields</h3>
+<div data-id="365" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-bottom:16px;">
+  <div data-id="366" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="367">Box A:</strong> EIN</div>
+  <div data-id="368" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="369">Box B:</strong> Tax year</div>
+  <div data-id="370" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="371">Box C:</strong> Shareholder % ownership</div>
+  <div data-id="372" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="373">Box D:</strong> Shareholder SSN/EIN</div>
+  <div data-id="374" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="375">Box E:</strong> Name/address</div>
+  <div data-id="376" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="377">Box F:</strong> Stock basis beginning</div>
+  <div data-id="378" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="379">Box G:</strong> Stock basis end</div>
+  <div data-id="380" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="381">Box H:</strong> Loans from shareholder</div>
+  <div data-id="382" class="text-xs p-2 rounded" style="background:var(--cream-dark);"><strong data-id="383">Box I:</strong> Shareholder type</div>
+</div>
+
+<h3 data-id="384" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Example Allocation</h3>
+<div data-id="385" class="code-box">
+<span data-id="386" class="wh">Two equal shareholders (50% each)</span>
+
+<span data-id="387" class="hl">Schedule K Totals:</span>
+  Line 1  (Ordinary Income):         <span data-id="388" class="gr">$140,000</span>
+  Line 11 (Section 179):             <span data-id="389" class="gr"> $45,000</span>
+  Line 12a (Charitable Contributions):<span data-id="390" class="gr"> $10,000</span>
+  Line 16d (Distributions):          <span data-id="391" class="gr">$100,000</span>
+
+<span data-id="392" class="hl">Each Shareholder's K-1:</span>
+  Box 1  (Ordinary Income):          <span data-id="393" class="wh"> $70,000</span>
+  Box 11 (Section 179):              <span data-id="394" class="wh"> $22,500</span>
+  Box 12a (Charitable Contributions): <span data-id="395" class="wh">  $5,000</span>
+  Box 16d (Distributions):           <span data-id="396" class="wh"> $50,000</span>
+</div>
+<div data-id="397" class="section-check no-print"><input data-id="398" type="checkbox" class="sec-complete" data-sec="9" id="sc9"><label data-id="399" for="sc9">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 10: SHAREHOLDER BASIS -->
+<section data-id="400" id="sec10" class="section-block">
+<div data-id="401" class="section-title"><span data-id="402" class="sec-num">§10</span> Shareholder Basis — Stock and Debt</div>
+<p data-id="403" class="text-sm leading-relaxed mb-4 italic" style="color:var(--navy);font-weight:600;">"Losses cannot exceed basis. S corporation shareholders face the same loss limitation as partners — but the basis calculation has unique rules."</p>
+
+<div data-id="404" class="dual-panel">
+  <div data-id="405" class="panel">
+    <div data-id="406" class="font-bold text-sm mb-2" style="color:var(--navy);">STOCK BASIS</div>
+    <p data-id="407" class="text-sm leading-relaxed">The shareholder's investment in stock of the corporation.</p>
+  </div>
+  <div data-id="408" class="panel">
+    <div data-id="409" class="font-bold text-sm mb-2" style="color:var(--navy);">DEBT BASIS</div>
+    <p data-id="410" class="text-sm leading-relaxed">Created <strong data-id="411">ONLY</strong> when shareholder makes a direct loan to the S corporation. Third-party debt <strong data-id="412">GUARANTEED</strong> by the shareholder does NOT create debt basis. <em data-id="413">(Critical difference from partnership taxation where guaranteed debt creates basis.)</em></p>
+  </div>
+</div>
+
+<h3 data-id="414" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Stock Basis Calculation</h3>
+<div data-id="415" class="code-box">
+  <span data-id="416" class="wh">Initial Stock Basis</span> (purchase price or contribution)
+<span data-id="417" class="gr">+ Share of ordinary income</span>
+<span data-id="418" class="gr">+ Share of separately stated income items</span>
+<span data-id="419" class="gr">+ Share of tax-exempt income</span>
+<span data-id="420" class="rd">− Distributions (non-dividend)</span>
+<span data-id="421" class="rd">− Share of ordinary loss (limited to basis)</span>
+<span data-id="422" class="rd">− Share of separately stated loss items</span>
+<span data-id="423" class="rd">− Share of nondeductible expenses</span>
+= <span data-id="424" class="hl">Ending Stock Basis (CANNOT GO BELOW ZERO)</span>
+</div>
+
+<h3 data-id="425" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Order of Basis Adjustments — ORDER MATTERS</h3>
+<div data-id="426" class="space-y-2 mb-4">
+  <div data-id="427" class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--cream-dark);"><span data-id="428" class="font-bold text-sm" style="color:var(--rose-gold);min-width:24px;">1.</span><span data-id="429" class="text-sm">Increase for income items (ordinary income, capital gains, tax-exempt income)</span></div>
+  <div data-id="430" class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--cream-dark);"><span data-id="431" class="font-bold text-sm" style="color:var(--rose-gold);min-width:24px;">2.</span><span data-id="432" class="text-sm">Decrease for distributions</span></div>
+  <div data-id="433" class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--cream-dark);"><span data-id="434" class="font-bold text-sm" style="color:var(--rose-gold);min-width:24px;">3.</span><span data-id="435" class="text-sm">Decrease for loss and deduction items</span></div>
+  <div data-id="436" class="flex items-start gap-3 p-3 rounded-lg" style="background:var(--cream-dark);"><span data-id="437" class="font-bold text-sm" style="color:var(--rose-gold);min-width:24px;">4.</span><span data-id="438" class="text-sm">Decrease for nondeductible, noncapitalizable expenses</span></div>
+</div>
+<p data-id="439" class="text-xs italic" style="color:#666;">By increasing basis for income first, distributions are more likely to be within basis (non-taxable).</p>
+
+<h3 data-id="440" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Debt Basis Example</h3>
+<div data-id="441" class="code-box">
+Shareholder Loan to S Corp: <span data-id="442" class="gr">$30,000</span> = Debt Basis
+Stock Basis:                <span data-id="443" class="rd">$0</span>
+Available Basis for Losses: <span data-id="444" class="hl">$30,000</span>
+
+<span data-id="445" class="wh">Note:</span> When debt is later repaid, repayment may trigger
+gain to the extent debt basis was reduced below face
+amount of loan.
+</div>
+
+<div data-id="446" class="kt-callout">
+  <p data-id="447" class="text-sm leading-relaxed italic">"Here is the basis tracking problem I see in practice: a new client brings me five years of S corporation returns prepared by a prior preparer. None of them have basis calculations. The client has been taking losses every year. I have no idea if those losses were actually deductible. Now I have to reconstruct five years of basis from scratch — if I can even get the documents. This is why I start tracking basis from Day 1. Every year. No exceptions. It takes 20 minutes and it saves enormous headaches later."</p>
+</div>
+<div data-id="448" class="section-check no-print"><input data-id="449" type="checkbox" class="sec-complete" data-sec="10" id="sc10"><label data-id="450" for="sc10">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 11: AAA -->
+<section data-id="451" id="sec11" class="section-block">
+<div data-id="452" class="section-title"><span data-id="453" class="sec-num">§11</span> Accumulated Adjustments Account (AAA)</div>
+<p data-id="454" class="text-sm leading-relaxed mb-4"><strong data-id="455">Definition:</strong> Corporate-level account tracking cumulative undistributed S corporation net income already taxed to shareholders. Distributions from AAA are generally tax-free.</p>
+
+<div data-id="456" class="code-box">
+<span data-id="457" class="wh">AAA Calculation</span>
+Beginning AAA Balance
+<span data-id="458" class="gr">+ Ordinary income (NOT tax-exempt income)</span>
+<span data-id="459" class="gr">+ Separately stated income items (not tax-exempt)</span>
+<span data-id="460" class="rd">− Ordinary loss</span>
+<span data-id="461" class="rd">− Separately stated deductions</span>
+<span data-id="462" class="rd">− Nondeductible expenses (other than those related to tax-exempt income)</span>
+<span data-id="463" class="rd">− Distributions from AAA</span>
+= <span data-id="464" class="hl">Ending AAA Balance</span>
+
+<span data-id="465" class="wh">Note:</span> AAA <span data-id="466" class="hl">CAN go negative</span> — losses and nondeductible
+expenses can exceed income.
+</div>
+
+<h3 data-id="467" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Distribution Ordering Rules</h3>
+<div data-id="468" class="dual-panel">
+  <div data-id="469" class="panel">
+    <div data-id="470" class="font-bold text-sm mb-3" style="color:var(--navy);">Pure S Corporation<br data-id="471"><span data-id="472" class="font-normal text-xs">(no accumulated C corp E&P)</span></div>
+    <ul data-id="473" class="text-sm space-y-2 list-disc ml-4">
+      <li data-id="474">Distributions reduce stock basis — tax-free to shareholder</li>
+      <li data-id="475">Distributions in excess of stock basis — taxable as capital gain</li>
+    </ul>
+  </div>
+  <div data-id="476" class="panel">
+    <div data-id="477" class="font-bold text-sm mb-3" style="color:var(--navy);">Former C Corporation<br data-id="478"><span data-id="479" class="font-normal text-xs">(has accumulated E&P)</span></div>
+    <ul data-id="480" class="text-sm space-y-2 list-disc ml-4">
+      <li data-id="481">Distributions from AAA — tax-free (reduce stock basis)</li>
+      <li data-id="482">Distributions from accumulated E&P — taxable dividends</li>
+      <li data-id="483">Distributions from OAA — tax-free</li>
+      <li data-id="484">Any remaining — return of basis, then capital gain</li>
+    </ul>
+  </div>
+</div>
+
+<div data-id="485" class="warning-box">
+  <p data-id="486" class="text-sm leading-relaxed"><strong data-id="487">⚠ Warning:</strong> A corporation that converted from C to S carries its C corp E&P forward. Distributions from that E&P are taxable dividends — the very double taxation scenario S corps are supposed to avoid.</p>
+</div>
+
+<h3 data-id="488" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Schedule M-2 Example</h3>
+<div data-id="489" class="code-box">
+Beginning Balance:       <span data-id="490" class="gr"> $48,000</span>
++ Ordinary Income:       <span data-id="491" class="gr"> $95,000</span>
+− Nondeductible expenses:<span data-id="492" class="rd"> ($4,200)</span>  [50% meals disallowance]
+− Distributions:         <span data-id="493" class="rd">($60,000)</span>
+= <span data-id="494" class="hl">Ending AAA Balance:      $78,800</span>
+</div>
+<div data-id="495" class="section-check no-print"><input data-id="496" type="checkbox" class="sec-complete" data-sec="11" id="sc11"><label data-id="497" for="sc11">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 12: FRINGE BENEFITS -->
+<section data-id="498" id="sec12" class="section-block">
+<div data-id="499" class="section-title"><span data-id="500" class="sec-num">§12</span> Greater-Than-2% Shareholder Fringe Benefits</div>
+<div data-id="501" class="info-box" style="border-left-color:var(--rose-gold);">
+  <p data-id="502" class="text-sm leading-relaxed font-semibold" style="color:var(--navy);">Key Rule: S corporation shareholders who own more than 2% of stock are treated similarly to partners. Most fringe benefits that are tax-free for regular employees are TAXABLE to these shareholders.</p>
+</div>
+
+<h3 data-id="503" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Health Insurance — The Most Common Issue</h3>
+<div data-id="504" style="background:var(--white);border-radius:10px;padding:20px;border:1px solid var(--cream-dark);margin:12px 0;">
+  <div data-id="505" class="flow-step"><span data-id="506" class="flow-arrow">→</span><span data-id="507" class="text-sm">S Corp pays <strong data-id="508">$12,000</strong> in health insurance for shareholder</span></div>
+  <div data-id="509" class="flow-step"><span data-id="510" class="flow-arrow">→</span><span data-id="511" class="text-sm">Add $12,000 to shareholder's <strong data-id="512">W-2 Box 1</strong></span></div>
+  <div data-id="513" class="flow-step"><span data-id="514" class="flow-arrow">→</span><span data-id="515" class="text-sm">S Corp deducts $12,000 as wages (included in <strong data-id="516">Line 7</strong>)</span></div>
+  <div data-id="517" class="flow-step"><span data-id="518" class="flow-arrow">→</span><span data-id="519" class="text-sm">Shareholder reports $12,000 as wage income</span></div>
+  <div data-id="520" class="flow-step"><span data-id="521" class="flow-arrow">→</span><span data-id="522" class="text-sm">Shareholder deducts $12,000 on <strong data-id="523">Form 1040</strong> (self-employed health insurance)</span></div>
+  <div data-id="524" class="flow-step"><span data-id="525" class="flow-arrow">→</span><span data-id="526" class="text-sm">Net federal income tax effect: <strong data-id="527">zero</strong></span></div>
+  <div data-id="528" class="flow-step"><span data-id="529" class="flow-arrow" style="color:#dc2626;">⚠</span><span data-id="530" class="text-sm"><strong data-id="531">FICA consequence:</strong> $12,000 IS subject to FICA taxes</span></div>
+</div>
+
+<h3 data-id="532" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Other Affected Fringe Benefits</h3>
+<div data-id="533" style="display:flex;flex-wrap:wrap;gap:8px;">
+  <span data-id="534" class="text-xs px-3 py-1.5 rounded-full font-medium" style="background:var(--cream-dark);color:var(--navy);">Group term life insurance (&gt;$50,000)</span>
+  <span data-id="535" class="text-xs px-3 py-1.5 rounded-full font-medium" style="background:var(--cream-dark);color:var(--navy);">Dependent care assistance</span>
+  <span data-id="536" class="text-xs px-3 py-1.5 rounded-full font-medium" style="background:var(--cream-dark);color:var(--navy);">Adoption assistance</span>
+  <span data-id="537" class="text-xs px-3 py-1.5 rounded-full font-medium" style="background:var(--cream-dark);color:var(--navy);">Educational assistance</span>
+  <span data-id="538" class="text-xs px-3 py-1.5 rounded-full font-medium" style="background:var(--cream-dark);color:var(--navy);">Meals/lodging for convenience of employer</span>
+</div>
+<div data-id="539" class="section-check no-print"><input data-id="540" type="checkbox" class="sec-complete" data-sec="12" id="sc12"><label data-id="541" for="sc12">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 13: BIG TAX -->
+<section data-id="542" id="sec13" class="section-block">
+<div data-id="543" class="section-title"><span data-id="544" class="sec-num">§13</span> Built-In Gains Tax — IRC § 1374</div>
+<p data-id="545" class="text-sm leading-relaxed mb-2"><strong data-id="546">Definition:</strong> When a C corp elects S status, it brings unrealized gains on assets owned at election time. If S corp sells those assets within the recognition period (5 years), the built-in gain is taxed at the corporate level at 21%.</p>
+<p data-id="547" class="text-sm leading-relaxed mb-4"><strong data-id="548">Why It Exists:</strong> Without BIG tax, a C corp could elect S status, sell appreciated assets, and avoid corporate-level tax. BIG tax prevents this.</p>
+
+<div data-id="549" class="dual-panel" style="grid-template-columns:repeat(auto-fill,minmax(190px,1fr));">
+  <div data-id="550" class="panel"><div data-id="551" class="font-bold text-sm mb-1" style="color:var(--rose-gold);">Built-in Gain</div><p data-id="552" class="text-xs leading-relaxed">Excess of FMV over adjusted basis at time of S election</p></div>
+  <div data-id="553" class="panel"><div data-id="554" class="font-bold text-sm mb-1" style="color:var(--rose-gold);">Recognition Period</div><p data-id="555" class="text-xs leading-relaxed">5 years beginning on first day of first year S election is effective</p></div>
+  <div data-id="556" class="panel"><div data-id="557" class="font-bold text-sm mb-1" style="color:var(--rose-gold);">NUBIG</div><p data-id="558" class="text-xs leading-relaxed">Net unrealized built-in gain at election — caps total BIG tax exposure</p></div>
+  <div data-id="559" class="panel"><div data-id="560" class="font-bold text-sm mb-1" style="color:var(--rose-gold);">BIG Tax Rate</div><p data-id="561" class="text-xs leading-relaxed">21%</p></div>
+</div>
+
+<div data-id="562" class="kt-callout">
+  <p data-id="563" class="text-sm leading-relaxed italic">"If your client is a former C corporation within 5 years of the S election, review every asset sale for potential BIG tax. This must be computed on a separate schedule."</p>
+</div>
+<div data-id="564" class="section-check no-print"><input data-id="565" type="checkbox" class="sec-complete" data-sec="13" id="sc13"><label data-id="566" for="sc13">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 14: LOANS -->
+<section data-id="567" id="sec14" class="section-block">
+<div data-id="568" class="section-title"><span data-id="569" class="sec-num">§14</span> Loans Between Shareholders and the S Corporation</div>
+<div data-id="570" class="dual-panel">
+  <div data-id="571" class="panel">
+    <div data-id="572" class="font-bold text-sm mb-3" style="color:var(--navy);">Shareholder Loans TO the Corporation</div>
+    <ul data-id="573" class="text-sm space-y-2 list-disc ml-4">
+      <li data-id="574">Creates debt basis (absorbs losses after stock basis reaches zero)</li>
+      <li data-id="575">Corporation deducts interest paid</li>
+      <li data-id="576">Shareholder reports interest income on Schedule B</li>
+      <li data-id="577">Loan must be bona fide debt (documented, reasonable interest rate)</li>
+      <li data-id="578">Avoid below-market loans — IRC § 7872 imputes interest at AFR</li>
+    </ul>
+  </div>
+  <div data-id="579" class="panel">
+    <div data-id="580" class="font-bold text-sm mb-3" style="color:var(--navy);">Corporation Loans TO the Shareholder</div>
+    <ul data-id="581" class="text-sm space-y-2 list-disc ml-4">
+      <li data-id="582">Recorded as assets on corporate balance sheet — NOT distributions</li>
+      <li data-id="583"><strong data-id="584">Red flag:</strong> repeated loans with no repayment → IRS may recharacterize as distributions</li>
+      <li data-id="585">If reclassified distribution exceeds stock basis → taxable gain</li>
+      <li data-id="586">Document all with promissory notes, repayment schedules, interest at AFR</li>
+    </ul>
+  </div>
+</div>
+<div data-id="587" class="section-check no-print"><input data-id="588" type="checkbox" class="sec-complete" data-sec="14" id="sc14"><label data-id="589" for="sc14">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 15: CPA REVIEW -->
+<section data-id="590" id="sec15" class="section-block">
+<div data-id="591" class="section-title"><span data-id="592" class="sec-num">§15</span> CPA Review Procedures</div>
+<div data-id="593" style="background:var(--white);border-radius:10px;padding:22px 26px;border:1px solid var(--cream-dark);">
+  <div data-id="594" class="space-y-3" id="review-checklist">
+    <div data-id="595" class="check-item"><input data-id="596" type="checkbox" id="rv1"><label data-id="597" for="rv1" class="text-sm leading-relaxed"><strong data-id="598" class="text-navy">1.</strong> <strong data-id="599">Tie the balance sheet</strong> — Total assets must equal total liabilities plus shareholders' equity</label></div>
+    <div data-id="600" class="check-item"><input data-id="601" type="checkbox" id="rv2"><label data-id="602" for="rv2" class="text-sm leading-relaxed"><strong data-id="603" class="text-navy">2.</strong> <strong data-id="604">Verify officer compensation</strong> — W-2 for every officer-shareholder performing services? Reasonable? Matches Line 7?</label></div>
+    <div data-id="605" class="check-item"><input data-id="606" type="checkbox" id="rv3"><label data-id="607" for="rv3" class="text-sm leading-relaxed"><strong data-id="608" class="text-navy">3.</strong> <strong data-id="609">Review shareholder basis</strong> — Calculated for each shareholder? Losses within basis? Distributions within basis?</label></div>
+    <div data-id="610" class="check-item"><input data-id="611" type="checkbox" id="rv4"><label data-id="612" for="rv4" class="text-sm leading-relaxed"><strong data-id="613" class="text-navy">4.</strong> <strong data-id="614">Reconcile distributions</strong> — What did each shareholder actually receive? Does it match Line 16d on each K-1? Does AAA support tax-free treatment?</label></div>
+    <div data-id="615" class="check-item"><input data-id="616" type="checkbox" id="rv5"><label data-id="617" for="rv5" class="text-sm leading-relaxed"><strong data-id="618" class="text-navy">5.</strong> <strong data-id="619">Verify payroll reconciliation</strong> — Lines 7+8 should match W-2 total wages which should match 941 total wages</label></div>
+    <div data-id="620" class="check-item"><input data-id="621" type="checkbox" id="rv6"><label data-id="622" for="rv6" class="text-sm leading-relaxed"><strong data-id="623" class="text-navy">6.</strong> <strong data-id="624">Review Schedule M-1</strong> — Can you reconcile from book income to taxable income? Every difference explained?</label></div>
+    <div data-id="625" class="check-item"><input data-id="626" type="checkbox" id="rv7"><label data-id="627" for="rv7" class="text-sm leading-relaxed"><strong data-id="628" class="text-navy">7.</strong> <strong data-id="629">Review Schedule M-2</strong> — Does ending AAA make sense? Is there accumulated C corp E&P to track?</label></div>
+    <div data-id="630" class="check-item"><input data-id="631" type="checkbox" id="rv8"><label data-id="632" for="rv8" class="text-sm leading-relaxed"><strong data-id="633" class="text-navy">8.</strong> <strong data-id="634">Verify K-1 totals</strong> — Sum of all shareholder K-1s for every line must equal corresponding Schedule K total</label></div>
+    <div data-id="635" class="check-item"><input data-id="636" type="checkbox" id="rv9"><label data-id="637" for="rv9" class="text-sm leading-relaxed"><strong data-id="638" class="text-navy">9.</strong> <strong data-id="639">Review state filing requirements</strong> — Many states have separate S corp requirements</label></div>
+    <div data-id="640" class="check-item"><input data-id="641" type="checkbox" id="rv10"><label data-id="642" for="rv10" class="text-sm leading-relaxed"><strong data-id="643" class="text-navy">10.</strong> <strong data-id="644">Check for built-in gains exposure</strong> — Former C corporations within 5 years of S election</label></div>
+  </div>
+</div>
+<div data-id="645" class="section-check no-print"><input data-id="646" type="checkbox" class="sec-complete" data-sec="15" id="sc15"><label data-id="647" for="sc15">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 16: CLIENT INTERVIEW -->
+<section data-id="648" id="sec16" class="section-block">
+<div data-id="649" class="section-title"><span data-id="650" class="sec-num">§16</span> Client Interview — S Corporation Return</div>
+<div data-id="651" class="space-y-3" id="interview-cards">
+  <div data-id="652" class="expand-card"><div data-id="653" class="expand-header"><span data-id="654">About Operations</span><i data-id="655" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="656" class="expand-body"><p data-id="657">Services/products provided? Significant changes? Assets purchased or sold?</p></div></div>
+  <div data-id="658" class="expand-card"><div data-id="659" class="expand-header"><span data-id="660">About Officer Compensation</span><i data-id="661" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="662" class="expand-body"><p data-id="663">Salary each officer-shareholder received? W-2s filed? Quarterly 941s filed on time? Compensation reasonable for services?</p></div></div>
+  <div data-id="664" class="expand-card"><div data-id="665" class="expand-header"><span data-id="666">About Distributions</span><i data-id="667" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="668" class="expand-body"><p data-id="669">What distributions taken by each shareholder? Proportional to ownership? Any excess distributions?</p></div></div>
+  <div data-id="670" class="expand-card"><div data-id="671" class="expand-header"><span data-id="672">About Shareholder Loans</span><i data-id="673" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="674" class="expand-body"><p data-id="675">Did any shareholder loan to corporation? Corporation loan to shareholder? All documented with notes? Interest charged and paid?</p></div></div>
+  <div data-id="676" class="expand-card"><div data-id="677" class="expand-header"><span data-id="678">About Corporate History &amp; Health Insurance</span><i data-id="679" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="680" class="expand-body"><p data-id="681">Ever a C corporation? When was S election made? Accumulated C corp E&P?<br data-id="682"><br data-id="683">Does corporation pay health insurance for shareholder-employees? Included in W-2 wages?</p></div></div>
+</div>
+<div data-id="684" class="section-check no-print"><input data-id="685" type="checkbox" class="sec-complete" data-sec="16" id="sc16"><label data-id="686" for="sc16">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 17: DOCUMENTS NEEDED -->
+<section data-id="687" id="sec17" class="section-block">
+<div data-id="688" class="section-title"><span data-id="689" class="sec-num">§17</span> Documents Needed</div>
+<div data-id="690" class="dual-panel">
+  <div data-id="691" class="panel" style="padding:16px;">
+    <div data-id="692" class="space-y-2">
+      <div data-id="693" class="check-item"><input data-id="694" type="checkbox" id="d1"><label data-id="695" for="d1" class="text-sm">Prior-year Form 1120-S and all K-1s</label></div>
+      <div data-id="696" class="check-item"><input data-id="697" type="checkbox" id="d2"><label data-id="698" for="d2" class="text-sm">Financial statements (P&L and balance sheet)</label></div>
+      <div data-id="699" class="check-item"><input data-id="700" type="checkbox" id="d3"><label data-id="701" for="d3" class="text-sm">Bank statements — all accounts</label></div>
+      <div data-id="702" class="check-item"><input data-id="703" type="checkbox" id="d4"><label data-id="704" for="d4" class="text-sm">All W-2s (officer-shareholders and employees)</label></div>
+      <div data-id="705" class="check-item"><input data-id="706" type="checkbox" id="d5"><label data-id="707" for="d5" class="text-sm">Quarterly 941s and annual 940</label></div>
+      <div data-id="708" class="check-item"><input data-id="709" type="checkbox" id="d6"><label data-id="710" for="d6" class="text-sm">Fixed asset schedule</label></div>
+      <div data-id="711" class="check-item"><input data-id="712" type="checkbox" id="d7"><label data-id="713" for="d7" class="text-sm">Loan statements (corporate and shareholder)</label></div>
+    </div>
+  </div>
+  <div data-id="714" class="panel" style="padding:16px;">
+    <div data-id="715" class="space-y-2">
+      <div data-id="716" class="check-item"><input data-id="717" type="checkbox" id="d8"><label data-id="718" for="d8" class="text-sm">1099s issued and received</label></div>
+      <div data-id="719" class="check-item"><input data-id="720" type="checkbox" id="d9"><label data-id="721" for="d9" class="text-sm">Documentation of shareholder distributions</label></div>
+      <div data-id="722" class="check-item"><input data-id="723" type="checkbox" id="d10"><label data-id="724" for="d10" class="text-sm">Health insurance payment records for shareholders</label></div>
+      <div data-id="725" class="check-item"><input data-id="726" type="checkbox" id="d11"><label data-id="727" for="d11" class="text-sm">Shareholder basis calculations (if previously prepared)</label></div>
+      <div data-id="728" class="check-item"><input data-id="729" type="checkbox" id="d12"><label data-id="730" for="d12" class="text-sm">Form 2553 (original S election) for new clients</label></div>
+      <div data-id="731" class="check-item"><input data-id="732" type="checkbox" id="d13"><label data-id="733" for="d13" class="text-sm">Shareholder loan promissory notes and payment history</label></div>
+    </div>
+  </div>
+</div>
+<div data-id="734" class="section-check no-print"><input data-id="735" type="checkbox" class="sec-complete" data-sec="17" id="sc17"><label data-id="736" for="sc17">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 18: BOOK-TO-TAX -->
+<section data-id="737" id="sec18" class="section-block">
+<div data-id="738" class="section-title"><span data-id="739" class="sec-num">§18</span> Book-to-Tax Differences</div>
+<div data-id="740" style="overflow-x:auto;">
+<table data-id="741" class="styled-table">
+<thead data-id="742"><tr data-id="743"><th data-id="744">Item</th><th data-id="745">Book Treatment</th><th data-id="746">Tax Treatment</th></tr></thead>
+<tbody data-id="747">
+<tr data-id="748"><td data-id="749" class="font-semibold text-sm">Depreciation</td><td data-id="750" class="text-sm">Straight-line</td><td data-id="751" class="text-sm">MACRS / §179 / Bonus</td></tr>
+<tr data-id="752"><td data-id="753" class="font-semibold text-sm">Officer life insurance</td><td data-id="754" class="text-sm">Expensed</td><td data-id="755" class="text-sm">Not deductible if corp is beneficiary</td></tr>
+<tr data-id="756"><td data-id="757" class="font-semibold text-sm">Meals (50% limit)</td><td data-id="758" class="text-sm">100% expensed</td><td data-id="759" class="text-sm">50% deductible</td></tr>
+<tr data-id="760"><td data-id="761" class="font-semibold text-sm">Shareholder health insurance</td><td data-id="762" class="text-sm">Deducted as benefit</td><td data-id="763" class="text-sm">Added to W-2, deducted on personal return</td></tr>
+<tr data-id="764"><td data-id="765" class="font-semibold text-sm">Tax-exempt interest</td><td data-id="766" class="text-sm">Excluded from income</td><td data-id="767" class="text-sm">Excluded, but increases basis</td></tr>
+<tr data-id="768"><td data-id="769" class="font-semibold text-sm">Fines and penalties</td><td data-id="770" class="text-sm">Expensed</td><td data-id="771" class="text-sm">Not deductible</td></tr>
+<tr data-id="772"><td data-id="773" class="font-semibold text-sm">Political contributions</td><td data-id="774" class="text-sm">Expensed</td><td data-id="775" class="text-sm">Not deductible</td></tr>
+<tr data-id="776"><td data-id="777" class="font-semibold text-sm">Built-in gains tax</td><td data-id="778" class="text-sm">Expensed</td><td data-id="779" class="text-sm">Deductible by S corporation</td></tr>
+</tbody>
+</table>
+</div>
+<div data-id="780" class="section-check no-print"><input data-id="781" type="checkbox" class="sec-complete" data-sec="18" id="sc18"><label data-id="782" for="sc18">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 19: COMMON ERRORS -->
+<section data-id="783" id="sec19" class="section-block">
+<div data-id="784" class="section-title"><span data-id="785" class="sec-num">§19</span> Common Errors & Audit Risks</div>
+<div data-id="786" class="dual-panel">
+  <div data-id="787" class="panel" style="border-top-color:var(--rose-gold);">
+    <div data-id="788" class="font-bold text-sm mb-3" style="color:var(--rose-gold);">Common Errors</div>
+    <ul data-id="789" class="text-sm space-y-2.5 list-disc ml-4 leading-relaxed">
+      <li data-id="790">No W-2 for officer-shareholders performing services — biggest compliance failure</li>
+      <li data-id="791">Unreasonably low officer compensation — largest S corp audit trigger</li>
+      <li data-id="792">Not tracking shareholder basis, allowing losses in excess of basis</li>
+      <li data-id="793">Reporting shareholder health insurance incorrectly — not including in W-2 Box 1</li>
+      <li data-id="794">Treating loans to shareholders as distributions (or vice versa)</li>
+      <li data-id="795">Not maintaining the AAA — especially critical for former C corporations</li>
+      <li data-id="796">Mixing up S corp and partnership concepts — S corps have no guaranteed payments, no special allocations</li>
+      <li data-id="797">Not reconciling payroll to the return</li>
+      <li data-id="798">Ignoring built-in gains tax for former C corps within recognition period</li>
+      <li data-id="799">Not verifying the S election is valid</li>
+    </ul>
+  </div>
+  <div data-id="800" class="panel" style="border-top-color:var(--navy);">
+    <div data-id="801" class="font-bold text-sm mb-3" style="color:var(--navy);">Audit Risks</div>
+    <ul data-id="802" class="text-sm space-y-2.5 list-disc ml-4 leading-relaxed">
+      <li data-id="803">Zero or nominal officer compensation with large distributions</li>
+      <li data-id="804">Officer compensation significantly below industry norms</li>
+      <li data-id="805">Shareholder loans with no documentation, no interest, no repayment</li>
+      <li data-id="806">Large distributions in excess of AAA balance</li>
+      <li data-id="807">Former C corporations with asset sales within 5 years of S election</li>
+      <li data-id="808">Inconsistency between payroll filings and Form 1120-S wages</li>
+      <li data-id="809">Shareholder fringe benefits not properly included in W-2</li>
+      <li data-id="810">Losses claimed in excess of shareholder basis</li>
+    </ul>
+  </div>
+</div>
+<div data-id="811" class="section-check no-print"><input data-id="812" type="checkbox" class="sec-complete" data-sec="19" id="sc19"><label data-id="813" for="sc19">Mark section complete</label></div>
+</section>
+
+<!-- SECTION 20: CASE STUDY -->
+<section data-id="814" id="sec20" class="section-block">
+<div data-id="815" class="section-title"><span data-id="816" class="sec-num">§20</span> Case Study — Precision Medical Billing Inc.</div>
+
+<div data-id="817" style="background:var(--navy-dark);border-radius:10px;padding:24px;color:#ddd;margin-bottom:20px;">
+  <div data-id="818" class="font-display text-lg font-semibold mb-3" style="color:var(--rose-gold);">Background</div>
+  <p data-id="819" class="text-sm leading-relaxed mb-3">Precision Medical Billing Inc. is a 100% S corporation with two equal shareholders — <strong data-id="820" style="color:var(--white);">Dr. Patricia Webb (50%)</strong> and <strong data-id="821" style="color:var(--white);">James Cole (50%)</strong>. Formed as a C corporation seven years ago, elected S status four years ago. At S election: accumulated C corp E&P of <strong data-id="822" style="color:var(--rose-gold);">$95,000</strong>.</p>
+</div>
+
+<h3 data-id="823" class="text-sm font-semibold mt-5 mb-3" style="color:var(--navy);">Current Year Financial Data</h3>
+<div data-id="824" class="code-box" style="font-size:12px;">
+<span data-id="825" class="hl">INCOME</span>
+Gross receipts:                              <span data-id="826" class="gr">$748,000</span>
+
+<span data-id="827" class="hl">EXPENSES PER BOOKS</span>
+Officer salaries:
+  James (W-2): $52,000  |  Patricia: <span data-id="828" class="rd">NO W-2</span>
+Employee salaries:                           $187,000
+Payroll taxes:                                $18,400
+Rent:                                         $54,000
+Insurance:                                    $22,000
+Health insurance:
+  Patricia $14,400 + James $14,400 = $28,800  <span data-id="829" class="rd">NOT in W-2s</span>
+Book depreciation:                            $12,600
+Tax depreciation (Form 4562):                 $38,400
+Meals (100% on books):                        $16,200
+Advertising:                                  $24,000
+Professional fees:                            $31,000
+Other expenses:                               $19,800
+  (includes loan interest of $4,100)
+
+<span data-id="830" class="hl">DISTRIBUTIONS</span>
+Patricia: $80,000  |  James: $80,000 = <span data-id="831" class="wh">$160,000 total</span>
+
+<span data-id="832" class="hl">BALANCE SHEET</span>
+Cash:              $128,000   A/P:              $28,400
+A/R:                $94,000   Loan Payable:     $82,000
+Equipment (cost):  $186,000   Paid-In Capital:  $20,000
+Accum Dep (book): ($61,400)   RE beginning:    $114,800
+                              CY Net Inc (book):$101,400
+Total Assets:     $346,600    Total L&E:       $346,600
+
+<span data-id="833" class="hl">ADDITIONAL</span>
+Beginning AAA:                $89,200
+Beginning stock basis:
+  Patricia: $64,200  |  James: $64,200
+Patricia: lead consultant, ~50 hrs/week
+Equipment sold: cost $14,400, sold for $22,000
+</div>
+
+<h3 data-id="834" class="text-sm font-semibold mt-6 mb-3" style="color:var(--navy);">Case Study Tasks</h3>
+<div data-id="835" class="space-y-3" id="case-tasks">
+
+<div data-id="836" class="expand-card"><div data-id="837" class="expand-header"><span data-id="838">Task 1: Identify Every Compliance Issue</span><i data-id="839" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="840" class="expand-body"><p data-id="841" class="mb-2">Identify every compliance issue with this return before touching the numbers. Write in plain language as you would explain to the clients.</p><textarea data-id="842" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your analysis here..."></textarea></div></div>
+
+<div data-id="843" class="expand-card"><div data-id="844" class="expand-header"><span data-id="845">Task 2: Determine Reasonable Compensation for Patricia</span><i data-id="846" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="847" class="expand-body"><p data-id="848" class="mb-2">Determine reasonable compensation for Patricia. What factors support your determination? What is the risk if not corrected?</p><textarea data-id="849" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your analysis here..."></textarea></div></div>
+
+<div data-id="850" class="expand-card"><div data-id="851" class="expand-header"><span data-id="852">Task 3: Calculate Ordinary Business Income</span><i data-id="853" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="854" class="expand-body"><p data-id="855" class="mb-2">Correct all identified issues and calculate true ordinary business income for Form 1120-S page 1.</p><textarea data-id="856" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your calculations here..."></textarea></div></div>
+
+<div data-id="857" class="expand-card"><div data-id="858" class="expand-header"><span data-id="859">Task 4: Handle the Asset Sale</span><i data-id="860" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="861" class="expand-body"><p data-id="862" class="mb-2">Handle the asset sale — calculate gain, determine its character, identify where it goes.</p><textarea data-id="863" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your analysis here..."></textarea></div></div>
+
+<div data-id="864" class="expand-card"><div data-id="865" class="expand-header"><span data-id="866">Task 5: Prepare Schedule K</span><i data-id="867" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="868" class="expand-body"><p data-id="869" class="mb-2">Prepare Schedule K with all items properly classified.</p><textarea data-id="870" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your Schedule K here..."></textarea></div></div>
+
+<div data-id="871" class="expand-card"><div data-id="872" class="expand-header"><span data-id="873">Task 6: Prepare K-1 for Both Shareholders</span><i data-id="874" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="875" class="expand-body"><p data-id="876" class="mb-2">Prepare K-1 for both Patricia and James.</p><textarea data-id="877" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write both K-1s here..."></textarea></div></div>
+
+<div data-id="878" class="expand-card"><div data-id="879" class="expand-header"><span data-id="880">Task 7: Update the AAA</span><i data-id="881" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="882" class="expand-body"><p data-id="883" class="mb-2">Update the AAA. Does it support tax-free treatment of all distributions?</p><textarea data-id="884" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your AAA analysis here..."></textarea></div></div>
+
+<div data-id="885" class="expand-card"><div data-id="886" class="expand-header"><span data-id="887">Task 8: Calculate Ending Stock Basis</span><i data-id="888" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="889" class="expand-body"><p data-id="890" class="mb-2">Calculate ending stock basis for both shareholders.</p><textarea data-id="891" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your basis calculations here..."></textarea></div></div>
+
+<div data-id="892" class="expand-card"><div data-id="893" class="expand-header"><span data-id="894">Task 9: Prepare Schedule M-1</span><i data-id="895" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="896" class="expand-body"><p data-id="897" class="mb-2">Prepare Schedule M-1.</p><textarea data-id="898" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your M-1 reconciliation here..."></textarea></div></div>
+
+<div data-id="899" class="expand-card"><div data-id="900" class="expand-header"><span data-id="901">Task 10: Identify All Audit Risks</span><i data-id="902" data-lucide="chevron-down" class="w-4 h-4 expand-icon"></i></div><div data-id="903" class="expand-body"><p data-id="904" class="mb-2">Identify all audit risks as originally presented and explain how correcting the issues reduces that risk.</p><textarea data-id="905" class="w-full mt-2 p-3 rounded-lg text-sm" style="background:var(--cream);border:1px solid var(--cream-dark);min-height:100px;resize:vertical;" placeholder="Write your risk analysis here..."></textarea></div></div>
+
+</div>
+<div data-id="906" class="section-check no-print"><input data-id="907" type="checkbox" class="sec-complete" data-sec="20" id="sc20"><label data-id="908" for="sc20">Mark section complete</label></div>
+</section>
+
+</div><!-- end content-area -->
+</div><!-- end main-content -->
+
+<!-- Back to Top -->
+<button data-id="909" id="back-to-top" aria-label="Back to top">
+  <i data-id="910" data-lucide="chevron-up" class="w-5 h-5"></i>
+</button>
+
+<!-- Footer -->
+<footer data-id="911" class="text-center py-8 no-print" style="margin-left:260px;">
+  <div data-id="912" style="width:60px;height:1px;background:var(--rose-gold);margin:0 auto 12px auto;opacity:0.5;"></div>
+  <p data-id="913" class="text-xs" style="color:#999;">© KT THE CPA | All Rights Reserved</p>
+  <p data-id="914" class="text-xs mt-1" style="color:#bbb;">Made by Copilot</p>
+</footer>
+
+<script>
+// Guard Lucide
+if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+  lucide.createIcons();
+}
+
+// --- Sidebar Nav ---
+document.querySelectorAll('.sidebar-link').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = this.getAttribute('data-target');
+    var el = document.getElementById(target);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile menu
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-overlay').classList.add('hidden');
+    }
+  });
+});
+
+// --- Mobile Menu ---
+var mobileBtn = document.getElementById('mobile-menu-btn');
+var sidebarEl = document.getElementById('sidebar');
+var overlayEl = document.getElementById('sidebar-overlay');
+var closeBtn = document.getElementById('sidebar-close');
+
+if (mobileBtn) {
+  mobileBtn.addEventListener('click', function() {
+    sidebarEl.classList.toggle('open');
+    overlayEl.classList.toggle('hidden');
+  });
+}
+if (closeBtn) {
+  closeBtn.addEventListener('click', function() {
+    sidebarEl.classList.remove('open');
+    overlayEl.classList.add('hidden');
+  });
+}
+if (overlayEl) {
+  overlayEl.addEventListener('click', function() {
+    sidebarEl.classList.remove('open');
+    overlayEl.classList.add('hidden');
+  });
+}
+
+// --- Active sidebar highlight on scroll ---
+var sections = document.querySelectorAll('.section-block');
+var sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+function updateActive() {
+  var scrollPos = window.scrollY + 100;
+  sections.forEach(function(sec) {
+    var top = sec.offsetTop;
+    var bottom = top + sec.offsetHeight;
+    var id = sec.getAttribute('id');
+    sidebarLinks.forEach(function(l) {
+      if (l.getAttribute('data-target') === id) {
+        if (scrollPos >= top && scrollPos < bottom) {
+          l.classList.add('active');
+        } else {
+          l.classList.remove('active');
+        }
+      }
+    });
+  });
+}
+window.addEventListener('scroll', updateActive);
+
+// --- Progress Bar ---
+function updateProgress() {
+  var winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+  var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  var scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+  document.getElementById('progress-bar').style.width = scrolled + '%';
+}
+window.addEventListener('scroll', updateProgress);
+
+// --- Section Completion ---
+function updateCompletionProgress() {
+  var checks = document.querySelectorAll('.sec-complete');
+  var total = checks.length;
+  var done = 0;
+  checks.forEach(function(c) { if (c.checked) done++; });
+  var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  var bar = document.getElementById('sidebar-progress');
+  var txt = document.getElementById('sidebar-pct');
+  if (bar) bar.style.width = pct + '%';
+  if (txt) txt.textContent = pct + '%';
+}
+document.querySelectorAll('.sec-complete').forEach(function(cb) {
+  cb.addEventListener('change', updateCompletionProgress);
+});
+
+// --- Back to Top ---
+var bttBtn = document.getElementById('back-to-top');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 600) {
+    bttBtn.style.display = 'flex';
+  } else {
+    bttBtn.style.display = 'none';
+  }
+});
+bttBtn.addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// --- Print ---
+document.getElementById('print-btn').addEventListener('click', function() {
+  window.print();
+});
+
+// --- Expandable Cards ---
+document.querySelectorAll('.expand-header').forEach(function(header) {
+  header.addEventListener('click', function() {
+    var body = this.nextElementSibling;
+    body.classList.toggle('open');
+    var icon = this.querySelector('.expand-icon');
+    if (icon) {
+      icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+      icon.style.transition = 'transform 0.2s';
+    }
+  });
+});
+
+// Initial calls
+updateActive();
+updateProgress();
+updateCompletionProgress();
+</script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KT THE CPA – Unit 2 Reading Financial Statements Course Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': '#C4956A',
+        'rose-gold-light': '#E8D0B8',
+        'rose-gold-muted': '#D4B49A',
+        'navy': '#1A2E4A',
+        'navy-dark': '#0F1C30',
+        'cream': '#FAF7F2',
+        'neutral-light': '#F0E8DF',
+        'neutral-mid': '#C8B5A5',
+        'black-accent': '#1A1A1A',
+        'charcoal': '#2D2D2D',
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+:root {
+  --rose-gold: #C4956A;
+  --rose-gold-light: #E8D0B8;
+  --rose-gold-muted: #D4B49A;
+  --navy: #1A2E4A;
+  --navy-dark: #0F1C30;
+  --white: #FFFFFF;
+  --cream: #FAF7F2;
+  --neutral-light: #F0E8DF;
+  --neutral-mid: #C8B5A5;
+  --black-accent: #1A1A1A;
+  --charcoal: #2D2D2D;
+}
+* { box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; margin: 0; background: var(--cream); color: var(--black-accent); }
+
+/* SIDEBAR */
+.sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: var(--navy-dark); color: #fff; overflow-y: auto; z-index: 100; padding: 0; transition: transform 0.3s ease; }
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--rose-gold-muted); border-radius: 4px; }
+.sidebar-logo { padding: 28px 24px 8px; font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--rose-gold); font-weight: 600; letter-spacing: 0.03em; }
+.sidebar-unit { padding: 0 24px 18px; font-size: 0.7rem; color: var(--rose-gold-light); text-transform: uppercase; letter-spacing: 0.15em; }
+.sidebar-nav { list-style: none; padding: 0; margin: 0; }
+.sidebar-nav li a { display: flex; align-items: flex-start; gap: 10px; padding: 9px 24px; font-size: 0.78rem; color: rgba(255,255,255,0.65); text-decoration: none; transition: all 0.2s; line-height: 1.4; border-left: 3px solid transparent; }
+.sidebar-nav li a:hover, .sidebar-nav li a.active { color: #fff; background: rgba(196,149,106,0.1); border-left-color: var(--rose-gold); }
+.sidebar-nav li a .nav-num { color: var(--rose-gold); font-weight: 600; min-width: 18px; flex-shrink: 0; }
+.sidebar-progress { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 8px; }
+.sidebar-progress-bar { width: 100%; height: 5px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.sidebar-progress-fill { height: 100%; background: var(--rose-gold); border-radius: 4px; transition: width 0.5s; }
+.sidebar-progress-text { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 6px; }
+
+/* TOP BAR */
+.topbar { position: fixed; top: 0; left: 260px; right: 0; height: 52px; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; z-index: 99; font-size: 0.82rem; }
+.topbar-brand { font-family: 'Playfair Display', serif; color: var(--rose-gold); font-weight: 600; }
+.topbar-title { color: rgba(255,255,255,0.8); margin-left: 6px; }
+.topbar-actions { display: flex; gap: 8px; }
+.topbar-btn { background: rgba(196,149,106,0.15); border: 1px solid rgba(196,149,106,0.3); color: var(--rose-gold-light); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 5px; transition: all 0.2s; }
+.topbar-btn:hover { background: rgba(196,149,106,0.25); color: #fff; }
+
+/* MAIN CONTENT */
+.main-content { margin-left: 260px; padding-top: 52px; }
+.content-inner { max-width: 900px; margin: 0 auto; padding: 40px 36px 60px; }
+
+/* COVER */
+.cover-page { background: var(--navy-dark); color: #fff; padding: 100px 40px 80px; text-align: center; margin: -40px -36px 40px; }
+.cover-brand { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--rose-gold); font-weight: 700; letter-spacing: 0.04em; margin-bottom: 10px; }
+.cover-unit { font-size: 0.85rem; color: var(--rose-gold); text-transform: uppercase; letter-spacing: 0.25em; font-weight: 600; margin-bottom: 16px; }
+.cover-subtitle { font-family: 'Playfair Display', serif; font-size: 1.65rem; color: #fff; font-weight: 500; margin-bottom: 12px; line-height: 1.35; }
+.cover-chapter { font-size: 0.95rem; color: var(--cream); line-height: 1.5; max-width: 600px; margin: 0 auto 28px; }
+.cover-rule { width: 80px; height: 2px; background: var(--rose-gold); margin: 0 auto 24px; }
+.cover-tagline { font-size: 0.78rem; color: var(--neutral-mid); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.cover-copyright { font-size: 0.7rem; color: rgba(255,255,255,0.35); margin-top: 12px; }
+
+/* SECTION STYLES */
+.section-block { margin-bottom: 48px; }
+.section-heading { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--navy); font-weight: 600; margin-bottom: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--rose-gold); display: flex; align-items: center; gap: 10px; }
+.section-heading .sec-num { font-size: 0.75rem; color: var(--rose-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+.section-intro { color: var(--charcoal); font-size: 0.92rem; line-height: 1.7; margin-bottom: 20px; }
+
+/* CALLOUT BOXES */
+.callout-cream { background: var(--cream); border-left: 4px solid var(--navy); padding: 24px 28px; border-radius: 0 10px 10px 0; margin-bottom: 24px; }
+.callout-navy { background: var(--navy-dark); color: #fff; border-left: 4px solid var(--rose-gold); padding: 24px 28px; border-radius: 0 10px 10px 0; margin-bottom: 24px; }
+.callout-rose { background: linear-gradient(135deg, rgba(196,149,106,0.1), rgba(232,208,184,0.18)); border: 1px solid var(--rose-gold-light); border-left: 4px solid var(--rose-gold); padding: 24px 28px; border-radius: 0 10px 10px 0; margin-bottom: 24px; }
+.callout-red { background: #FFF8F6; border-left: 4px solid #C0392B; padding: 24px 28px; border-radius: 0 10px 10px 0; margin-bottom: 24px; }
+
+/* KT SAYS */
+.kt-says { background: linear-gradient(135deg, rgba(196,149,106,0.12), rgba(232,208,184,0.22)); border: 1px solid var(--rose-gold-light); border-radius: 12px; padding: 28px 30px; margin: 28px 0; position: relative; }
+.kt-says::before { content: '\201C'; font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--rose-gold); position: absolute; top: -8px; left: 16px; line-height: 1; }
+.kt-says-label { font-family: 'Playfair Display', serif; font-size: 0.8rem; color: var(--rose-gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 10px; }
+.kt-says p { font-size: 0.9rem; color: var(--charcoal); line-height: 1.7; font-style: italic; margin: 0; padding-left: 20px; }
+
+/* VOCAB CARDS */
+.vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+.vocab-card { background: #fff; border-top: 3px solid var(--rose-gold); border-radius: 0 0 10px 10px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(26,46,74,0.05); }
+.vocab-term { font-family: 'Playfair Display', serif; font-size: 0.92rem; color: var(--navy); font-weight: 600; margin-bottom: 4px; }
+.vocab-def { font-size: 0.8rem; color: var(--charcoal); line-height: 1.55; }
+
+/* CODE-STYLE BOX */
+.code-box { background: var(--navy-dark); color: var(--rose-gold-light); padding: 28px 30px; border-radius: 10px; font-family: 'Courier New', monospace; font-size: 0.82rem; line-height: 1.8; margin-bottom: 24px; overflow-x: auto; white-space: pre-wrap; }
+.code-box .hl { color: var(--rose-gold); font-weight: 600; }
+
+/* STEP CARDS */
+.step-list { counter-reset: steps; margin-bottom: 24px; }
+.step-item { display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start; }
+.step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--rose-gold); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+.step-num.navy { background: var(--navy); }
+.step-content { flex: 1; }
+.step-content strong { color: var(--navy); }
+.step-content p { font-size: 0.88rem; color: var(--charcoal); line-height: 1.6; margin: 0; }
+
+/* TABLES */
+.data-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.84rem; }
+.data-table thead { background: var(--navy); color: #fff; }
+.data-table th { padding: 12px 16px; text-align: left; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.data-table td { padding: 11px 16px; border-bottom: 1px solid var(--neutral-light); color: var(--charcoal); line-height: 1.5; }
+.data-table tbody tr:nth-child(even) { background: rgba(250,247,242,0.7); }
+.data-table tbody tr:hover { background: rgba(196,149,106,0.06); }
+
+/* TWO-COL LAYOUT */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+/* EXPANDABLE */
+.expandable { margin-bottom: 14px; }
+.expand-header { background: var(--navy); color: #fff; padding: 14px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-size: 0.88rem; font-weight: 600; transition: background 0.2s; }
+.expand-header:hover { background: var(--navy-dark); }
+.expand-header .chevron { transition: transform 0.3s; font-size: 1.1rem; }
+.expand-header.open .chevron { transform: rotate(180deg); }
+.expand-body { display: none; background: #fff; border: 1px solid var(--neutral-light); border-top: none; border-radius: 0 0 8px 8px; padding: 20px 24px; font-size: 0.88rem; line-height: 1.7; color: var(--charcoal); }
+.expand-body.show { display: block; }
+
+/* CASE STUDY */
+.case-panel { border-radius: 10px; padding: 22px 24px; margin-bottom: 16px; }
+.case-navy { background: var(--navy-dark); color: var(--rose-gold-light); }
+.case-cream { background: var(--cream); border: 1px solid var(--neutral-light); color: var(--charcoal); }
+.case-red { background: #FFF8F6; border: 1px solid #E8C4BC; border-left: 4px solid #C0392B; color: var(--charcoal); }
+.case-panel h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 10px; }
+.case-navy h4 { color: var(--rose-gold); }
+.case-line { display: flex; justify-content: space-between; padding: 4px 0; font-size: 0.84rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.case-cream .case-line { border-bottom-color: var(--neutral-light); }
+
+/* TASK TEXTAREA */
+.task-area { width: 100%; min-height: 80px; border: 1px solid var(--neutral-light); border-radius: 8px; padding: 12px 14px; font-family: 'Inter', sans-serif; font-size: 0.84rem; resize: vertical; background: #fff; color: var(--charcoal); }
+.task-area:focus { outline: none; border-color: var(--rose-gold); box-shadow: 0 0 0 3px rgba(196,149,106,0.15); }
+
+/* CHECKBOX BULLETS */
+.obj-list { list-style: none; padding: 0; margin: 0; }
+.obj-list li { display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; font-size: 0.88rem; line-height: 1.55; color: var(--charcoal); }
+.obj-check { width: 18px; height: 18px; border: 2px solid var(--rose-gold); border-radius: 4px; flex-shrink: 0; margin-top: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.obj-check.checked { background: var(--rose-gold); }
+.obj-check.checked::after { content: '✓'; color: #fff; font-size: 0.7rem; font-weight: 700; }
+
+/* IRS REF */
+.irs-list { list-style: none; padding: 0; margin: 0; }
+.irs-list li { padding: 7px 0; font-size: 0.86rem; color: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; gap: 8px; }
+.irs-list li::before { content: '§'; color: var(--rose-gold); font-weight: 700; font-size: 1rem; }
+
+/* BS TWO COL */
+.bs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+
+/* ACCOUNTING EQ */
+.eq-box { background: var(--navy); color: #fff; border-radius: 10px; padding: 20px 28px; text-align: center; margin-bottom: 24px; }
+.eq-formula { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--rose-gold); font-weight: 600; margin-bottom: 6px; }
+.eq-note { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+
+/* AJE CARDS */
+.aje-card { background: #fff; border: 1px solid var(--neutral-light); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
+.aje-card h4 { font-size: 0.88rem; color: var(--navy); font-weight: 700; margin-bottom: 4px; }
+.aje-card p { font-size: 0.82rem; color: var(--charcoal); line-height: 1.55; margin: 0; }
+.aje-card .entry { font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--rose-gold); margin-top: 4px; }
+
+/* BACK TO TOP */
+.btt-btn { position: fixed; bottom: 28px; right: 28px; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--rose-gold); border: none; cursor: pointer; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(15,28,48,0.3); z-index: 200; transition: background 0.2s; font-size: 1.2rem; }
+.btt-btn:hover { background: var(--rose-gold); color: #fff; }
+.btt-btn.visible { display: flex; }
+
+/* MOBILE SIDEBAR */
+.mobile-menu-btn { display: none; }
+@media (max-width: 767px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .topbar { left: 0; }
+  .main-content { margin-left: 0; }
+  .mobile-menu-btn { display: flex; }
+  .cover-brand { font-size: 2.2rem; }
+  .cover-subtitle { font-size: 1.2rem; }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .bs-grid { grid-template-columns: 1fr; }
+  .content-inner { padding: 28px 18px 50px; }
+  .cover-page { padding: 60px 20px 50px; margin: -28px -18px 28px; }
+}
+
+/* PRINT */
+@media print {
+  .sidebar, .topbar, .btt-btn, .mobile-menu-btn, .topbar-actions, #mobile-overlay { display: none !important; }
+  .main-content { margin-left: 0 !important; padding-top: 0 !important; }
+  .content-inner { max-width: 100%; padding: 0 20px; }
+  .cover-page { page-break-after: always; }
+  .section-block { page-break-inside: avoid; }
+  body { background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .callout-navy, .code-box, .eq-box, .case-navy { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  @page { margin: 0.75in; @top-center { content: "KT THE CPA | Unit 2: Reading Financial Statements"; font-size: 9pt; color: #999; } }
+  .section-block { page-break-before: auto; }
+  h2.section-heading { page-break-after: avoid; }
+}
+</style>
+</head>
+<body data-id="0">
+<app-icon data-id="1" hidden data-icon="book-open" data-palette="Earth"></app-icon>
+<app-disclaimer data-id="2" intent="tax"></app-disclaimer>
+
+<!-- MOBILE OVERLAY -->
+<div data-id="3" id="mobile-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:99;"></div>
+
+<!-- SIDEBAR -->
+<aside data-id="4" class="sidebar" id="sidebar">
+  <div data-id="5" style="display:flex;align-items:center;justify-content:space-between;padding-right:16px;">
+    <div data-id="6" class="sidebar-logo">KT THE CPA</div>
+    <button data-id="7" id="sidebar-close" class="md:hidden" style="background:none;border:none;color:rgba(255,255,255,0.6);cursor:pointer;padding:8px;display:none;">
+      <i data-id="8" data-lucide="x" class="w-5 h-5"></i>
+    </button>
+  </div>
+  <div data-id="9" class="sidebar-unit">Unit 2 · Reading Financial Statements</div>
+  <ul data-id="10" class="sidebar-nav" id="sidebar-nav">
+    <li data-id="11"><a data-id="12" href="#cover"><span data-id="13" class="nav-num">—</span>Cover Page</a></li>
+    <li data-id="14"><a data-id="15" href="#objectives"><span data-id="16" class="nav-num">01</span>Learning Objectives</a></li>
+    <li data-id="17"><a data-id="18" href="#vocabulary"><span data-id="19" class="nav-num">02</span>Vocabulary</a></li>
+    <li data-id="20"><a data-id="21" href="#irs"><span data-id="22" class="nav-num">03</span>IRS Authority</a></li>
+    <li data-id="23"><a data-id="24" href="#plain"><span data-id="25" class="nav-num">04</span>Why Statements Matter</a></li>
+    <li data-id="26"><a data-id="27" href="#income"><span data-id="28" class="nav-num">05</span>Income Statement (P&L)</a></li>
+    <li data-id="29"><a data-id="30" href="#balance"><span data-id="31" class="nav-num">06</span>Balance Sheet</a></li>
+    <li data-id="32"><a data-id="33" href="#trial"><span data-id="34" class="nav-num">07</span>Trial Balance & GL</a></li>
+    <li data-id="35"><a data-id="36" href="#aje"><span data-id="37" class="nav-num">08</span>Adjusting Entries</a></li>
+    <li data-id="38"><a data-id="39" href="#m1"><span data-id="40" class="nav-num">09</span>Book vs. Tax / M-1</a></li>
+    <li data-id="41"><a data-id="42" href="#qb"><span data-id="43" class="nav-num">10</span>QuickBooks Reports</a></li>
+    <li data-id="44"><a data-id="45" href="#redflags"><span data-id="46" class="nav-num">11</span>Red Flags</a></li>
+    <li data-id="47"><a data-id="48" href="#interview"><span data-id="49" class="nav-num">12</span>Client Interview</a></li>
+    <li data-id="50"><a data-id="51" href="#docs"><span data-id="52" class="nav-num">13</span>Documents Needed</a></li>
+    <li data-id="53"><a data-id="54" href="#case"><span data-id="55" class="nav-num">14</span>Case Study</a></li>
+  </ul>
+  <div data-id="56" class="sidebar-progress">
+    <div data-id="57" class="sidebar-progress-bar"><div data-id="58" class="sidebar-progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div data-id="59" class="sidebar-progress-text" id="progress-text">0 of 14 sections viewed</div>
+  </div>
+</aside>
+
+<!-- TOP BAR -->
+<header data-id="60" class="topbar" id="topbar">
+  <div data-id="61" style="display:flex;align-items:center;gap:6px;">
+    <button data-id="62" class="mobile-menu-btn topbar-btn" id="mobile-menu-btn" style="padding:6px 8px;">
+      <i data-id="63" data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+    <span data-id="64" class="topbar-brand">KT THE CPA</span>
+    <span data-id="65" class="topbar-title">| Unit 2: Reading Financial Statements</span>
+  </div>
+  <div data-id="66" class="topbar-actions">
+    <button data-id="67" class="topbar-btn" id="print-btn">
+      <i data-id="68" data-lucide="printer" class="w-4 h-4"></i>
+      <span data-id="69" class="hidden md:inline">Print / Save PDF</span>
+    </button>
+    <button data-id="70" class="topbar-btn" id="top-btn-nav">
+      <i data-id="71" data-lucide="arrow-up" class="w-4 h-4"></i>
+      <span data-id="72" class="hidden md:inline">Top</span>
+    </button>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main data-id="73" class="main-content">
+<div data-id="74" class="content-inner">
+
+<!-- COVER PAGE -->
+<section data-id="75" id="cover" class="cover-page section-track" data-section="0">
+  <div data-id="76" class="cover-brand">KT THE CPA</div>
+  <div data-id="77" class="cover-unit">UNIT 2</div>
+  <div data-id="78" class="cover-subtitle">Reading Financial Statements</div>
+  <div data-id="79" class="cover-chapter">CHAPTER 2: From QuickBooks to the Tax Return:<br data-id="80">Understanding Financial Statements</div>
+  <div data-id="81" class="cover-rule"></div>
+  <div data-id="82" class="cover-tagline">Online Course Module | Professional Tax Education</div>
+  <div data-id="83" class="cover-copyright">© KT THE CPA | All Rights Reserved</div>
+</section>
+
+<!-- SECTION 1: LEARNING OBJECTIVES -->
+<section data-id="84" id="objectives" class="section-block section-track" data-section="1">
+  <h2 data-id="85" class="section-heading"><span data-id="86" class="sec-num">Section 1</span> Learning Objectives</h2>
+  <div data-id="87" class="callout-cream">
+    <ul data-id="88" class="obj-list" id="obj-list">
+      <li data-id="89"><span data-id="90" class="obj-check" data-obj="0"></span>Read and interpret a Profit &amp; Loss (Income) Statement</li>
+      <li data-id="91"><span data-id="92" class="obj-check" data-obj="1"></span>Read and interpret a Balance Sheet</li>
+      <li data-id="93"><span data-id="94" class="obj-check" data-obj="2"></span>Understand the Trial Balance and its role in tax preparation</li>
+      <li data-id="95"><span data-id="96" class="obj-check" data-obj="3"></span>Identify common bookkeeping errors that affect tax returns</li>
+      <li data-id="97"><span data-id="98" class="obj-check" data-obj="4"></span>Distinguish between book income and taxable income</li>
+      <li data-id="99"><span data-id="100" class="obj-check" data-obj="5"></span>Identify and describe adjusting journal entries</li>
+      <li data-id="101"><span data-id="102" class="obj-check" data-obj="6"></span>Explain Schedule M-1 and why book-to-tax differences exist</li>
+      <li data-id="103"><span data-id="104" class="obj-check" data-obj="7"></span>Extract relevant tax information from QuickBooks reports</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 2: VOCABULARY -->
+<section data-id="105" id="vocabulary" class="section-block section-track" data-section="2">
+  <h2 data-id="106" class="section-heading"><span data-id="107" class="sec-num">Section 2</span> Key Vocabulary</h2>
+  <div data-id="108" class="vocab-grid">
+    <div data-id="109" class="vocab-card"><div data-id="110" class="vocab-term">Profit &amp; Loss Statement (P&amp;L)</div><div data-id="111" class="vocab-def">Also called an Income Statement. Shows revenues, costs, and expenses over a period of time, resulting in net income or net loss.</div></div>
+    <div data-id="112" class="vocab-card"><div data-id="113" class="vocab-term">Balance Sheet</div><div data-id="114" class="vocab-def">A snapshot of a company's financial position at a specific point in time. Shows assets, liabilities, and equity.</div></div>
+    <div data-id="115" class="vocab-card"><div data-id="116" class="vocab-term">Trial Balance</div><div data-id="117" class="vocab-def">A list of all general ledger account balances. Used to verify that debits equal credits.</div></div>
+    <div data-id="118" class="vocab-card"><div data-id="119" class="vocab-term">General Ledger (GL)</div><div data-id="120" class="vocab-def">The master record of all financial transactions, organized by account. Every entry in QuickBooks posts to the general ledger.</div></div>
+    <div data-id="121" class="vocab-card"><div data-id="122" class="vocab-term">Adjusting Journal Entry (AJE)</div><div data-id="123" class="vocab-def">An entry made at period-end to correct errors, record accruals, or align book records with tax requirements.</div></div>
+    <div data-id="124" class="vocab-card"><div data-id="125" class="vocab-term">Book Income</div><div data-id="126" class="vocab-def">Net income as reported on the financial statements, prepared under GAAP or the business's internal accounting method.</div></div>
+    <div data-id="127" class="vocab-card"><div data-id="128" class="vocab-term">Taxable Income</div><div data-id="129" class="vocab-def">Income calculated under the Internal Revenue Code. May differ significantly from book income.</div></div>
+    <div data-id="130" class="vocab-card"><div data-id="131" class="vocab-term">Schedule M-1</div><div data-id="132" class="vocab-def">A schedule on Forms 1120, 1120-S, and 1065 that reconciles book income to taxable income.</div></div>
+    <div data-id="133" class="vocab-card"><div data-id="134" class="vocab-term">Schedule M-2</div><div data-id="135" class="vocab-def">Tracks changes in retained earnings (corporations) or partners' capital accounts (partnerships).</div></div>
+    <div data-id="136" class="vocab-card"><div data-id="137" class="vocab-term">Retained Earnings</div><div data-id="138" class="vocab-def">Cumulative net income of a corporation that has not been distributed to shareholders.</div></div>
+    <div data-id="139" class="vocab-card"><div data-id="140" class="vocab-term">Chart of Accounts</div><div data-id="141" class="vocab-def">The organized list of all accounts used in a business's bookkeeping system.</div></div>
+    <div data-id="142" class="vocab-card"><div data-id="143" class="vocab-term">Accounts Receivable (A/R)</div><div data-id="144" class="vocab-def">Money owed to the business by customers for goods or services already delivered.</div></div>
+    <div data-id="145" class="vocab-card"><div data-id="146" class="vocab-term">Accounts Payable (A/P)</div><div data-id="147" class="vocab-def">Money the business owes to vendors for goods or services already received.</div></div>
+    <div data-id="148" class="vocab-card"><div data-id="149" class="vocab-term">Depreciation (Book)</div><div data-id="150" class="vocab-def">Allocation of an asset's cost over its useful life for financial reporting, typically using straight-line method.</div></div>
+    <div data-id="151" class="vocab-card"><div data-id="152" class="vocab-term">Depreciation (Tax)</div><div data-id="153" class="vocab-def">The deduction allowed under the IRC, which may use accelerated methods, Section 179, or bonus depreciation — often very different from book depreciation.</div></div>
+    <div data-id="154" class="vocab-card"><div data-id="155" class="vocab-term">Accrual</div><div data-id="156" class="vocab-def">Revenue earned or expense incurred but not yet received or paid in cash.</div></div>
+    <div data-id="157" class="vocab-card"><div data-id="158" class="vocab-term">Deferred Revenue</div><div data-id="159" class="vocab-def">Cash received before the related service or product is delivered. A liability on the balance sheet.</div></div>
+  </div>
+  <div data-id="160" class="vocab-card" style="max-width:calc(50% - 7px);"><div data-id="161" class="vocab-term">Equity</div><div data-id="162" class="vocab-def">The owners' residual interest in business assets after subtracting liabilities. Also called net worth or owner's equity.</div></div>
+</section>
+
+<!-- SECTION 3: IRS AUTHORITY -->
+<section data-id="163" id="irs" class="section-block section-track" data-section="3">
+  <h2 data-id="164" class="section-heading"><span data-id="165" class="sec-num">Section 3</span> IRS Authority &amp; References</h2>
+  <div data-id="166" class="callout-navy">
+    <ul data-id="167" class="irs-list">
+      <li data-id="168">IRC § 446 — Methods of Accounting</li>
+      <li data-id="169">IRC § 448 — Restrictions on Use of Cash Method</li>
+      <li data-id="170">Treasury Reg. § 1.446-1</li>
+      <li data-id="171">IRS Publication 334 — Tax Guide for Small Business</li>
+      <li data-id="172">Form 1120 Instructions — Schedule M-1</li>
+      <li data-id="173">Form 1065 Instructions — Schedule M-1</li>
+      <li data-id="174">Form 1120-S Instructions — Schedule M-1</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 4: PLAIN LANGUAGE -->
+<section data-id="175" id="plain" class="section-block section-track" data-section="4">
+  <h2 data-id="176" class="section-heading"><span data-id="177" class="sec-num">Section 4</span> Why Financial Statements Matter</h2>
+  <div data-id="178" class="callout-cream">
+    <p data-id="179" style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:var(--navy);line-height:1.6;margin-bottom:16px;">
+      "Let me be direct with you: a tax preparer who cannot read a financial statement is like a mechanic who cannot read a diagnostic report. You can still turn wrenches, but you are going to miss things that matter."
+    </p>
+  </div>
+  <div data-id="180" class="callout-rose">
+    <div data-id="181" style="font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--navy);font-weight:600;margin-bottom:8px;">Key Concept</div>
+    <p data-id="182" style="font-size:0.9rem;line-height:1.7;color:var(--charcoal);margin:0 0 12px;">
+      <strong data-id="183" style="color:var(--navy);">"Book income and taxable income are not the same thing. Not even close, sometimes."</strong>
+    </p>
+    <p data-id="184" style="font-size:0.88rem;line-height:1.7;color:var(--charcoal);margin:0 0 10px;">
+      A business can show a $50,000 profit on its books and owe taxes on $120,000. The difference is the set of rules used to calculate each number — GAAP (or cash-basis accounting) for the books, and the Internal Revenue Code for taxes.
+    </p>
+    <p data-id="185" style="font-size:0.88rem;line-height:1.7;color:var(--charcoal);margin:0;">
+      Your job: start with the books, understand what is in them, identify all the differences, make the necessary adjustments, and arrive at the correct taxable income. That process is what Schedule M-1 captures.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 5: INCOME STATEMENT -->
+<section data-id="186" id="income" class="section-block section-track" data-section="5">
+  <h2 data-id="187" class="section-heading"><span data-id="188" class="sec-num">Section 5</span> The Income Statement (P&amp;L)</h2>
+  <p data-id="189" class="section-intro">The income statement answers one question: <strong data-id="190">Did the business make money during this period?</strong></p>
+
+  <div data-id="191" class="code-box"><span data-id="192" class="hl">GROSS REVENUE</span> (or Gross Sales)
+  Less: Returns and Allowances
+<span data-id="193" class="hl">= NET REVENUE</span>
+  Less: Cost of Goods Sold (COGS)
+<span data-id="194" class="hl">= GROSS PROFIT</span>
+  Less: Operating Expenses
+    Payroll and Wages | Rent | Utilities | Insurance | Depreciation
+    Professional Fees | Advertising | Office Supplies | Vehicle Expense
+    Meals and Entertainment | Interest Expense | Other Operating Expenses
+<span data-id="195" class="hl">= OPERATING INCOME (EBIT)</span>
+  Less: Other Expenses / Plus: Other Income
+<span data-id="196" class="hl">= NET INCOME (or Net Loss)</span></div>
+
+  <h3 data-id="197" style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:16px;">Four-Step Reading Process</h3>
+  <div data-id="198" class="step-list">
+    <div data-id="199" class="step-item">
+      <div data-id="200" class="step-num">1</div>
+      <div data-id="201" class="step-content"><p data-id="202"><strong data-id="203">Is this cash or accrual?</strong> Look at the revenue. If it matches bank deposits closely, it is probably cash basis. If there are significant differences, it is likely accrual.</p></div>
+    </div>
+    <div data-id="204" class="step-item">
+      <div data-id="205" class="step-num">2</div>
+      <div data-id="206" class="step-content"><p data-id="207"><strong data-id="208">Does the revenue make sense?</strong> Compare to prior year, 1099s received, and bank deposits. If $450,000 on the P&amp;L does not match any of those, that is a problem you need to resolve.</p></div>
+    </div>
+    <div data-id="209" class="step-item">
+      <div data-id="210" class="step-num">3</div>
+      <div data-id="211" class="step-content"><p data-id="212"><strong data-id="213">Review each expense category.</strong> For every major line item ask: Is this deductible? Fully or partially? Should it be split between personal and business? Is it capital in nature?</p></div>
+    </div>
+    <div data-id="214" class="step-item">
+      <div data-id="215" class="step-num">4</div>
+      <div data-id="216" class="step-content"><p data-id="217"><strong data-id="218">Look for what is missing.</strong> Book depreciation almost never equals tax depreciation. Meals are only 50% deductible. Life insurance premiums on officers may not be deductible at all.</p></div>
+    </div>
+  </div>
+
+  <div data-id="219" class="kt-says">
+    <div data-id="220" class="kt-says-label">KT Says</div>
+    <p data-id="221">"When I get a QuickBooks P&amp;L, the first thing I do is look at the expense categories. I am not looking at the numbers — I am looking at the names. I want to know if the client has a category called 'Personal Expenses.' I want to know if 'Meals &amp; Entertainment' is suspiciously high. I want to know if 'Other Expenses' is a catch-all for things the bookkeeper did not know how to categorize. The category names tell me where the problems are hiding."</p>
+  </div>
+</section>
+
+<!-- SECTION 6: BALANCE SHEET -->
+<section data-id="222" id="balance" class="section-block section-track" data-section="6">
+  <h2 data-id="223" class="section-heading"><span data-id="224" class="sec-num">Section 6</span> The Balance Sheet</h2>
+  <p data-id="225" class="section-intro">The balance sheet answers one question: <strong data-id="226">What does the business own, what does it owe, and what is left over for the owners?</strong></p>
+
+  <div data-id="227" class="eq-box">
+    <div data-id="228" class="eq-formula">Assets = Liabilities + Equity</div>
+    <div data-id="229" class="eq-note">This equation must always balance. If it does not, the books are wrong.</div>
+  </div>
+
+  <div data-id="230" class="bs-grid">
+    <div data-id="231" class="code-box" style="margin-bottom:0;"><span data-id="232" class="hl">ASSETS</span>
+<span data-id="233" class="hl">Current Assets</span>
+  Cash
+  Accounts Receivable
+  Inventory
+  Prepaid Expenses
+  Other Current Assets
+
+<span data-id="234" class="hl">Fixed Assets</span>
+  Equipment
+  Furniture &amp; Fixtures
+  Vehicles
+  Buildings
+  Land
+  Less: Accumulated Depreciation
+
+<span data-id="235" class="hl">Other Assets</span>
+  Deposits
+  Intangibles
+  Goodwill
+
+<span data-id="236" class="hl">TOTAL ASSETS</span></div>
+    <div data-id="237" class="code-box" style="margin-bottom:0;"><span data-id="238" class="hl">LIABILITIES</span>
+<span data-id="239" class="hl">Current Liabilities</span>
+  Accounts Payable
+  Credit Cards Payable
+  Accrued Expenses
+  Deferred Revenue
+  Sales Tax Payable
+  Payroll Liabilities
+  Current Portion of LTD
+
+<span data-id="240" class="hl">Long-Term Liabilities</span>
+  Notes Payable
+  Loans Payable
+  Owner Loans to Business
+
+<span data-id="241" class="hl">TOTAL LIABILITIES</span>
+
+<span data-id="242" class="hl">EQUITY</span>
+  Common Stock / Paid-In Capital
+  Retained Earnings (Prior Years)
+  Net Income (Current Year)
+  Owner Distributions / Draws
+
+<span data-id="243" class="hl">TOTAL EQUITY</span></div>
+  </div>
+
+  <h3 data-id="244" style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:16px;">Reading Steps for Tax Purposes</h3>
+  <div data-id="245" class="step-list">
+    <div data-id="246" class="step-item"><div data-id="247" class="step-num navy">1</div><div data-id="248" class="step-content"><p data-id="249"><strong data-id="250">Tie the cash balance to bank statements</strong> — the cash on the balance sheet must match the bank statements after reconciliation.</p></div></div>
+    <div data-id="251" class="step-item"><div data-id="252" class="step-num navy">2</div><div data-id="253" class="step-content"><p data-id="254"><strong data-id="255">Review the fixed asset schedule</strong> — every asset on the books should be on the depreciation schedule, and vice versa.</p></div></div>
+    <div data-id="256" class="step-item"><div data-id="257" class="step-num navy">3</div><div data-id="258" class="step-content"><p data-id="259"><strong data-id="260">Review the liability section</strong> — loans mean interest deductions; owner loans affect S corp basis calculations.</p></div></div>
+    <div data-id="261" class="step-item"><div data-id="262" class="step-num navy">4</div><div data-id="263" class="step-content"><p data-id="264"><strong data-id="265">Review the equity section</strong> — S corp AAA vs. retained earnings; partner capital accounts; distributions taken.</p></div></div>
+    <div data-id="266" class="step-item"><div data-id="267" class="step-num navy">5</div><div data-id="268" class="step-content"><p data-id="269"><strong data-id="270">Check that it balances</strong> — Total Assets must equal Total Liabilities plus Total Equity. No exceptions.</p></div></div>
+  </div>
+
+  <div data-id="271" class="kt-says">
+    <div data-id="272" class="kt-says-label">KT Says</div>
+    <p data-id="273">"Every year I see returns where the preparer used the income statement and completely ignored the balance sheet. That is how you miss things like a client who sold equipment during the year (it is gone from the asset list but the gain was never reported), or a shareholder who took $80,000 in distributions (sitting in the equity section) but the preparer never asked about it. The balance sheet is not optional. It is half the story."</p>
+  </div>
+</section>
+
+<!-- SECTION 7: TRIAL BALANCE & GL -->
+<section data-id="274" id="trial" class="section-block section-track" data-section="7">
+  <h2 data-id="275" class="section-heading"><span data-id="276" class="sec-num">Section 7</span> Trial Balance &amp; General Ledger</h2>
+  <div data-id="277" class="two-col">
+    <div data-id="278" class="callout-cream" style="margin-bottom:0;">
+      <h4 data-id="279" style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1rem;margin-bottom:8px;">Trial Balance</h4>
+      <p data-id="280" style="font-size:0.86rem;line-height:1.65;color:var(--charcoal);">A list of all general ledger account balances — both debits and credits. In QuickBooks: run the <strong data-id="281">Trial Balance</strong> report. It shows the individual account detail behind the P&amp;L summary categories. Request it when you want to see behind summary numbers.</p>
+    </div>
+    <div data-id="282" class="callout-cream" style="margin-bottom:0;">
+      <h4 data-id="283" style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1rem;margin-bottom:8px;">General Ledger</h4>
+      <p data-id="284" style="font-size:0.86rem;line-height:1.65;color:var(--charcoal);">Transaction-level detail behind every account. When "Office Expense" shows $47,000, the GL tells you what is actually in it. In QuickBooks: run the <strong data-id="285">Transaction Detail by Account</strong> report. Request it when something looks wrong in a particular account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: ADJUSTING JOURNAL ENTRIES -->
+<section data-id="286" id="aje" class="section-block section-track" data-section="8">
+  <h2 data-id="287" class="section-heading"><span data-id="288" class="sec-num">Section 8</span> Adjusting Journal Entries</h2>
+  <p data-id="289" class="section-intro">Common book adjusting entries that tax preparers encounter:</p>
+
+  <div data-id="290" class="aje-card"><h4 data-id="291">1. Depreciation Entry</h4><div data-id="292" class="entry">Dr. Depreciation Expense &nbsp;/&nbsp; Cr. Accumulated Depreciation</div><p data-id="293">Record annual depreciation calculated from the fixed asset schedule.</p></div>
+  <div data-id="294" class="aje-card"><h4 data-id="295">2. Accrued Expenses</h4><p data-id="296">Record expenses incurred but not yet paid — for example, December payroll that is not paid until January.</p></div>
+  <div data-id="297" class="aje-card"><h4 data-id="298">3. Prepaid Expenses</h4><p data-id="299">Reverse the portion of a prepaid expense that applies to a future period (e.g., 12-month insurance paid up front).</p></div>
+  <div data-id="300" class="aje-card"><h4 data-id="301">4. Deferred Revenue</h4><p data-id="302">Adjust for cash received but not yet earned — reduces revenue and records a liability.</p></div>
+  <div data-id="303" class="aje-card"><h4 data-id="304">5. Inventory Adjustment</h4><p data-id="305">Adjust the inventory account to match the physical count at year-end.</p></div>
+  <div data-id="306" class="aje-card"><h4 data-id="307">6. Loan Reconciliation</h4><p data-id="308">Ensure loan payments are properly separated between principal (liability reduction) and interest (expense).</p></div>
+
+  <div data-id="309" class="callout-rose" style="margin-top:24px;">
+    <div data-id="310" style="font-family:'Playfair Display',serif;font-size:0.92rem;color:var(--navy);font-weight:600;margin-bottom:6px;">Important Distinction</div>
+    <p data-id="311" style="font-size:0.88rem;line-height:1.65;color:var(--charcoal);margin:0;">Some adjusting entries are made for <strong data-id="312">book purposes only</strong>, some for <strong data-id="313">tax purposes only</strong>, and some for <strong data-id="314">both</strong>. The Schedule M-1 is where you reconcile these differences.</p>
+  </div>
+</section>
+
+<!-- SECTION 9: BOOK VS TAX / M-1 -->
+<section data-id="315" id="m1" class="section-block section-track" data-section="9">
+  <h2 data-id="316" class="section-heading"><span data-id="317" class="sec-num">Section 9</span> Book vs. Tax Differences — Schedule M-1</h2>
+  <p data-id="318" class="section-intro">Schedule M-1 is one of the most important schedules on any business return. It reconciles net income on the financial statements to taxable income on the return.</p>
+
+  <h3 data-id="319" style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:14px;">Book-to-Tax Differences</h3>
+  <div data-id="320" style="overflow-x:auto;">
+  <table data-id="321" class="data-table">
+    <thead data-id="322"><tr data-id="323"><th data-id="324">Item</th><th data-id="325">Book Treatment</th><th data-id="326">Tax Treatment</th></tr></thead>
+    <tbody data-id="327">
+      <tr data-id="328"><td data-id="329">Depreciation</td><td data-id="330">Straight-line over useful life</td><td data-id="331">MACRS, Section 179, Bonus Depreciation</td></tr>
+      <tr data-id="332"><td data-id="333">Meals &amp; Entertainment</td><td data-id="334">100% expensed</td><td data-id="335">50% deductible</td></tr>
+      <tr data-id="336"><td data-id="337">Life Insurance (Officer)</td><td data-id="338">100% expensed</td><td data-id="339">Not deductible if company is beneficiary</td></tr>
+      <tr data-id="340"><td data-id="341">Fines and Penalties</td><td data-id="342">Expensed</td><td data-id="343">Not deductible</td></tr>
+      <tr data-id="344"><td data-id="345">Political Contributions</td><td data-id="346">Expensed</td><td data-id="347">Not deductible</td></tr>
+      <tr data-id="348"><td data-id="349">Tax-Exempt Interest</td><td data-id="350">Included in income</td><td data-id="351">Excluded from taxable income</td></tr>
+      <tr data-id="352"><td data-id="353">Advance Payments</td><td data-id="354">Revenue when received (accrual)</td><td data-id="355">May be deferred under some circumstances</td></tr>
+      <tr data-id="356"><td data-id="357">Start-Up Costs</td><td data-id="358">May be expensed immediately</td><td data-id="359">Amortized ($5,000 first year, remainder over 180 months)</td></tr>
+      <tr data-id="360"><td data-id="361">Charitable Contributions</td><td data-id="362">Fully expensed</td><td data-id="363">Limited to 10% of taxable income (C corps)</td></tr>
+      <tr data-id="364"><td data-id="365">Net Operating Loss</td><td data-id="366">No limitation</td><td data-id="367">Carried forward, limited to 80% of taxable income</td></tr>
+      <tr data-id="368"><td data-id="369">Related-Party Transactions</td><td data-id="370">Per agreement</td><td data-id="371">May be disallowed or recharacterized</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 data-id="372" style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin:24px 0 14px;">Schedule M-1 Structure</h3>
+  <div data-id="373" class="code-box"><span data-id="374" class="hl">Line 1:</span> Net Income per Books
+<span data-id="375" class="hl">Line 2:</span> Federal Income Tax Expense (C corps only — add back)
+<span data-id="376" class="hl">Line 3:</span> Excess Book Depreciation over Tax Depreciation (add back)
+<span data-id="377" class="hl">Line 4:</span> Income on Books not on Return (add)
+<span data-id="378" class="hl">Line 5:</span> Expenses on Return not on Books (add)
+<span data-id="379" class="hl">Line 6:</span> Income on Return not on Books (subtract)
+<span data-id="380" class="hl">Line 7:</span> Deductions on Books not on Return (subtract)
+         — Meals 50% disallowance, non-deductible penalties
+<span data-id="381" class="hl">Line 8:</span> Taxable Income per Return</div>
+
+  <div data-id="382" class="kt-says">
+    <div data-id="383" class="kt-says-label">KT Says</div>
+    <p data-id="384">"New preparers often skip Schedule M-1 or let the software auto-populate it without reviewing it. That is a mistake. The M-1 is your proof that the return is correct. If I cannot reconcile book income to taxable income, I am not done with the return. Period. Every difference needs to have an explanation. If you cannot explain a difference, you need to go back and find it."</p>
+  </div>
+</section>
+
+<!-- SECTION 10: QUICKBOOKS REPORTS -->
+<section data-id="385" id="qb" class="section-block section-track" data-section="10">
+  <h2 data-id="386" class="section-heading"><span data-id="387" class="sec-num">Section 10</span> QuickBooks Reports for Tax Preparation</h2>
+  <div data-id="388" style="overflow-x:auto;">
+  <table data-id="389" class="data-table">
+    <thead data-id="390"><tr data-id="391"><th data-id="392">Report</th><th data-id="393">Location in QuickBooks</th><th data-id="394">Purpose</th></tr></thead>
+    <tbody data-id="395">
+      <tr data-id="396"><td data-id="397">Profit &amp; Loss (Annual)</td><td data-id="398">Reports → Business Overview</td><td data-id="399">Primary income statement</td></tr>
+      <tr data-id="400"><td data-id="401">Balance Sheet</td><td data-id="402">Reports → Business Overview</td><td data-id="403">Asset/liability/equity snapshot</td></tr>
+      <tr data-id="404"><td data-id="405">Trial Balance</td><td data-id="406">Reports → Accountant</td><td data-id="407">Account balance verification</td></tr>
+      <tr data-id="408"><td data-id="409">General Ledger</td><td data-id="410">Reports → Accountant</td><td data-id="411">Transaction-level detail</td></tr>
+      <tr data-id="412"><td data-id="413">A/R Aging Summary</td><td data-id="414">Reports → Business Overview</td><td data-id="415">Verify receivables balance</td></tr>
+      <tr data-id="416"><td data-id="417">A/P Aging Summary</td><td data-id="418">Reports → Business Overview</td><td data-id="419">Verify payables balance</td></tr>
+      <tr data-id="420"><td data-id="421">Transaction Detail by Account</td><td data-id="422">Reports → Accountant</td><td data-id="423">Drill into specific accounts</td></tr>
+      <tr data-id="424"><td data-id="425">Payroll Summary</td><td data-id="426">Payroll → Reports</td><td data-id="427">Verify wages and payroll taxes</td></tr>
+      <tr data-id="428"><td data-id="429">Fixed Asset Detail</td><td data-id="430">Reports → Accountant</td><td data-id="431">Asset additions and disposals</td></tr>
+      <tr data-id="432"><td data-id="433">1099 Summary</td><td data-id="434">Reports → Vendors</td><td data-id="435">Verify contractor payments</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- SECTION 11: RED FLAGS -->
+<section data-id="436" id="redflags" class="section-block section-track" data-section="11">
+  <h2 data-id="437" class="section-heading"><span data-id="438" class="sec-num">Section 11</span> Red Flags in QuickBooks</h2>
+  <div data-id="439" class="callout-red">
+    <ul data-id="440" style="list-style:none;padding:0;margin:0;">
+      <li data-id="441" style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:0.88rem;line-height:1.55;color:var(--charcoal);"><span data-id="442" style="color:#C0392B;font-weight:700;font-size:1.1rem;flex-shrink:0;">⚠</span> Unclassified transactions in "Uncategorized Income" or "Ask My Accountant"</li>
+      <li data-id="443" style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:0.88rem;line-height:1.55;color:var(--charcoal);"><span data-id="444" style="color:#C0392B;font-weight:700;font-size:1.1rem;flex-shrink:0;">⚠</span> Negative balances in asset accounts</li>
+      <li data-id="445" style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:0.88rem;line-height:1.55;color:var(--charcoal);"><span data-id="446" style="color:#C0392B;font-weight:700;font-size:1.1rem;flex-shrink:0;">⚠</span> Large balances in "Opening Balance Equity" (should be zero after initial setup)</li>
+      <li data-id="447" style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:0.88rem;line-height:1.55;color:var(--charcoal);"><span data-id="448" style="color:#C0392B;font-weight:700;font-size:1.1rem;flex-shrink:0;">⚠</span> Owner draws categorized as business expenses</li>
+      <li data-id="449" style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:0.88rem;line-height:1.55;color:var(--charcoal);"><span data-id="450" style="color:#C0392B;font-weight:700;font-size:1.1rem;flex-shrink:0;">⚠</span> Payroll taxes not reconciled to payroll reports</li>
+      <li data-id="451" style="display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:0.88rem;line-height:1.55;color:var(--charcoal);"><span data-id="452" style="color:#C0392B;font-weight:700;font-size:1.1rem;flex-shrink:0;">⚠</span> Loan payments recorded entirely as expenses (should split principal and interest)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECTION 12: CLIENT INTERVIEW -->
+<section data-id="453" id="interview" class="section-block section-track" data-section="12">
+  <h2 data-id="454" class="section-heading"><span data-id="455" class="sec-num">Section 12</span> Client Interview Questions</h2>
+
+  <div data-id="456" class="expandable">
+    <div data-id="457" class="expand-header" data-expand="int1">About the Books <span data-id="458" class="chevron">▼</span></div>
+    <div data-id="459" class="expand-body" id="int1">
+      <ul data-id="460" style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.8;color:var(--charcoal);">
+        <li data-id="461">Are the books reconciled through December 31?</li>
+        <li data-id="462">Who does the bookkeeping — the client, an employee, or an outside bookkeeper?</li>
+        <li data-id="463">Were any year-end adjusting journal entries made?</li>
+        <li data-id="464">Is the business on cash or accrual basis?</li>
+      </ul>
+    </div>
+  </div>
+  <div data-id="465" class="expandable">
+    <div data-id="466" class="expand-header" data-expand="int2">About Income <span data-id="467" class="chevron">▼</span></div>
+    <div data-id="468" class="expand-body" id="int2">
+      <ul data-id="469" style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.8;color:var(--charcoal);">
+        <li data-id="470">Does the P&amp;L income match bank deposits for the year?</li>
+        <li data-id="471">Is any income shown on the books that was not actually received?</li>
+        <li data-id="472">Were there any asset sales during the year?</li>
+      </ul>
+    </div>
+  </div>
+  <div data-id="473" class="expandable">
+    <div data-id="474" class="expand-header" data-expand="int3">About Expenses <span data-id="475" class="chevron">▼</span></div>
+    <div data-id="476" class="expand-body" id="int3">
+      <ul data-id="477" style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.8;color:var(--charcoal);">
+        <li data-id="478">Are any personal expenses mixed in with business expenses?</li>
+        <li data-id="479">Were any capital expenditures expensed rather than capitalized?</li>
+        <li data-id="480">Are loan payments properly broken out between principal and interest?</li>
+      </ul>
+    </div>
+  </div>
+  <div data-id="481" class="expandable">
+    <div data-id="482" class="expand-header" data-expand="int4">About the Balance Sheet <span data-id="483" class="chevron">▼</span></div>
+    <div data-id="484" class="expand-body" id="int4">
+      <ul data-id="485" style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.8;color:var(--charcoal);">
+        <li data-id="486">Does the cash balance match the bank statement at year-end?</li>
+        <li data-id="487">Were any assets purchased or disposed of during the year?</li>
+        <li data-id="488">Were there any new loans or loan payoffs?</li>
+        <li data-id="489">What did the owners take out (draws or distributions)?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 13: DOCUMENTS NEEDED -->
+<section data-id="490" id="docs" class="section-block section-track" data-section="13">
+  <h2 data-id="491" class="section-heading"><span data-id="492" class="sec-num">Section 13</span> Business Documents Needed</h2>
+  <div data-id="493" style="overflow-x:auto;">
+  <table data-id="494" class="data-table">
+    <thead data-id="495"><tr data-id="496"><th data-id="497">Document</th><th data-id="498">Purpose</th></tr></thead>
+    <tbody data-id="499">
+      <tr data-id="500"><td data-id="501">Complete QuickBooks file (preferred) or accountant-prepared financial statements</td><td data-id="502">Starting point for the return</td></tr>
+      <tr data-id="503"><td data-id="504">Bank statements — all 12 months</td><td data-id="505">Verify all income and expenses</td></tr>
+      <tr data-id="506"><td data-id="507">Credit card statements for all business cards</td><td data-id="508">Catch mixed personal/business expenses</td></tr>
+      <tr data-id="509"><td data-id="510">Payroll reports and payroll tax returns (941s, 940, W-2s)</td><td data-id="511">Verify wage expense</td></tr>
+      <tr data-id="512"><td data-id="513">Loan statements (beginning balance, payments, interest, ending balance)</td><td data-id="514">Verify interest deductions</td></tr>
+      <tr data-id="515"><td data-id="516">Fixed asset schedule (prior year + additions/disposals)</td><td data-id="517">Depreciation continuity</td></tr>
+      <tr data-id="518"><td data-id="519">Inventory count (if applicable)</td><td data-id="520">Verify COGS</td></tr>
+      <tr data-id="521"><td data-id="522">1099s issued and received</td><td data-id="523">Income verification</td></tr>
+      <tr data-id="524"><td data-id="525">Sales tax returns (if applicable)</td><td data-id="526">Revenue cross-check</td></tr>
+      <tr data-id="527"><td data-id="528">Prior-year tax return</td><td data-id="529">Carryovers and depreciation schedules</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- SECTION 14: CASE STUDY -->
+<section data-id="530" id="case" class="section-block section-track" data-section="14">
+  <h2 data-id="531" class="section-heading"><span data-id="532" class="sec-num">Section 14</span> Case Study — Making Sense of the Books</h2>
+  <div data-id="533" style="font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--navy);font-weight:600;margin-bottom:16px;">Trailblazer Home Services LLC <span data-id="534" style="font-size:0.82rem;font-weight:400;color:var(--charcoal);font-family:'Inter',sans-serif;">(Two-member partnership)</span></div>
+
+  <div data-id="535" class="case-panel case-navy">
+    <h4 data-id="536">Profit &amp; Loss Summary</h4>
+    <div data-id="537" class="case-line"><span data-id="538">Gross Revenue</span><span data-id="539">$512,000</span></div>
+    <div data-id="540" class="case-line"><span data-id="541">Cost of Services</span><span data-id="542">($198,000)</span></div>
+    <div data-id="543" class="case-line"><span data-id="544">Gross Profit</span><span data-id="545" style="color:var(--rose-gold);font-weight:600;">$314,000</span></div>
+    <div data-id="546" class="case-line"><span data-id="547">Salaries &amp; Wages</span><span data-id="548">$87,000</span></div>
+    <div data-id="549" class="case-line"><span data-id="550">Rent</span><span data-id="551">$24,000</span></div>
+    <div data-id="552" class="case-line"><span data-id="553">Utilities</span><span data-id="554">$8,400</span></div>
+    <div data-id="555" class="case-line"><span data-id="556">Vehicle Expense</span><span data-id="557">$31,200</span></div>
+    <div data-id="558" class="case-line"><span data-id="559">Meals &amp; Entertainment</span><span data-id="560">$18,600</span></div>
+    <div data-id="561" class="case-line"><span data-id="562">Insurance</span><span data-id="563">$12,000</span></div>
+    <div data-id="564" class="case-line"><span data-id="565">Depreciation</span><span data-id="566">$9,800</span></div>
+    <div data-id="567" class="case-line"><span data-id="568">Other Expenses</span><span data-id="569">$44,700</span></div>
+    <div data-id="570" class="case-line"><span data-id="571">Total Expenses</span><span data-id="572">($235,700)</span></div>
+    <div data-id="573" class="case-line" style="border-bottom:none;font-weight:700;"><span data-id="574" style="color:var(--rose-gold);">Net Income</span><span data-id="575" style="color:var(--rose-gold);">$78,300</span></div>
+  </div>
+
+  <div data-id="576" class="case-panel case-cream">
+    <h4 data-id="577" style="color:var(--navy);">Balance Sheet</h4>
+    <div data-id="578" class="case-line"><span data-id="579">Cash</span><span data-id="580">$43,200</span></div>
+    <div data-id="581" class="case-line"><span data-id="582">Accounts Receivable</span><span data-id="583">$67,800</span></div>
+    <div data-id="584" class="case-line"><span data-id="585">Equipment (cost)</span><span data-id="586">$124,000</span></div>
+    <div data-id="587" class="case-line"><span data-id="588">Accumulated Depreciation</span><span data-id="589">($38,400)</span></div>
+    <div data-id="590" class="case-line"><span data-id="591">Net Equipment</span><span data-id="592">$85,600</span></div>
+    <div data-id="593" class="case-line"><span data-id="594" style="font-weight:600;">Total Assets</span><span data-id="595" style="font-weight:600;">$196,600</span></div>
+    <div data-id="596" style="height:8px;"></div>
+    <div data-id="597" class="case-line"><span data-id="598">Accounts Payable</span><span data-id="599">$14,200</span></div>
+    <div data-id="600" class="case-line"><span data-id="601">Loan Payable</span><span data-id="602">$48,000</span></div>
+    <div data-id="603" class="case-line"><span data-id="604">Member A Capital</span><span data-id="605">$67,200</span></div>
+    <div data-id="606" class="case-line"><span data-id="607">Member B Capital</span><span data-id="608">$67,200</span></div>
+    <div data-id="609" class="case-line" style="border-bottom:none;"><span data-id="610" style="font-weight:600;">Total L&amp;E</span><span data-id="611" style="font-weight:600;">$196,600</span></div>
+  </div>
+
+  <div data-id="612" class="case-panel case-red">
+    <h4 data-id="613" style="color:#C0392B;">Additional Information You Uncover</h4>
+    <ul data-id="614" style="margin:0;padding-left:18px;font-size:0.86rem;line-height:1.8;color:var(--charcoal);">
+      <li data-id="615">Bank deposits total $476,000 (vs. $512,000 on P&amp;L) — $36,000 difference</li>
+      <li data-id="616">"Other Expenses" of $44,700 includes $8,200 in personal expenses for one member</li>
+      <li data-id="617">Vehicle expense of $31,200 claimed at 100% business use; actual log shows 68% business</li>
+      <li data-id="618">Meals booked at full cost; no 50% adjustment made</li>
+      <li data-id="619">No new equipment purchased; tax depreciation last year shows same $9,800 as books</li>
+      <li data-id="620">A/R of $67,800 shown; partnership uses cash-basis for tax purposes</li>
+      <li data-id="621">Loan interest of $3,200 included in "Other Expenses" rather than broken out</li>
+    </ul>
+  </div>
+
+  <h3 data-id="622" style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin:24px 0 14px;">Your Tasks</h3>
+
+  <div data-id="623" class="expandable">
+    <div data-id="624" class="expand-header" data-expand="task1">Task 1: Identify every book-to-tax adjustment needed <span data-id="625" class="chevron">▼</span></div>
+    <div data-id="626" class="expand-body" id="task1"><textarea data-id="627" class="task-area" placeholder="List all adjustments needed for this return..."></textarea></div>
+  </div>
+  <div data-id="628" class="expandable">
+    <div data-id="629" class="expand-header" data-expand="task2">Task 2: Calculate corrected taxable income <span data-id="630" class="chevron">▼</span></div>
+    <div data-id="631" class="expand-body" id="task2"><textarea data-id="632" class="task-area" placeholder="Show your calculation of corrected taxable income..."></textarea></div>
+  </div>
+  <div data-id="633" class="expandable">
+    <div data-id="634" class="expand-header" data-expand="task3">Task 3: Prepare a Schedule M-1 reconciliation <span data-id="635" class="chevron">▼</span></div>
+    <div data-id="636" class="expand-body" id="task3"><textarea data-id="637" class="task-area" placeholder="Complete the M-1 reconciliation..."></textarea></div>
+  </div>
+  <div data-id="638" class="expandable">
+    <div data-id="639" class="expand-header" data-expand="task4">Task 4: Questions about the $36,000 difference <span data-id="640" class="chevron">▼</span></div>
+    <div data-id="641" class="expand-body" id="task4"><textarea data-id="642" class="task-area" placeholder="What questions must be asked about the revenue discrepancy?"></textarea></div>
+  </div>
+  <div data-id="643" class="expandable">
+    <div data-id="644" class="expand-header" data-expand="task5">Task 5: Audit risks on this return <span data-id="645" class="chevron">▼</span></div>
+    <div data-id="646" class="expand-body" id="task5"><textarea data-id="647" class="task-area" placeholder="Identify and explain the audit risks..."></textarea></div>
+  </div>
+</section>
+
+</div><!-- end content-inner -->
+</main>
+
+<!-- BACK TO TOP -->
+<button data-id="648" class="btt-btn" id="btt-btn" title="Back to Top">↑</button>
+
+<footer data-id="649" style="text-align:center;padding:24px 20px;margin-left:260px;border-top:1px solid var(--neutral-light);">
+  <p data-id="650" style="font-size:0.72rem;color:var(--neutral-mid);">Made by Copilot</p>
+</footer>
+
+<script>
+// Icons — progressive enhancement
+if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+  lucide.createIcons();
+}
+
+// EXPANDABLE SECTIONS
+document.querySelectorAll('.expand-header').forEach(header => {
+  header.addEventListener('click', function() {
+    const targetId = this.dataset.expand;
+    const body = document.getElementById(targetId);
+    const isOpen = body.classList.contains('show');
+    body.classList.toggle('show');
+    this.classList.toggle('open');
+  });
+});
+
+// OBJECTIVE CHECKBOXES
+document.querySelectorAll('.obj-check').forEach(chk => {
+  chk.addEventListener('click', function() {
+    this.classList.toggle('checked');
+  });
+});
+
+// SIDEBAR NAV ACTIVE STATE & SCROLL SPY
+const sections = document.querySelectorAll('.section-track');
+const navLinks = document.querySelectorAll('#sidebar-nav a');
+const viewedSections = new Set();
+
+function updateProgress() {
+  const count = viewedSections.size;
+  const total = sections.length;
+  const pct = Math.round((count / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = count + ' of ' + total + ' sections viewed';
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = entry.target.dataset.section;
+      viewedSections.add(idx);
+      updateProgress();
+      navLinks.forEach(l => l.classList.remove('active'));
+      const activeLink = document.querySelector(`#sidebar-nav a[href="#${entry.target.id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -60% 0px' });
+
+sections.forEach(sec => observer.observe(sec));
+
+// SMOOTH SCROLL NAV
+navLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close mobile sidebar
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('mobile-overlay').style.display = 'none';
+    }
+  });
+});
+
+// PRINT
+document.getElementById('print-btn').addEventListener('click', function() {
+  window.print();
+});
+
+// BACK TO TOP
+const bttBtn = document.getElementById('btt-btn');
+window.addEventListener('scroll', function() {
+  if (window.scrollY > 400) bttBtn.classList.add('visible');
+  else bttBtn.classList.remove('visible');
+});
+bttBtn.addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('top-btn-nav').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// MOBILE SIDEBAR
+const sidebar = document.getElementById('sidebar');
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const sidebarClose = document.getElementById('sidebar-close');
+const mobileOverlay = document.getElementById('mobile-overlay');
+
+mobileMenuBtn.addEventListener('click', function() {
+  sidebar.classList.add('open');
+  mobileOverlay.style.display = 'block';
+  sidebarClose.style.display = 'block';
+});
+sidebarClose.addEventListener('click', function() {
+  sidebar.classList.remove('open');
+  mobileOverlay.style.display = 'none';
+});
+mobileOverlay.addEventListener('click', function() {
+  sidebar.classList.remove('open');
+  mobileOverlay.style.display = 'none';
+});
+</script>
+</body>
+</html>

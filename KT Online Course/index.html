@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KT THE CPA – Unit 1 Business Taxation Course Module</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'rose-gold': { primary: '#C4956A', light: '#E8D0B8', muted: '#D4B49A' },
+        'navy': { primary: '#1A2E4A', dark: '#0F1C30' },
+        'cream': '#FAF7F2',
+        'neutral-lt': '#F0E8DF',
+        'neutral-mid': '#C8B5A5',
+        'black-accent': '#1A1A1A',
+        'charcoal': '#2D2D2D',
+      },
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<style>
+:root {
+  --rose-gold: #C4956A;
+  --rose-gold-light: #E8D0B8;
+  --rose-gold-muted: #D4B49A;
+  --navy: #1A2E4A;
+  --navy-dark: #0F1C30;
+  --cream: #FAF7F2;
+  --neutral-lt: #F0E8DF;
+  --neutral-mid: #C8B5A5;
+  --black-accent: #1A1A1A;
+  --charcoal: #2D2D2D;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.8; color: var(--charcoal); background: var(--cream); margin: 0; }
+h1, h2, h3, .brand-name { font-family: 'Playfair Display', serif; }
+.section-heading { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); border-bottom: 3px solid var(--rose-gold); padding-bottom: 8px; margin-bottom: 24px; }
+.sub-heading { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px; color: var(--navy); }
+
+/* Sidebar */
+#sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: var(--navy-dark); color: #fff; overflow-y: auto; z-index: 100; transition: transform 0.3s ease; padding-top: 60px; }
+#sidebar a { display: block; padding: 8px 20px; color: var(--rose-gold-light); font-size: 13px; text-decoration: none; border-left: 3px solid transparent; transition: all 0.2s; }
+#sidebar a:hover, #sidebar a.active { background: rgba(196,149,106,0.15); border-left-color: var(--rose-gold); color: #fff; }
+#sidebar .sidebar-title { padding: 16px 20px 8px; font-family: 'Playfair Display', serif; font-size: 16px; color: var(--rose-gold); letter-spacing: 1px; }
+#sidebar .sidebar-check { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--rose-gold-muted); border-radius: 3px; margin-right: 6px; vertical-align: middle; cursor: pointer; position: relative; flex-shrink: 0; }
+#sidebar .sidebar-check.checked { background: var(--rose-gold); border-color: var(--rose-gold); }
+#sidebar .sidebar-check.checked::after { content: '✓'; position: absolute; top: -2px; left: 1px; font-size: 11px; color: #fff; }
+
+/* Top bar */
+#topbar { position: fixed; top: 0; left: 260px; right: 0; height: 56px; background: linear-gradient(135deg, var(--rose-gold), var(--rose-gold-muted)); color: var(--navy-dark); display: flex; align-items: center; justify-content: space-between; padding: 0 28px; z-index: 99; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+#topbar .brand { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; letter-spacing: 1px; }
+#topbar .progress-indicator { font-size: 12px; color: var(--navy); font-weight: 500; }
+
+/* Main content */
+#main-content { margin-left: 260px; padding: 76px 40px 40px; }
+.content-wrap { max-width: 900px; margin: 0 auto; }
+
+/* Watermark */
+.content-wrap { position: relative; }
+.watermark-bg { position: fixed; top: 0; left: 260px; right: 0; bottom: 0; pointer-events: none; z-index: 0; opacity: 0.04; background-image: repeating-linear-gradient(45deg, transparent, transparent 80px, var(--rose-gold) 80px, var(--rose-gold) 80.5px); }
+
+/* Cover Page */
+.cover-page { background: var(--navy-dark); color: #fff; padding: 80px 60px; text-align: center; border-radius: 12px; margin-bottom: 48px; position: relative; overflow: hidden; min-height: 600px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.cover-page::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 30% 20%, rgba(196,149,106,0.12) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(196,149,106,0.08) 0%, transparent 60%); }
+.cover-page * { position: relative; z-index: 1; }
+.cover-hr { width: 200px; height: 2px; background: linear-gradient(90deg, transparent, var(--rose-gold), transparent); border: none; margin: 28px auto; }
+
+/* Cards */
+.vocab-card { background: #fff; border-top: 4px solid var(--rose-gold); border-radius: 8px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.kt-says { background: linear-gradient(135deg, rgba(232,208,184,0.5), rgba(212,180,154,0.3)); border-radius: 12px; padding: 28px 32px; margin: 24px 0; box-shadow: 0 2px 12px rgba(0,0,0,0.06); position: relative; }
+.kt-says .quote-mark { font-family: 'Playfair Display', serif; font-size: 72px; color: var(--navy); opacity: 0.15; position: absolute; top: -8px; left: 16px; line-height: 1; }
+.kt-says .kt-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--navy); font-weight: 600; margin-bottom: 8px; }
+
+/* Entity comparison table */
+.entity-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.entity-table thead th { background: var(--navy); color: #fff; padding: 12px 16px; text-align: left; font-weight: 600; font-size: 13px; }
+.entity-table tbody tr:nth-child(even) { background: var(--cream); }
+.entity-table tbody tr:nth-child(odd) { background: #fff; }
+.entity-table tbody tr:hover { background: rgba(196,149,106,0.12); }
+.entity-table td { padding: 10px 16px; border-bottom: 1px solid var(--neutral-lt); }
+
+/* Step blocks */
+.step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--rose-gold); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+
+/* Red flags */
+.red-flag-box { border-left: 5px solid #ef4444; background: #fef2f2; border-radius: 0 8px 8px 0; padding: 20px 24px; }
+
+/* Entity accent pills */
+.entity-pill { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Mobile menu btn */
+#mobileMenuBtn { display: none; position: fixed; top: 12px; left: 12px; z-index: 200; background: var(--navy); color: #fff; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+
+/* Back to top */
+#backToTop { position: fixed; bottom: 32px; right: 32px; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: #fff; border: none; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.2); display: none; z-index: 200; align-items: center; justify-content: center; transition: background 0.2s; }
+#backToTop:hover { background: var(--rose-gold); }
+
+/* Expandable */
+.expand-btn { background: var(--navy); color: #fff; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 500; transition: background 0.2s; }
+.expand-btn:hover { background: var(--rose-gold); }
+.expandable { display: none; margin-top: 12px; padding: 16px; background: var(--cream); border-radius: 8px; border-left: 4px solid var(--rose-gold); }
+.expandable.show { display: block; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #topbar { left: 0; }
+  #main-content { margin-left: 0; padding: 76px 20px 40px; }
+  #mobileMenuBtn { display: flex; align-items: center; gap: 6px; }
+  .cover-page { padding: 48px 24px; min-height: 480px; }
+  .vocab-grid { grid-template-columns: 1fr !important; }
+  .two-col { grid-template-columns: 1fr !important; }
+  .entity-table { font-size: 12px; }
+  .entity-table td, .entity-table th { padding: 8px 10px; }
+  .watermark-bg { left: 0; }
+}
+
+/* PRINT STYLES */
+@media print {
+  @page { size: letter; margin: 0.75in 0.75in 1in; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+  body { font-size: 12pt; line-height: 1.6; background: #fff; }
+  #sidebar, #topbar, #mobileMenuBtn, #backToTop, .expand-btn, .no-print, .print-btn-wrap { display: none !important; }
+  #main-content { margin-left: 0; padding: 0; }
+  .content-wrap { max-width: 100%; }
+  .watermark-bg { position: fixed; left: 0; opacity: 0.03; }
+  .cover-page { page-break-after: always; min-height: 100vh; border-radius: 0; }
+  .page-break { page-break-before: always; }
+  .section-block { page-break-inside: avoid; }
+  .entity-table { font-size: 10pt; }
+  .expandable { display: block !important; }
+  textarea { border: 1px solid #ccc !important; min-height: 80px; }
+  .kt-says { page-break-inside: avoid; }
+  h2, h3 { page-break-after: avoid; }
+}
+</style>
+</head>
+<body data-id="0">
+<app-icon data-id="1" hidden data-icon="book-open" data-palette="Earth"></app-icon>
+<app-disclaimer data-id="2" intent="tax"></app-disclaimer>
+
+<!-- Mobile Menu Button -->
+<button data-id="3" id="mobileMenuBtn"><i data-id="4" data-lucide="menu" class="w-5 h-5"></i> <span data-id="5" style="font-size:13px;">Menu</span></button>
+
+<!-- SIDEBAR -->
+<nav data-id="6" id="sidebar">
+  <div data-id="7" class="sidebar-title">KT THE CPA</div>
+  <div data-id="8" style="padding:8px 20px 12px;font-size:11px;color:var(--rose-gold-muted);" id="progressText">Section 0 of 16</div>
+  <div data-id="9" id="sidebarLinks"></div>
+</nav>
+
+<!-- TOP BAR -->
+<header data-id="10" id="topbar">
+  <div data-id="11" class="brand">KT THE CPA <span data-id="12" style="font-weight:400;font-size:14px;opacity:0.8;">| Unit 1: Business Taxation</span></div>
+  <div data-id="13" style="display:flex;align-items:center;gap:16px;">
+    <span data-id="14" class="progress-indicator" id="topProgress"></span>
+    <div data-id="15" class="print-btn-wrap">
+      <button data-id="16" id="printBtn" style="background:var(--navy);color:#fff;border:none;padding:8px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;transition:all 0.2s;">
+        <i data-id="17" data-lucide="printer" class="w-4 h-4" style="display:inline-block;vertical-align:middle;margin-right:4px;"></i> Print / PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- WATERMARK -->
+<div data-id="18" class="watermark-bg" aria-hidden="true"></div>
+
+<!-- MAIN CONTENT -->
+<div data-id="19" id="main-content">
+<div data-id="20" class="content-wrap">
+
+<!-- ==================== 1. COVER PAGE ==================== -->
+<section data-id="21" class="cover-page" id="sec-cover" data-section="Cover">
+  <p data-id="22" style="font-size:14px;letter-spacing:6px;text-transform:uppercase;color:var(--rose-gold-muted);margin-bottom:12px;">Professional Tax Education</p>
+  <h1 data-id="23" style="font-family:'Playfair Display',serif;font-size:52px;color:var(--rose-gold);letter-spacing:3px;margin:0 0 8px;">KT THE CPA</h1>
+  <p data-id="24" style="font-size:13px;letter-spacing:8px;text-transform:uppercase;color:var(--rose-gold-muted);margin-bottom:32px;">UNIT 1</p>
+  <hr data-id="25" class="cover-hr" />
+  <h2 data-id="26" style="font-family:'Playfair Display',serif;font-size:28px;font-weight:500;color:#fff;margin:20px 0 12px;">Introduction to Business Taxation</h2>
+  <p data-id="27" style="font-size:16px;color:var(--cream);line-height:1.6;max-width:600px;">CHAPTER 1: Business Entities, Tax Structure,<br data-id="28">and the Role of the Tax Professional</p>
+  <hr data-id="29" class="cover-hr" />
+  <p data-id="30" style="font-size:13px;color:var(--rose-gold-muted);margin-top:24px;letter-spacing:2px;">Online Course Module | Professional Tax Education</p>
+  <p data-id="31" style="font-size:11px;color:var(--neutral-mid);margin-top:40px;">© KT THE CPA | All Rights Reserved</p>
+</section>
+
+<!-- ==================== 2. TABLE OF CONTENTS ==================== -->
+<section data-id="32" class="page-break" id="sec-toc" data-section="Table of Contents" style="margin-bottom:48px;">
+  <h2 data-id="33" class="section-heading">Table of Contents</h2>
+  <div data-id="34" class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;">
+    <div data-id="35" class="toc-item"><span data-id="36" style="color:var(--navy);font-weight:600;">1.</span> Learning Objectives</div>
+    <div data-id="37" class="toc-item"><span data-id="38" style="color:var(--navy);font-weight:600;">2.</span> Vocabulary</div>
+    <div data-id="39" class="toc-item"><span data-id="40" style="color:var(--navy);font-weight:600;">3.</span> IRS Authority</div>
+    <div data-id="41" class="toc-item"><span data-id="42" style="color:var(--navy);font-weight:600;">4.</span> Tax Law Summary</div>
+    <div data-id="43" class="toc-item"><span data-id="44" style="color:var(--navy);font-weight:600;">5.</span> Entity Comparison Chart</div>
+    <div data-id="45" class="toc-item"><span data-id="46" style="color:var(--navy);font-weight:600;">6.</span> Accounting Methods</div>
+    <div data-id="47" class="toc-item"><span data-id="48" style="color:var(--navy);font-weight:600;">7.</span> The Tax Year</div>
+    <div data-id="49" class="toc-item"><span data-id="50" style="color:var(--navy);font-weight:600;">8.</span> Role of the Tax Professional</div>
+    <div data-id="51" class="toc-item"><span data-id="52" style="color:var(--navy);font-weight:600;">9.</span> Circular 230 &amp; Ethics</div>
+    <div data-id="53" class="toc-item"><span data-id="54" style="color:var(--navy);font-weight:600;">10.</span> Due Diligence</div>
+    <div data-id="55" class="toc-item"><span data-id="56" style="color:var(--navy);font-weight:600;">11.</span> Client Interview Guide</div>
+    <div data-id="57" class="toc-item"><span data-id="58" style="color:var(--navy);font-weight:600;">12.</span> Business Documents Needed</div>
+    <div data-id="59" class="toc-item"><span data-id="60" style="color:var(--navy);font-weight:600;">13.</span> Common Errors &amp; Audit Risks</div>
+    <div data-id="61" class="toc-item"><span data-id="62" style="color:var(--navy);font-weight:600;">14.</span> Case Study</div>
+  </div>
+  <style>
+    .toc-item { padding: 8px 0; border-bottom: 1px dotted var(--rose-gold-muted); font-size: 14px; color: var(--navy); }
+  </style>
+</section>
+
+<!-- ==================== 3. LEARNING OBJECTIVES ==================== -->
+<section data-id="63" class="page-break section-block" id="sec-objectives" data-section="Learning Objectives" style="margin-bottom:48px;">
+  <h2 data-id="64" class="section-heading">Learning Objectives</h2>
+  <div data-id="65" style="border-left:6px solid var(--navy);background:var(--cream);border-radius:0 12px 12px 0;padding:28px 32px;">
+    <p data-id="66" style="font-weight:600;color:var(--navy);font-size:16px;margin-bottom:16px;">By the end of this chapter, you will be able to:</p>
+    <ul data-id="67" style="list-style:none;padding:0;margin:0;">
+      <li data-id="68" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="69" style="color:var(--rose-gold);font-size:18px;">✓</span> Identify the major types of business entities and explain how each is taxed</li>
+      <li data-id="70" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="71" style="color:var(--rose-gold);font-size:18px;">✓</span> Describe the federal income tax structure for businesses</li>
+      <li data-id="72" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="73" style="color:var(--rose-gold);font-size:18px;">✓</span> Explain the difference between a tax preparer, CPA, enrolled agent, and tax attorney</li>
+      <li data-id="74" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="75" style="color:var(--rose-gold);font-size:18px;">✓</span> Define the key components of tax professional ethics under Circular 230</li>
+      <li data-id="76" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="77" style="color:var(--rose-gold);font-size:18px;">✓</span> Describe your due diligence requirements when preparing a business return</li>
+      <li data-id="78" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="79" style="color:var(--rose-gold);font-size:18px;">✓</span> Identify the accounting methods used in business taxation</li>
+      <li data-id="80" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="81" style="color:var(--rose-gold);font-size:18px;">✓</span> Define and explain the tax year concept and its implications</li>
+      <li data-id="82" style="padding:8px 0;display:flex;align-items:flex-start;gap:10px;"><span data-id="83" style="color:var(--rose-gold);font-size:18px;">✓</span> Recognize common tax professional errors that create liability</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 4. VOCABULARY ==================== -->
+<section data-id="84" class="page-break section-block" id="sec-vocab" data-section="Vocabulary" style="margin-bottom:48px;">
+  <h2 data-id="85" class="section-heading">Vocabulary</h2>
+  <div data-id="86" class="vocab-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div data-id="87" class="vocab-card"><strong data-id="88" style="color:var(--navy);">Entity</strong><p data-id="89" style="margin:6px 0 0;font-size:14px;">A legally recognized organization or structure through which business is conducted, such as a sole proprietorship, partnership, LLC, S corporation, or C corporation.</p></div>
+    <div data-id="90" class="vocab-card"><strong data-id="91" style="color:var(--navy);">Pass-Through Taxation</strong><p data-id="92" style="margin:6px 0 0;font-size:14px;">A tax structure where business income is not taxed at the entity level but instead "passes through" to the owners' individual tax returns.</p></div>
+    <div data-id="93" class="vocab-card"><strong data-id="94" style="color:var(--navy);">Double Taxation</strong><p data-id="95" style="margin:6px 0 0;font-size:14px;">The taxation of corporate income at the entity level (corporate tax) and again when distributed to shareholders as dividends (individual tax).</p></div>
+    <div data-id="96" class="vocab-card"><strong data-id="97" style="color:var(--navy);">Disregarded Entity</strong><p data-id="98" style="margin:6px 0 0;font-size:14px;">An entity that is not recognized as separate from its owner for federal tax purposes, such as a single-member LLC that has not elected corporate treatment.</p></div>
+    <div data-id="99" class="vocab-card"><strong data-id="100" style="color:var(--navy);">Fiscal Year</strong><p data-id="101" style="margin:6px 0 0;font-size:14px;">A 12-month accounting period that ends on the last day of any month other than December, or a 52/53-week year ending on a particular day.</p></div>
+    <div data-id="102" class="vocab-card"><strong data-id="103" style="color:var(--navy);">Calendar Year</strong><p data-id="104" style="margin:6px 0 0;font-size:14px;">A 12-month accounting period that runs from January 1 through December 31. Most individual taxpayers and many small businesses use the calendar year.</p></div>
+    <div data-id="105" class="vocab-card"><strong data-id="106" style="color:var(--navy);">Cash Method of Accounting</strong><p data-id="107" style="margin:6px 0 0;font-size:14px;">An accounting method that recognizes income when received and expenses when paid, regardless of when the income was earned or the expense was incurred.</p></div>
+    <div data-id="108" class="vocab-card"><strong data-id="109" style="color:var(--navy);">Accrual Method of Accounting</strong><p data-id="110" style="margin:6px 0 0;font-size:14px;">An accounting method that recognizes income when earned and expenses when incurred, regardless of when cash is received or paid.</p></div>
+    <div data-id="111" class="vocab-card"><strong data-id="112" style="color:var(--navy);">Circular 230</strong><p data-id="113" style="margin:6px 0 0;font-size:14px;">Treasury Department regulations (31 CFR Part 10) governing the practice of representatives before the Internal Revenue Service, including CPAs, attorneys, and enrolled agents.</p></div>
+    <div data-id="114" class="vocab-card"><strong data-id="115" style="color:var(--navy);">Due Diligence</strong><p data-id="116" style="margin:6px 0 0;font-size:14px;">The professional responsibility to exercise reasonable care, competence, and thoroughness in preparing tax returns and advising clients.</p></div>
+    <div data-id="117" class="vocab-card"><strong data-id="118" style="color:var(--navy);">Enrolled Agent (EA)</strong><p data-id="119" style="margin:6px 0 0;font-size:14px;">A federally authorized tax practitioner who has passed a comprehensive IRS exam (SEE) or has qualifying IRS experience, and is empowered to represent taxpayers before all levels of the IRS.</p></div>
+    <div data-id="120" class="vocab-card"><strong data-id="121" style="color:var(--navy);">Form 2848</strong><p data-id="122" style="margin:6px 0 0;font-size:14px;">Power of Attorney and Declaration of Representative — the IRS form used to authorize an individual to represent a taxpayer before the IRS.</p></div>
+    <div data-id="123" class="vocab-card"><strong data-id="124" style="color:var(--navy);">Basis</strong><p data-id="125" style="margin:6px 0 0;font-size:14px;">The amount of a taxpayer's investment in an asset or business interest for tax purposes, used to determine gain or loss on sale and other tax attributes.</p></div>
+  </div>
+</section>
+
+<!-- ==================== 5. IRS AUTHORITY ==================== -->
+<section data-id="126" class="section-block" id="sec-irs" data-section="IRS Authority" style="margin-bottom:48px;">
+  <h2 data-id="127" class="section-heading">IRS Authority</h2>
+  <div data-id="128" style="background:var(--navy-dark);border-left:6px solid var(--rose-gold);border-radius:0 12px 12px 0;padding:28px 32px;color:#fff;">
+    <h3 data-id="129" style="font-family:'Playfair Display',serif;color:var(--rose-gold);font-size:20px;margin:0 0 16px;">IRS Authority</h3>
+    <p data-id="130" style="font-size:14px;color:var(--rose-gold-light);margin-bottom:16px;">The following authorities govern business taxation and the practice of tax professionals:</p>
+    <ul data-id="131" style="list-style:none;padding:0;margin:0;">
+      <li data-id="132" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="133" style="color:var(--rose-gold);">Circular 230</strong> — 31 CFR Part 10: Regulations Governing Practice Before the IRS</li>
+      <li data-id="134" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="135" style="color:var(--rose-gold);">IRC § 1</strong> — Individual income tax rates</li>
+      <li data-id="136" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="137" style="color:var(--rose-gold);">IRC § 11</strong> — Corporate income tax rates</li>
+      <li data-id="138" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="139" style="color:var(--rose-gold);">IRC § 701</strong> — Partners, not partnership, subject to tax</li>
+      <li data-id="140" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="141" style="color:var(--rose-gold);">IRC § 1361</strong> — S corporation definitions</li>
+      <li data-id="142" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="143" style="color:var(--rose-gold);">IRS Publication 334</strong> — Tax Guide for Small Business</li>
+      <li data-id="144" style="padding:6px 0;border-bottom:1px solid rgba(196,149,106,0.2);"><strong data-id="145" style="color:var(--rose-gold);">IRS Publication 583</strong> — Starting a Business and Keeping Records</li>
+      <li data-id="146" style="padding:6px 0;"><strong data-id="147" style="color:var(--rose-gold);">IRM Part 4</strong> — Examining Process (Internal Revenue Manual)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 6. TAX LAW SUMMARY ==================== -->
+<section data-id="148" class="page-break section-block" id="sec-taxlaw" data-section="Tax Law Summary" style="margin-bottom:48px;">
+  <h2 data-id="149" class="section-heading">Tax Law Summary</h2>
+  <p data-id="150" style="margin-bottom:24px;">The United States taxes business income based on the type of entity through which the business operates. The entity type determines which federal return is filed, who pays the tax, and when the return is due. Understanding entity classification is the foundation of business tax preparation.</p>
+
+  <!-- Sole Proprietorships -->
+  <div data-id="151" style="margin-bottom:24px;padding:24px;background:#fff;border-radius:10px;border-left:5px solid var(--rose-gold);">
+    <span data-id="152" class="entity-pill" style="background:var(--rose-gold);color:#fff;margin-bottom:12px;">Sole Proprietorships &amp; Single-Member LLCs</span>
+    <p data-id="153" style="margin-top:12px;">Reported on <strong data-id="154">Schedule C</strong> attached to the owner's Form 1040. There is no separate business return. The owner pays income tax at individual rates plus self-employment tax of <strong data-id="155">15.3%</strong> (12.4% Social Security on the first $168,600 for 2024, plus 2.9% Medicare on all net earnings). The Additional Medicare Tax of 0.9% applies to earnings above $200,000 (single) or $250,000 (MFJ).</p>
+  </div>
+
+  <!-- Partnerships -->
+  <div data-id="156" style="margin-bottom:24px;padding:24px;background:#fff;border-radius:10px;border-left:5px solid var(--navy);">
+    <span data-id="157" class="entity-pill" style="background:var(--navy);color:#fff;margin-bottom:12px;">Partnerships &amp; Multi-Member LLCs</span>
+    <p data-id="158" style="margin-top:12px;">File <strong data-id="159">Form 1065</strong>, an information return. The partnership itself generally does not pay income tax. Income, deductions, and credits flow through to each partner via <strong data-id="160">Schedule K-1</strong>. Partners report their share on their individual returns and pay tax at their individual rates. General partners also pay self-employment tax on their distributive share.</p>
+  </div>
+
+  <!-- S Corps -->
+  <div data-id="161" style="margin-bottom:24px;padding:24px;background:#fff;border-radius:10px;border-left:5px solid var(--charcoal);">
+    <span data-id="162" class="entity-pill" style="background:var(--charcoal);color:#fff;margin-bottom:12px;">S Corporations</span>
+    <p data-id="163" style="margin-top:12px;">File <strong data-id="164">Form 1120-S</strong>, an information return. Generally no entity-level tax. Income and losses pass through to shareholders via <strong data-id="165">Schedule K-1</strong>. Shareholders who are also employees receive a W-2 for reasonable compensation (subject to payroll taxes) and may receive additional distributions that are generally not subject to self-employment tax.</p>
+  </div>
+
+  <!-- C Corps -->
+  <div data-id="166" style="margin-bottom:24px;padding:24px;background:#fff;border-radius:10px;border-left:5px solid var(--navy-dark);">
+    <span data-id="167" class="entity-pill" style="background:var(--navy-dark);color:#fff;margin-bottom:12px;">C Corporations</span>
+    <p data-id="168" style="margin-top:12px;">File <strong data-id="169">Form 1120</strong>. Subject to a flat <strong data-id="170">21% corporate income tax rate</strong> under the Tax Cuts and Jobs Act (TCJA). Distributions to shareholders as dividends are taxed again at the shareholder level — this is known as <strong data-id="171">double taxation</strong>. Qualified dividends are taxed at preferential capital gains rates (0%, 15%, or 20%).</p>
+  </div>
+
+  <!-- Nonprofits -->
+  <div data-id="172" style="margin-bottom:24px;padding:24px;background:#fff;border-radius:10px;border-left:5px solid var(--neutral-mid);">
+    <span data-id="173" class="entity-pill" style="background:var(--neutral-mid);color:var(--navy-dark);margin-bottom:12px;">Nonprofits</span>
+    <p data-id="174" style="margin-top:12px;">File <strong data-id="175">Form 990</strong> (or 990-EZ, 990-N depending on size). Generally exempt from federal income tax on income related to their exempt purpose. However, <strong data-id="176">unrelated business income (UBI)</strong> may be subject to tax and reported on Form 990-T. Must maintain their tax-exempt status by complying with operational and organizational requirements.</p>
+  </div>
+</section>
+
+<!-- ==================== 7. PLAIN LANGUAGE EXPLANATION ==================== -->
+<section data-id="177" class="section-block" id="sec-plain" data-section="Plain Language" style="margin-bottom:48px;">
+  <div data-id="178" style="background:var(--cream);border-radius:12px;padding:32px;border:1px solid var(--neutral-lt);">
+    <p data-id="179" style="font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--navy);margin:0 0 16px;"><i data-id="180" data-lucide="book-open" class="w-5 h-5" style="display:inline-block;vertical-align:middle;margin-right:8px;color:var(--rose-gold);"></i> Plain Language Explanation</p>
+    <p data-id="181">In business taxation, the first question is not <em data-id="182">"What did you make?"</em> — it is <em data-id="183">"What kind of business do you have?"</em> The entity type drives everything: which form you file, when it is due, who pays the tax, and how income is reported. This is what we call <strong data-id="184">entity-first thinking</strong>, and it is the foundation of competent business tax preparation.</p>
+    <p data-id="185" style="margin-top:16px;">Here is the simplest way to understand it:</p>
+    <ul data-id="186" style="margin-top:12px;padding-left:20px;">
+      <li data-id="187" style="padding:6px 0;"><strong data-id="188" style="color:var(--navy);">Sole Proprietorship / Single-Member LLC:</strong> You <em data-id="189">are</em> the business. It goes on your personal return (Schedule C).</li>
+      <li data-id="190" style="padding:6px 0;"><strong data-id="191" style="color:var(--navy);">Partnership / Multi-Member LLC:</strong> The business files its own information return, but the <em data-id="192">partners</em> pay the tax individually.</li>
+      <li data-id="193" style="padding:6px 0;"><strong data-id="194" style="color:var(--navy);">S Corporation:</strong> Similar to a partnership in that income passes through to shareholders, but with different rules for compensation and self-employment tax.</li>
+      <li data-id="195" style="padding:6px 0;"><strong data-id="196" style="color:var(--navy);">C Corporation:</strong> The business pays its own tax at 21%, and shareholders pay again on dividends — double taxation.</li>
+      <li data-id="197" style="padding:6px 0;"><strong data-id="198" style="color:var(--navy);">Nonprofit:</strong> Generally exempt, but must follow strict operational rules and may owe tax on unrelated business income.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- KT SAYS #1 -->
+<div data-id="199" class="kt-says">
+  <span data-id="200" class="quote-mark">"</span>
+  <p data-id="201" class="kt-label">KT The CPA Says...</p>
+  <p data-id="202" style="color:var(--navy);font-size:15px;position:relative;z-index:1;"><strong data-id="203">"Learn the due dates cold."</strong> March 15 is the deadline for partnerships and S corporations — and those K-1s feed into the individual returns due April 15. If you miss March 15, your client's individual return is going on extension too. I tell every student: the calendar is your first compliance tool. Know the dates before you know the code sections.</p>
+</div>
+
+<!-- ==================== 8. ENTITY COMPARISON TABLE ==================== -->
+<section data-id="204" class="page-break section-block" id="sec-comparison" data-section="Entity Comparison" style="margin-bottom:48px;">
+  <h2 data-id="205" class="section-heading">Entity Comparison Chart</h2>
+  <div data-id="206" style="overflow-x:auto;">
+    <table data-id="207" class="entity-table">
+      <thead data-id="208">
+        <tr data-id="209">
+          <th data-id="210">Entity Type</th>
+          <th data-id="211">Federal Return</th>
+          <th data-id="212">Who Pays Tax</th>
+          <th data-id="213">Due Date</th>
+          <th data-id="214">Extension</th>
+        </tr>
+      </thead>
+      <tbody data-id="215">
+        <tr data-id="216"><td data-id="217">Sole Proprietorship</td><td data-id="218">Schedule C (with 1040)</td><td data-id="219">Owner</td><td data-id="220">April 15</td><td data-id="221">October 15</td></tr>
+        <tr data-id="222"><td data-id="223">Single-Member LLC</td><td data-id="224">Schedule C (with 1040)</td><td data-id="225">Owner</td><td data-id="226">April 15</td><td data-id="227">October 15</td></tr>
+        <tr data-id="228"><td data-id="229">Partnership / Multi-Member LLC</td><td data-id="230">Form 1065</td><td data-id="231">Partners</td><td data-id="232">March 15</td><td data-id="233">September 15</td></tr>
+        <tr data-id="234"><td data-id="235">S Corporation</td><td data-id="236">Form 1120-S</td><td data-id="237">Shareholders</td><td data-id="238">March 15</td><td data-id="239">September 15</td></tr>
+        <tr data-id="240"><td data-id="241">C Corporation</td><td data-id="242">Form 1120</td><td data-id="243">Corporation</td><td data-id="244">April 15</td><td data-id="245">October 15</td></tr>
+        <tr data-id="246"><td data-id="247">Nonprofit</td><td data-id="248">Form 990</td><td data-id="249">Generally exempt</td><td data-id="250">May 15</td><td data-id="251">November 15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p data-id="252" style="font-size:12px;color:var(--charcoal);margin-top:12px;font-style:italic;">Due dates shown are for calendar-year filers. Fiscal-year filers have different due dates based on their year-end.</p>
+</section>
+
+<!-- ==================== 9. ACCOUNTING METHODS ==================== -->
+<section data-id="253" class="page-break section-block" id="sec-accounting" data-section="Accounting Methods" style="margin-bottom:48px;">
+  <h2 data-id="254" class="section-heading">Accounting Methods</h2>
+  <div data-id="255" class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <!-- Cash Method -->
+    <div data-id="256" style="background:#fff;border-radius:10px;padding:28px;border-top:5px solid var(--rose-gold);">
+      <span data-id="257" class="entity-pill" style="background:var(--rose-gold);color:#fff;">Cash Method</span>
+      <p data-id="258" style="margin-top:16px;">Under the cash method, income is recognized when <strong data-id="259">actually or constructively received</strong> and expenses are recognized when <strong data-id="260">actually paid</strong>. This is the simpler method and is used by most sole proprietors and small businesses.</p>
+      <div data-id="261" style="background:var(--cream);padding:16px;border-radius:8px;margin-top:16px;font-style:italic;font-size:14px;">
+        <strong data-id="262">Example:</strong> You complete a project in December 2024 but the client pays you in January 2025. Under the cash method, you report the income in 2025 — the year you received payment.
+      </div>
+    </div>
+    <!-- Accrual Method -->
+    <div data-id="263" style="background:#fff;border-radius:10px;padding:28px;border-top:5px solid var(--navy);">
+      <span data-id="264" class="entity-pill" style="background:var(--navy);color:#fff;">Accrual Method</span>
+      <p data-id="265" style="margin-top:16px;">Under the accrual method, income is recognized when <strong data-id="266">earned</strong> (all events have occurred to establish the right to receive it) and expenses are recognized when <strong data-id="267">incurred</strong> (all events have occurred to establish the liability). Required for businesses with inventory (with exceptions) and C corporations with average annual gross receipts over $29 million.</p>
+      <div data-id="268" style="background:var(--cream);padding:16px;border-radius:8px;margin-top:16px;font-style:italic;font-size:14px;">
+        <strong data-id="269">Example:</strong> You complete a project in December 2024 but the client pays you in January 2025. Under the accrual method, you report the income in 2024 — the year you earned it.
+      </div>
+    </div>
+  </div>
+  <div data-id="270" style="background:var(--neutral-lt);padding:20px 24px;border-radius:8px;margin-top:24px;">
+    <p data-id="271" class="sub-heading" style="margin:0 0 8px;"><i data-id="272" data-lucide="info" class="w-4 h-4" style="display:inline-block;vertical-align:middle;margin-right:6px;color:var(--rose-gold);"></i> Why This Matters</p>
+    <p data-id="273" style="margin:0;font-size:14px;">The accounting method determines <em data-id="274">when</em> income and expenses hit the return. Choosing the wrong method — or failing to identify which method a client actually uses — can result in misstated income and IRS scrutiny. Once an accounting method is adopted, IRS approval (Form 3115) is generally required to change it.</p>
+  </div>
+</section>
+
+<!-- KT SAYS #2 -->
+<div data-id="275" class="kt-says">
+  <span data-id="276" class="quote-mark">"</span>
+  <p data-id="277" class="kt-label">KT The CPA Says...</p>
+  <p data-id="278" style="color:var(--navy);font-size:15px;position:relative;z-index:1;"><strong data-id="279">"When I get a new business client, the first thing I ask about is their bookkeeping."</strong> Cash or accrual? Do they know? Because half the time, their QuickBooks is set to one method and they're mentally operating under another. You have to clean up the books before you can prepare an accurate return. The method isn't just an accounting decision — it's a tax decision, and it's your job to make sure the client is using the right one consistently.</p>
+</div>
+
+<!-- ==================== 10. THE TAX YEAR ==================== -->
+<section data-id="280" class="section-block" id="sec-taxyear" data-section="The Tax Year" style="margin-bottom:48px;">
+  <h2 data-id="281" class="section-heading">The Tax Year</h2>
+  <p data-id="282">The <strong data-id="283">tax year</strong> is the annual accounting period used to compute taxable income. The two main types are:</p>
+  <ul data-id="284" style="margin:16px 0;padding-left:20px;">
+    <li data-id="285" style="padding:4px 0;"><strong data-id="286">Calendar Year:</strong> January 1 – December 31. Required for sole proprietors (unless they maintain books on a fiscal year basis), most partnerships whose partners are all calendar-year filers, and S corporations.</li>
+    <li data-id="287" style="padding:4px 0;"><strong data-id="288">Fiscal Year:</strong> Any 12-month period ending on the last day of a month other than December, or a 52/53-week year. Available to C corporations and certain partnerships and trusts.</li>
+  </ul>
+  <div data-id="289" style="border-left:4px solid var(--rose-gold);background:var(--cream);padding:20px 24px;border-radius:0 8px 8px 0;">
+    <p data-id="290" class="sub-heading" style="margin:0 0 8px;">Why This Matters</p>
+    <p data-id="291" style="margin:0;font-size:14px;">The tax year determines when income and deductions fall. It also determines due dates. A fiscal-year C corporation with a June 30 year-end has a due date of October 15 (the 15th day of the 4th month after the close of the tax year). Misidentifying a client's tax year can cause you to file on the wrong date — one of the most avoidable errors in practice.</p>
+  </div>
+</section>
+
+<!-- ==================== 11. ROLE OF THE TAX PROFESSIONAL ==================== -->
+<section data-id="292" class="page-break section-block" id="sec-role" data-section="Role of Tax Professional" style="margin-bottom:48px;">
+  <h2 data-id="293" class="section-heading">Role of the Tax Professional</h2>
+  <div data-id="294" style="overflow-x:auto;">
+    <table data-id="295" class="entity-table">
+      <thead data-id="296">
+        <tr data-id="297"><th data-id="298">Credential</th><th data-id="299">Description</th><th data-id="300">IRS Representation Rights</th></tr>
+      </thead>
+      <tbody data-id="301">
+        <tr data-id="302">
+          <td data-id="303"><span data-id="304" class="entity-pill" style="background:var(--neutral-mid);color:var(--navy-dark);">PTIN Holder</span></td>
+          <td data-id="305">Any paid preparer must obtain a Preparer Tax Identification Number (PTIN). This is the minimum requirement to prepare federal returns for compensation.</td>
+          <td data-id="306">No representation rights beyond returns they prepared (limited to audits and inquiries only for returns they signed).</td>
+        </tr>
+        <tr data-id="307">
+          <td data-id="308"><span data-id="309" class="entity-pill" style="background:var(--rose-gold-muted);color:var(--navy-dark);">AFSP Participant</span></td>
+          <td data-id="310">Annual Filing Season Program — a voluntary IRS program for unenrolled preparers who complete continuing education. Provides a Record of Completion.</td>
+          <td data-id="311">Limited representation rights: can represent clients whose returns they prepared, before revenue agents, customer service representatives, and the Taxpayer Advocate Service.</td>
+        </tr>
+        <tr data-id="312">
+          <td data-id="313"><span data-id="314" class="entity-pill" style="background:var(--rose-gold);color:#fff;">Enrolled Agent (EA)</span></td>
+          <td data-id="315">Federally licensed tax practitioner who has passed the Special Enrollment Examination (SEE) or has qualifying IRS experience. Must complete 72 hours of CE every 3 years.</td>
+          <td data-id="316"><strong data-id="317">Unlimited</strong> representation rights before all levels of the IRS — same as CPAs and attorneys.</td>
+        </tr>
+        <tr data-id="318">
+          <td data-id="319"><span data-id="320" class="entity-pill" style="background:var(--navy);color:#fff;">CPA</span></td>
+          <td data-id="321">Certified Public Accountant — state-licensed professional who has passed the Uniform CPA Examination and met education and experience requirements.</td>
+          <td data-id="322"><strong data-id="323">Unlimited</strong> representation rights before all levels of the IRS.</td>
+        </tr>
+        <tr data-id="324">
+          <td data-id="325"><span data-id="326" class="entity-pill" style="background:var(--navy-dark);color:#fff;">Tax Attorney</span></td>
+          <td data-id="327">Licensed attorney who specializes in tax law. State bar admission grants practice rights. Often handles complex tax controversies, tax planning, and Tax Court representation.</td>
+          <td data-id="328"><strong data-id="329">Unlimited</strong> representation rights before all levels of the IRS and can represent clients in Tax Court.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== 12. CIRCULAR 230 & ETHICS ==================== -->
+<section data-id="330" class="page-break section-block" id="sec-ethics" data-section="Circular 230 & Ethics" style="margin-bottom:48px;">
+  <h2 data-id="331" class="section-heading">Circular 230 &amp; Ethics</h2>
+  <p data-id="332" style="margin-bottom:24px;">Treasury Department Circular 230 (31 CFR Part 10) establishes the rules for practice before the IRS. All tax professionals — including CPAs, EAs, and attorneys — must comply with these ethical standards.</p>
+  <div data-id="333" class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+    <div data-id="334" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);">
+      <p data-id="335" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">Competence <span data-id="336" style="font-weight:400;color:var(--charcoal);font-size:12px;">§ 10.35</span></p>
+      <p data-id="337" style="font-size:14px;margin:8px 0 0;">A practitioner must possess the necessary competence to engage in practice before the IRS. This includes understanding the relevant tax law, filing requirements, and professional standards applicable to the engagement.</p>
+    </div>
+    <div data-id="338" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);">
+      <p data-id="339" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">Due Diligence <span data-id="340" style="font-weight:400;color:var(--charcoal);font-size:12px;">§ 10.22</span></p>
+      <p data-id="341" style="font-size:14px;margin:8px 0 0;">A practitioner must exercise due diligence in preparing or assisting in the preparation of, approving, and filing tax returns, documents, affidavits, and other papers relating to IRS matters.</p>
+    </div>
+    <div data-id="342" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);">
+      <p data-id="343" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">No Willful Neglect <span data-id="344" style="font-weight:400;color:var(--charcoal);font-size:12px;">§ 10.22</span></p>
+      <p data-id="345" style="font-size:14px;margin:8px 0 0;">A practitioner must not unreasonably delay the prompt disposition of any matter before the IRS and must not willfully, recklessly, or through gross incompetence sign a return that understates a client's tax liability.</p>
+    </div>
+    <div data-id="346" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);">
+      <p data-id="347" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">Confidentiality</p>
+      <p data-id="348" style="font-size:14px;margin:8px 0 0;">A practitioner must not knowingly disclose confidential client information without the client's express consent, except as authorized or required by law (e.g., mandatory reporting of certain transactions).</p>
+    </div>
+    <div data-id="349" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);">
+      <p data-id="350" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">No Frivolous Positions</p>
+      <p data-id="351" style="font-size:14px;margin:8px 0 0;">A practitioner must not advise a client to take a frivolous position on a return or IRS proceeding, nor assist in any plan or arrangement that has the purpose of evading taxes.</p>
+    </div>
+    <div data-id="352" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);">
+      <p data-id="353" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">Expediting IRS Matters</p>
+      <p data-id="354" style="font-size:14px;margin:8px 0 0;">A practitioner must not unreasonably delay the prompt disposition of any matter before the IRS. Requests for records, responses to inquiries, and compliance with deadlines must be handled promptly.</p>
+    </div>
+    <div data-id="355" style="background:#fff;border-radius:10px;padding:20px;border-top:4px solid var(--navy);grid-column:1 / -1;">
+      <p data-id="356" style="font-weight:700;color:var(--navy);font-size:14px;margin:0 0 4px;">Advising on Errors</p>
+      <p data-id="357" style="font-size:14px;margin:8px 0 0;">A practitioner who knows that a client has not complied with the revenue laws or has made an error in or omission from any return must advise the client promptly of the noncompliance, error, or omission and the consequences under the Code and regulations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KT SAYS #3 -->
+<div data-id="358" class="kt-says">
+  <span data-id="359" class="quote-mark">"</span>
+  <p data-id="360" class="kt-label">KT The CPA Says...</p>
+  <p data-id="361" style="color:var(--navy);font-size:15px;position:relative;z-index:1;"><strong data-id="362">"Ethics is not a chapter you read once and forget."</strong> Every return you sign is an ethics decision. Every client conversation where you explain what they can and cannot deduct — that's ethics in action. Circular 230 is not abstract. It is the rulebook that protects your license, your reputation, and your clients. I review it every year, and I expect my students to take it just as seriously.</p>
+</div>
+
+<!-- ==================== 13. DUE DILIGENCE ==================== -->
+<section data-id="363" class="page-break section-block" id="sec-duediligence" data-section="Due Diligence" style="margin-bottom:48px;">
+  <h2 data-id="364" class="section-heading">Due Diligence Requirements</h2>
+  <p data-id="365" style="margin-bottom:24px;">Due diligence is the professional standard of care required when preparing business tax returns. The following five steps outline the core due diligence process:</p>
+
+  <div data-id="366" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+    <div data-id="367" class="step-num">1</div>
+    <div data-id="368"><p data-id="369" class="sub-heading" style="margin:0 0 4px;">Verify Entity Classification</p><p data-id="370" style="margin:0;font-size:14px;">Confirm the business entity type with supporting documentation (Articles of Organization, Articles of Incorporation, Partnership Agreement, IRS determination letters). Do not rely solely on the client's verbal description.</p></div>
+  </div>
+  <div data-id="371" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+    <div data-id="372" class="step-num">2</div>
+    <div data-id="373"><p data-id="374" class="sub-heading" style="margin:0 0 4px;">Verify EIN and Prior Returns</p><p data-id="375" style="margin:0;font-size:14px;">Obtain the Employer Identification Number (EIN) and copies of prior-year returns. Verify the EIN matches the entity on file with the IRS. Review prior returns for consistency and carryforward items.</p></div>
+  </div>
+  <div data-id="376" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+    <div data-id="377" class="step-num">3</div>
+    <div data-id="378"><p data-id="379" class="sub-heading" style="margin:0 0 4px;">Review Books and Records</p><p data-id="380" style="margin:0;font-size:14px;">Examine the client's bookkeeping records, bank statements, and source documents. Identify the accounting method in use. Reconcile reported income to bank deposits and third-party information returns (1099s, W-2s).</p></div>
+  </div>
+  <div data-id="381" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+    <div data-id="382" class="step-num">4</div>
+    <div data-id="383"><p data-id="384" class="sub-heading" style="margin:0 0 4px;">Ask Probing Questions</p><p data-id="385" style="margin:0;font-size:14px;">Do not simply accept numbers at face value. Ask about unusual items, large or round-number expenses, personal use of business assets, related-party transactions, and any changes from the prior year.</p></div>
+  </div>
+  <div data-id="386" style="display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;">
+    <div data-id="387" class="step-num">5</div>
+    <div data-id="388"><p data-id="389" class="sub-heading" style="margin:0 0 4px;">Document Your Work</p><p data-id="390" style="margin:0;font-size:14px;">Maintain a written record of the information you received, the questions you asked, and the basis for any positions taken. Good documentation is your best defense in the event of an IRS inquiry or malpractice claim.</p></div>
+  </div>
+</section>
+
+<!-- ==================== 14. CLIENT INTERVIEW GUIDE ==================== -->
+<section data-id="391" class="page-break section-block" id="sec-interview" data-section="Client Interview Guide" style="margin-bottom:48px;">
+  <h2 data-id="392" class="section-heading">Client Interview Guide</h2>
+  <p data-id="393" style="margin-bottom:20px;">Use this checklist during the initial client interview to ensure you gather all necessary information for business tax preparation.</p>
+
+  <!-- About the Business -->
+  <div data-id="394" style="margin-bottom:20px;">
+    <div data-id="395" style="background:var(--navy);color:#fff;padding:10px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:14px;">About the Business</div>
+    <div data-id="396" style="background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;border:1px solid var(--neutral-lt);border-top:none;">
+      <label data-id="397" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="398" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Legal name of the business</label>
+      <label data-id="399" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="400" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> DBA (Doing Business As) name, if any</label>
+      <label data-id="401" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="402" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> EIN (Employer Identification Number)</label>
+      <label data-id="403" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="404" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Entity type (sole prop, LLC, partnership, S corp, C corp, nonprofit)</label>
+      <label data-id="405" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="406" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Date business was started or acquired</label>
+      <label data-id="407" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="408" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> State of formation / registration</label>
+      <label data-id="409" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="410" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Business address and any additional locations</label>
+      <label data-id="411" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="412" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Industry / NAICS code</label>
+    </div>
+  </div>
+
+  <!-- About Accounting -->
+  <div data-id="413" style="margin-bottom:20px;">
+    <div data-id="414" style="background:var(--navy);color:#fff;padding:10px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:14px;">About Accounting</div>
+    <div data-id="415" style="background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;border:1px solid var(--neutral-lt);border-top:none;">
+      <label data-id="416" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="417" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Accounting method (cash or accrual)</label>
+      <label data-id="418" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="419" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Tax year (calendar or fiscal)</label>
+      <label data-id="420" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="421" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Bookkeeping software used (QuickBooks, Xero, Wave, manual)</label>
+      <label data-id="422" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="423" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Who maintains the books (owner, bookkeeper, CPA)</label>
+    </div>
+  </div>
+
+  <!-- About Income -->
+  <div data-id="424" style="margin-bottom:20px;">
+    <div data-id="425" style="background:var(--navy);color:#fff;padding:10px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:14px;">About Income</div>
+    <div data-id="426" style="background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;border:1px solid var(--neutral-lt);border-top:none;">
+      <label data-id="427" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="428" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Total gross receipts or sales</label>
+      <label data-id="429" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="430" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> 1099-NEC, 1099-MISC, 1099-K forms received</label>
+      <label data-id="431" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="432" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Cash income not reported on information returns</label>
+      <label data-id="433" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="434" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Other income sources (interest, rental, royalties)</label>
+    </div>
+  </div>
+
+  <!-- About Expenses -->
+  <div data-id="435" style="margin-bottom:20px;">
+    <div data-id="436" style="background:var(--navy);color:#fff;padding:10px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:14px;">About Expenses</div>
+    <div data-id="437" style="background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;border:1px solid var(--neutral-lt);border-top:none;">
+      <label data-id="438" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="439" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Cost of goods sold (if applicable)</label>
+      <label data-id="440" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="441" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Payroll expenses and W-2s issued</label>
+      <label data-id="442" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="443" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Independent contractor payments and 1099s issued</label>
+      <label data-id="444" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="445" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Rent, utilities, insurance expenses</label>
+      <label data-id="446" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="447" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Vehicle use (business vs. personal mileage)</label>
+      <label data-id="448" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="449" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Home office use (if applicable)</label>
+      <label data-id="450" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="451" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Asset purchases (equipment, vehicles, property)</label>
+    </div>
+  </div>
+
+  <!-- About Owners -->
+  <div data-id="452" style="margin-bottom:20px;">
+    <div data-id="453" style="background:var(--navy);color:#fff;padding:10px 20px;border-radius:8px 8px 0 0;font-weight:600;font-size:14px;">About Owners</div>
+    <div data-id="454" style="background:#fff;padding:16px 20px;border-radius:0 0 8px 8px;border:1px solid var(--neutral-lt);border-top:none;">
+      <label data-id="455" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="456" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Names and SSNs/EINs of all owners</label>
+      <label data-id="457" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="458" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Ownership percentages</label>
+      <label data-id="459" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="460" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Distributions or draws taken during the year</label>
+      <label data-id="461" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="462" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Capital contributions made during the year</label>
+      <label data-id="463" style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;cursor:pointer;font-size:14px;"><input data-id="464" type="checkbox" style="accent-color:var(--rose-gold);margin-top:3px;"> Owner compensation (S corp officer wages)</label>
+    </div>
+  </div>
+
+  <!-- Red Flags -->
+  <div data-id="465" class="red-flag-box">
+    <p data-id="466" style="font-weight:700;color:#dc2626;font-size:16px;margin:0 0 12px;"><i data-id="467" data-lucide="alert-triangle" class="w-5 h-5" style="display:inline-block;vertical-align:middle;margin-right:6px;"></i> Red Flags</p>
+    <ul data-id="468" style="margin:0;padding-left:20px;font-size:14px;color:#991b1b;">
+      <li data-id="469" style="padding:4px 0;">Client cannot provide an EIN or prior-year returns</li>
+      <li data-id="470" style="padding:4px 0;">Reported income is significantly lower than bank deposits</li>
+      <li data-id="471" style="padding:4px 0;">Large, round-number expenses with no receipts or documentation</li>
+      <li data-id="472" style="padding:4px 0;">Client insists on deducting clearly personal expenses as business expenses</li>
+      <li data-id="473" style="padding:4px 0;">Multiple entity types with unclear ownership structures</li>
+      <li data-id="474" style="padding:4px 0;">Client has not filed returns in prior years</li>
+      <li data-id="475" style="padding:4px 0;">Client pressures you to take aggressive or unsupported positions</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 15. BUSINESS DOCUMENTS NEEDED ==================== -->
+<section data-id="476" class="page-break section-block" id="sec-documents" data-section="Documents Needed" style="margin-bottom:48px;">
+  <h2 data-id="477" class="section-heading">Business Documents Needed</h2>
+  <div data-id="478" style="overflow-x:auto;">
+    <table data-id="479" class="entity-table">
+      <thead data-id="480"><tr data-id="481"><th data-id="482">Document</th><th data-id="483">Purpose</th></tr></thead>
+      <tbody data-id="484">
+        <tr data-id="485"><td data-id="486">Articles of Organization / Incorporation</td><td data-id="487">Confirms entity type and state of formation</td></tr>
+        <tr data-id="488"><td data-id="489">EIN Confirmation Letter (CP 575 or 147C)</td><td data-id="490">Verifies Employer Identification Number</td></tr>
+        <tr data-id="491"><td data-id="492">Prior-Year Tax Returns (2–3 years)</td><td data-id="493">Identifies carryforward items, prior positions, and consistency</td></tr>
+        <tr data-id="494"><td data-id="495">Operating Agreement / Partnership Agreement</td><td data-id="496">Defines ownership percentages, profit/loss allocation, and member responsibilities</td></tr>
+        <tr data-id="497"><td data-id="498">S Election Confirmation (Form 2553)</td><td data-id="499">Confirms valid S corporation election with the IRS</td></tr>
+        <tr data-id="500"><td data-id="501">Bank Statements (all business accounts)</td><td data-id="502">Reconciles reported income and verifies expenses</td></tr>
+        <tr data-id="503"><td data-id="504">Profit &amp; Loss Statement / Income Statement</td><td data-id="505">Summarizes revenue and expenses for the tax year</td></tr>
+        <tr data-id="506"><td data-id="507">Balance Sheet</td><td data-id="508">Shows assets, liabilities, and equity — required for partnerships and corporations</td></tr>
+        <tr data-id="509"><td data-id="510">1099s Received and Issued</td><td data-id="511">Verifies income received and payments to contractors</td></tr>
+        <tr data-id="512"><td data-id="513">W-2s and Payroll Reports</td><td data-id="514">Documents officer/employee compensation and payroll tax deposits</td></tr>
+        <tr data-id="515"><td data-id="516">Depreciation Schedules</td><td data-id="517">Tracks asset basis, method, and remaining depreciation</td></tr>
+        <tr data-id="518"><td data-id="519">Loan Documents</td><td data-id="520">Identifies interest expense, loan basis for S corp/partnership shareholders</td></tr>
+        <tr data-id="521"><td data-id="522">Vehicle Mileage Logs</td><td data-id="523">Substantiates business use of vehicles</td></tr>
+        <tr data-id="524"><td data-id="525">Home Office Records</td><td data-id="526">Documents square footage and expenses for home office deduction</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== 16. COMMON ERRORS & AUDIT RISKS ==================== -->
+<section data-id="527" class="section-block" id="sec-errors" data-section="Errors & Audit Risks" style="margin-bottom:48px;">
+  <h2 data-id="528" class="section-heading">Common Errors &amp; Audit Risks</h2>
+  <div data-id="529" class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    <div data-id="530" style="background:#fff;border-left:5px solid var(--rose-gold);border-radius:0 10px 10px 0;padding:24px;">
+      <p data-id="531" class="sub-heading" style="margin:0 0 12px;color:var(--rose-gold);">Common Preparer Errors</p>
+      <ul data-id="532" style="font-size:14px;padding-left:18px;margin:0;">
+        <li data-id="533" style="padding:4px 0;">Filing the wrong form for the entity type</li>
+        <li data-id="534" style="padding:4px 0;">Missing the filing deadline (especially March 15 for flow-throughs)</li>
+        <li data-id="535" style="padding:4px 0;">Failing to issue K-1s to partners/shareholders</li>
+        <li data-id="536" style="padding:4px 0;">Using the wrong accounting method</li>
+        <li data-id="537" style="padding:4px 0;">Not reconciling book income to tax income</li>
+        <li data-id="538" style="padding:4px 0;">Omitting required schedules (Schedule L, M-1, M-2)</li>
+        <li data-id="539" style="padding:4px 0;">Failing to compute self-employment tax for sole proprietors</li>
+        <li data-id="540" style="padding:4px 0;">Not verifying S corporation election status</li>
+        <li data-id="541" style="padding:4px 0;">Deducting owner draws as business expenses</li>
+        <li data-id="542" style="padding:4px 0;">Failing to report all income (including cash and barter)</li>
+      </ul>
+    </div>
+    <div data-id="543" style="background:#fff;border-left:5px solid var(--navy);border-radius:0 10px 10px 0;padding:24px;">
+      <p data-id="544" class="sub-heading" style="margin:0 0 12px;color:var(--navy);">Audit Risk Factors</p>
+      <ul data-id="545" style="font-size:14px;padding-left:18px;margin:0;">
+        <li data-id="546" style="padding:4px 0;">High Schedule C income with no employees (sole proprietor audit trigger)</li>
+        <li data-id="547" style="padding:4px 0;">Consistent net losses reported year after year (hobby loss rules)</li>
+        <li data-id="548" style="padding:4px 0;">Large meals and entertainment deductions relative to income</li>
+        <li data-id="549" style="padding:4px 0;">Unreasonably low officer compensation in S corporations</li>
+        <li data-id="550" style="padding:4px 0;">Significant cash transactions without documentation</li>
+        <li data-id="551" style="padding:4px 0;">Home office deduction on Schedule C</li>
+        <li data-id="552" style="padding:4px 0;">Mismatch between reported income and 1099/third-party data</li>
+        <li data-id="553" style="padding:4px 0;">Related-party transactions not reported at fair market value</li>
+        <li data-id="554" style="padding:4px 0;">Large charitable contributions relative to income</li>
+        <li data-id="555" style="padding:4px 0;">Excessive vehicle deductions without mileage logs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 17. CASE STUDY ==================== -->
+<section data-id="556" class="page-break section-block" id="sec-case" data-section="Case Study" style="margin-bottom:48px;">
+  <h2 data-id="557" class="section-heading">Case Study — The New Business Client: First Interview</h2>
+
+  <div data-id="558" style="background:var(--cream);border-radius:10px;padding:28px;margin-bottom:24px;border:1px solid var(--neutral-lt);">
+    <p data-id="559" class="sub-heading" style="margin:0 0 12px;">Background</p>
+    <p data-id="560" style="font-size:14px;">David and Sandra Chen come to your office for the first time. They started a home renovation business 18 months ago called "Chen Home Solutions." They tell you they "set up an LLC" and have been operating for a full calendar year. They have two employees (a project manager and an administrative assistant). David manages the jobs and Sandra handles the books using QuickBooks Online. They say business has been "really good" and they want to "make sure they're doing everything right" with their taxes. This is the first time they've hired a tax professional — they filed their first short-year return themselves.</p>
+  </div>
+
+  <div data-id="561" class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+    <div data-id="562" style="background:#fff;border-left:5px solid #22c55e;border-radius:0 10px 10px 0;padding:20px;">
+      <p data-id="563" class="sub-heading" style="color:#166534;margin:0 0 12px;">They Bring:</p>
+      <ul data-id="564" style="font-size:14px;padding-left:18px;margin:0;">
+        <li data-id="565" style="padding:3px 0;">QuickBooks P&L report for the calendar year</li>
+        <li data-id="566" style="padding:3px 0;">Business bank statements (12 months)</li>
+        <li data-id="567" style="padding:3px 0;">A folder of receipts (unsorted)</li>
+        <li data-id="568" style="padding:3px 0;">Their personal 1040 from the prior year (short-year return with Schedule C)</li>
+        <li data-id="569" style="padding:3px 0;">EIN confirmation letter</li>
+      </ul>
+    </div>
+    <div data-id="570" style="background:#fff;border-left:5px solid #ef4444;border-radius:0 10px 10px 0;padding:20px;">
+      <p data-id="571" class="sub-heading" style="color:#991b1b;margin:0 0 12px;">They Do NOT Bring:</p>
+      <ul data-id="572" style="font-size:14px;padding-left:18px;margin:0;">
+        <li data-id="573" style="padding:3px 0;">Articles of Organization for the LLC</li>
+        <li data-id="574" style="padding:3px 0;">Operating Agreement</li>
+        <li data-id="575" style="padding:3px 0;">Any 1099s received or issued</li>
+        <li data-id="576" style="padding:3px 0;">W-2s or payroll tax returns (941s) for their employees</li>
+        <li data-id="577" style="padding:3px 0;">Documentation of any S election (Form 2553)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p data-id="578" class="sub-heading" style="margin-bottom:16px;">Tasks</p>
+
+  <div data-id="579" style="background:#fff;border:1px solid var(--neutral-lt);border-radius:8px;padding:20px;margin-bottom:16px;">
+    <p data-id="580" style="font-weight:600;color:var(--navy);margin:0 0 8px;"><span data-id="581" style="color:var(--rose-gold);font-weight:700;">Task 1.</span> Based on the information provided, what is the default federal tax classification of Chen Home Solutions LLC? What form should you expect to file? What additional information do you need to confirm this?</p>
+    <textarea data-id="582" placeholder="Type your answer here..." style="width:100%;min-height:80px;border:1px solid var(--neutral-lt);border-radius:8px;padding:12px;font-family:Inter,sans-serif;font-size:14px;resize:vertical;margin-top:8px;"></textarea>
+  </div>
+
+  <div data-id="583" style="background:#fff;border:1px solid var(--neutral-lt);border-radius:8px;padding:20px;margin-bottom:16px;">
+    <p data-id="584" style="font-weight:600;color:var(--navy);margin:0 0 8px;"><span data-id="585" style="color:var(--rose-gold);font-weight:700;">Task 2.</span> List the missing documents you need from the Chens and explain why each is important.</p>
+    <textarea data-id="586" placeholder="Type your answer here..." style="width:100%;min-height:80px;border:1px solid var(--neutral-lt);border-radius:8px;padding:12px;font-family:Inter,sans-serif;font-size:14px;resize:vertical;margin-top:8px;"></textarea>
+  </div>
+
+  <div data-id="587" style="background:#fff;border:1px solid var(--neutral-lt);border-radius:8px;padding:20px;margin-bottom:16px;">
+    <p data-id="588" style="font-weight:600;color:var(--navy);margin:0 0 8px;"><span data-id="589" style="color:var(--rose-gold);font-weight:700;">Task 3.</span> The fact that they filed their first return as a Schedule C (on their personal 1040) raises a question. What does this tell you about how they may have filed previously, and what do you need to clarify?</p>
+    <textarea data-id="590" placeholder="Type your answer here..." style="width:100%;min-height:80px;border:1px solid var(--neutral-lt);border-radius:8px;padding:12px;font-family:Inter,sans-serif;font-size:14px;resize:vertical;margin-top:8px;"></textarea>
+  </div>
+
+  <div data-id="591" style="background:#fff;border:1px solid var(--neutral-lt);border-radius:8px;padding:20px;margin-bottom:16px;">
+    <p data-id="592" style="font-weight:600;color:var(--navy);margin:0 0 8px;"><span data-id="593" style="color:var(--rose-gold);font-weight:700;">Task 4.</span> What due diligence steps should you take regarding their payroll? What red flags do you see?</p>
+    <textarea data-id="594" placeholder="Type your answer here..." style="width:100%;min-height:80px;border:1px solid var(--neutral-lt);border-radius:8px;padding:12px;font-family:Inter,sans-serif;font-size:14px;resize:vertical;margin-top:8px;"></textarea>
+  </div>
+
+  <div data-id="595" style="background:#fff;border:1px solid var(--neutral-lt);border-radius:8px;padding:20px;margin-bottom:16px;">
+    <p data-id="596" style="font-weight:600;color:var(--navy);margin:0 0 8px;"><span data-id="597" style="color:var(--rose-gold);font-weight:700;">Task 5.</span> Write a brief follow-up letter or email to the Chens listing the additional documents and information you need before you can prepare their return.</p>
+    <textarea data-id="598" placeholder="Type your answer here..." style="width:100%;min-height:120px;border:1px solid var(--neutral-lt);border-radius:8px;padding:12px;font-family:Inter,sans-serif;font-size:14px;resize:vertical;margin-top:8px;"></textarea>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer data-id="599" style="text-align:center;padding:40px 0 24px;color:var(--neutral-mid);font-size:12px;">
+  <p data-id="600" style="font-family:'Playfair Display',serif;color:var(--rose-gold);font-size:14px;margin:0 0 4px;">KT THE CPA</p>
+  <p data-id="601" style="margin:0 0 8px;">Unit 1: Introduction to Business Taxation</p>
+  <p data-id="602" style="margin:0;">© KT THE CPA | All Rights Reserved</p>
+  <p data-id="603" style="margin:12px 0 0;font-size:11px;color:var(--neutral-mid);">Made by Copilot</p>
+</footer>
+
+</div><!-- /content-wrap -->
+</div><!-- /main-content -->
+
+<!-- Back to Top -->
+<button data-id="604" id="backToTop" aria-label="Back to top"><i data-id="605" data-lucide="arrow-up" class="w-5 h-5"></i></button>
+
+<script>
+// === Guard Lucide ===
+if (typeof lucide !== "undefined" && typeof lucide.createIcons === "function") {
+  lucide.createIcons();
+}
+
+// === SIDEBAR NAVIGATION ===
+const sections = [
+  { id: 'sec-cover', label: 'Cover Page' },
+  { id: 'sec-toc', label: 'Table of Contents' },
+  { id: 'sec-objectives', label: 'Learning Objectives' },
+  { id: 'sec-vocab', label: 'Vocabulary' },
+  { id: 'sec-irs', label: 'IRS Authority' },
+  { id: 'sec-taxlaw', label: 'Tax Law Summary' },
+  { id: 'sec-plain', label: 'Plain Language' },
+  { id: 'sec-comparison', label: 'Entity Comparison' },
+  { id: 'sec-accounting', label: 'Accounting Methods' },
+  { id: 'sec-taxyear', label: 'The Tax Year' },
+  { id: 'sec-role', label: 'Role of Tax Professional' },
+  { id: 'sec-ethics', label: 'Circular 230 & Ethics' },
+  { id: 'sec-duediligence', label: 'Due Diligence' },
+  { id: 'sec-interview', label: 'Client Interview Guide' },
+  { id: 'sec-documents', label: 'Documents Needed' },
+  { id: 'sec-errors', label: 'Errors & Audit Risks' },
+  { id: 'sec-case', label: 'Case Study' }
+];
+
+const sidebarLinks = document.getElementById('sidebarLinks');
+sections.forEach((sec, idx) => {
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = 'display:flex;align-items:center;';
+  const check = document.createElement('span');
+  check.className = 'sidebar-check';
+  check.dataset.idx = idx;
+  check.style.marginLeft = '20px';
+  const link = document.createElement('a');
+  link.href = '#' + sec.id;
+  link.textContent = sec.label;
+  link.dataset.idx = idx;
+  link.style.flex = '1';
+  wrapper.appendChild(check);
+  wrapper.appendChild(link);
+  sidebarLinks.appendChild(wrapper);
+});
+
+// Sidebar check persistence
+const STORAGE_KEY = 'kt-cpa-unit1-checks';
+function loadChecks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const arr = JSON.parse(saved);
+      arr.forEach(idx => {
+        const c = document.querySelector('.sidebar-check[data-idx="' + idx + '"]');
+        if (c) c.classList.add('checked');
+      });
+    }
+  } catch(e) {}
+}
+function saveChecks() {
+  const checked = [];
+  document.querySelectorAll('.sidebar-check.checked').forEach(c => checked.push(parseInt(c.dataset.idx)));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(checked)); } catch(e) {}
+}
+loadChecks();
+
+document.querySelectorAll('.sidebar-check').forEach(c => {
+  c.addEventListener('click', function(e) {
+    e.stopPropagation();
+    this.classList.toggle('checked');
+    saveChecks();
+  });
+});
+
+// === SCROLL TRACKING ===
+function updateProgress() {
+  const scrollY = window.scrollY + 120;
+  let activeIdx = 0;
+  sections.forEach((sec, idx) => {
+    const el = document.getElementById(sec.id);
+    if (el && el.offsetTop <= scrollY) { activeIdx = idx; }
+  });
+  document.querySelectorAll('#sidebarLinks a').forEach((a, i) => {
+    a.classList.toggle('active', i === activeIdx);
+  });
+  document.getElementById('progressText').textContent = 'Section ' + (activeIdx + 1) + ' of ' + sections.length;
+  document.getElementById('topProgress').textContent = 'Section ' + (activeIdx + 1) + '/' + sections.length;
+}
+window.addEventListener('scroll', updateProgress);
+updateProgress();
+
+// === BACK TO TOP ===
+const btt = document.getElementById('backToTop');
+window.addEventListener('scroll', function() {
+  btt.style.display = window.scrollY > 600 ? 'flex' : 'none';
+});
+btt.addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// === PRINT BUTTON ===
+document.getElementById('printBtn').addEventListener('click', function() {
+  window.print();
+});
+document.getElementById('printBtn').addEventListener('mouseenter', function() {
+  this.style.background = '#C4956A';
+});
+document.getElementById('printBtn').addEventListener('mouseleave', function() {
+  this.style.background = '#1A2E4A';
+});
+
+// === MOBILE MENU ===
+document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+// Close sidebar on link click (mobile)
+document.querySelectorAll('#sidebarLinks a').forEach(a => {
+  a.addEventListener('click', function() {
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>
